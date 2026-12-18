@@ -1,0 +1,4121 @@
+[
+  {
+    "fixture_truth_harness_only": "NORMAL",
+    "elapsed_s": 1.2339999999967404,
+    "case": {
+      "description": "Explicit isolated fixture demonstration",
+      "evidence": [
+        {
+          "id": "692489c9325b4ba4b0a69699b780c161",
+          "observation": {
+            "latency_ms": 0.0031999999999999997,
+            "max_ms": 0.0446,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713875.6180704
+        },
+        {
+          "id": "6be42335a83b49b78de4fc57e567b458",
+          "source": "isolated_fixture",
+          "ts": 1796713876.8206434,
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.0030499999999999998,
+            "health_fail": 0,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0
+          }
+        }
+      ],
+      "id": "d88cfdd368334b18a99e453135360b7e",
+      "profile": "v3_isolated_fixture",
+      "revision": 0,
+      "severity": "P4",
+      "source": "manual",
+      "status": "UNRESOLVED",
+      "agent_trace": [
+        {
+          "id": "9620b5c8a76641b09b37574c08dbcbbb",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "Supervisor",
+          "task": "route",
+          "status": "started",
+          "refs": [],
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "ts": 1796713875.6180704,
+          "schema_version": 1
+        },
+        {
+          "id": "c40620751a0c42a0b01ea307fcc63c24",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "AG01 Monitoring",
+          "task": "probe",
+          "status": "complete",
+          "refs": [
+            "692489c9325b4ba4b0a69699b780c161"
+          ],
+          "payload": {
+            "observation_ref": "692489c9325b4ba4b0a69699b780c161"
+          },
+          "ts": 1796713875.6180704,
+          "schema_version": 1
+        },
+        {
+          "id": "0724291c54884f57902dfea3f9c6aefc",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "AG02 Classification",
+          "task": "predict",
+          "status": "complete",
+          "refs": [
+            "692489c9325b4ba4b0a69699b780c161"
+          ],
+          "payload": {
+            "label": "NORMAL",
+            "confidence": 0.7985581201880162,
+            "anomaly_score": -0.2163157429336151,
+            "anomaly": true,
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "confidence_threshold": 0.65,
+            "threshold_status": "prototype default; not validated"
+          },
+          "ts": 1796713875.6180704,
+          "schema_version": 1
+        },
+        {
+          "id": "9c2f28205a7f46629e528f3bd4f68446",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "AG03 Log Analysis",
+          "task": "pattern counts",
+          "status": "complete",
+          "refs": [
+            "692489c9325b4ba4b0a69699b780c161"
+          ],
+          "payload": {
+            "error_count": 0,
+            "raw_logs_retained": false
+          },
+          "ts": 1796713875.6180704,
+          "schema_version": 1
+        },
+        {
+          "id": "652ecccffe3749058a9bf84176ccd8c0",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "AG04 Root Cause",
+          "task": "rank and check alternatives",
+          "status": "complete",
+          "refs": [
+            "692489c9325b4ba4b0a69699b780c161",
+            "6be42335a83b49b78de4fc57e567b458"
+          ],
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "pool exhaustion",
+                "support": 0.0,
+                "corroborated": false
+              },
+              {
+                "cause": "CPU work",
+                "support": 0.0,
+                "corroborated": false
+              },
+              {
+                "cause": "memory pressure",
+                "support": 0.0,
+                "corroborated": false
+              },
+              {
+                "cause": "storage quota",
+                "support": 0.0,
+                "corroborated": false
+              },
+              {
+                "cause": "service failure",
+                "support": 0.0,
+                "corroborated": false
+              },
+              {
+                "cause": "slow query",
+                "support": 0.0,
+                "corroborated": false
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "ts": 1796713876.8206434,
+          "schema_version": 1
+        },
+        {
+          "id": "cbc6bd4738994b3cafcf0c9680edbae7",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "AG05 Retrieval",
+          "task": "scoped retrieval",
+          "status": "complete",
+          "refs": [
+            "692489c9325b4ba4b0a69699b780c161",
+            "6be42335a83b49b78de4fc57e567b458"
+          ],
+          "payload": {
+            "citations": [
+              "RB02-3",
+              "RB04-1",
+              "RB04-3"
+            ]
+          },
+          "ts": 1796713876.8206434,
+          "schema_version": 1
+        },
+        {
+          "id": "fe454b92a62545c4a649b50f2caaabd5",
+          "case_id": "d88cfdd368334b18a99e453135360b7e",
+          "role": "Supervisor",
+          "task": "stop",
+          "status": "UNRESOLVED",
+          "refs": [],
+          "payload": {},
+          "ts": 1796713876.8206434,
+          "schema_version": 1
+        }
+      ],
+      "prediction": {
+        "label": "NORMAL",
+        "confidence": 0.7985581201880162,
+        "anomaly_score": -0.2163157429336151,
+        "anomaly": true,
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "confidence_threshold": 0.65,
+        "threshold_status": "prototype default; not validated"
+      },
+      "hypotheses": [
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0,
+          "corroborated": false
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0,
+          "corroborated": false
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0,
+          "corroborated": false
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0,
+          "corroborated": false
+        },
+        {
+          "cause": "service failure",
+          "support": 0.0,
+          "corroborated": false
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0,
+          "corroborated": false
+        }
+      ],
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "runbooks": [
+        {
+          "id": "RB02-3",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "CPU work saturation: confirmation",
+          "text": "CPU work overload work count latency. Confirm repeated elevated work count, compare against query latency and error fraction. No external process termination. In the isolated fixture only, propose reset if verified and approved.",
+          "source": "V3 project-authored fixture runbook",
+          "score": 0.15852770436315458,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions",
+          "retrieval_passes": 1
+        },
+        {
+          "id": "RB04-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service diagnosis",
+          "text": "service unavailable health failures. Verify independent probe. Reset fixture after approval.",
+          "source": "project-authored prototype runbook",
+          "score": 0.15785644602867316,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions",
+          "retrieval_passes": 1
+        },
+        {
+          "id": "RB04-3",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service failure and dependencies",
+          "text": "service failure health fail unavailable. Compare error fraction, pool, allocation and quota evidence. Only propose reset of the isolated fixture when alternatives are excluded; real service restart is unavailable.",
+          "source": "V3 project-authored fixture runbook",
+          "score": 0.15735991261862325,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions",
+          "retrieval_passes": 1
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "seq": 1,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.58644,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 2,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.58644,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 3,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.602557,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 4,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.6180704,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"9620b5c8a76641b09b37574c08dbcbbb\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713875.6180704}"
+      },
+      {
+        "seq": 5,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.6180704,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"c40620751a0c42a0b01ea307fcc63c24\",\"payload\":{\"observation_ref\":\"692489c9325b4ba4b0a69699b780c161\"},\"refs\":[\"692489c9325b4ba4b0a69699b780c161\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713875.6180704}"
+      },
+      {
+        "seq": 6,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.6180704,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"0724291c54884f57902dfea3f9c6aefc\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.2163157429336151,\"confidence\":0.7985581201880162,\"confidence_threshold\":0.65,\"label\":\"NORMAL\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"692489c9325b4ba4b0a69699b780c161\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713875.6180704}"
+      },
+      {
+        "seq": 7,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713875.6180704,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"9c2f28205a7f46629e528f3bd4f68446\",\"payload\":{\"error_count\":0,\"raw_logs_retained\":false},\"refs\":[\"692489c9325b4ba4b0a69699b780c161\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713875.6180704}"
+      },
+      {
+        "seq": 8,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713876.8206434,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"652ecccffe3749058a9bf84176ccd8c0\",\"payload\":{\"hypotheses\":[{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"692489c9325b4ba4b0a69699b780c161\",\"6be42335a83b49b78de4fc57e567b458\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713876.8206434}"
+      },
+      {
+        "seq": 9,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713876.8206434,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"cbc6bd4738994b3cafcf0c9680edbae7\",\"payload\":{\"citations\":[\"RB02-3\",\"RB04-1\",\"RB04-3\"]},\"refs\":[\"692489c9325b4ba4b0a69699b780c161\",\"6be42335a83b49b78de4fc57e567b458\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713876.8206434}"
+      },
+      {
+        "seq": 10,
+        "case_id": "d88cfdd368334b18a99e453135360b7e",
+        "ts": 1796713876.8206434,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"d88cfdd368334b18a99e453135360b7e\",\"id\":\"fe454b92a62545c4a649b50f2caaabd5\",\"payload\":{},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"UNRESOLVED\",\"task\":\"stop\",\"ts\":1796713876.8206434}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC001",
+    "elapsed_s": 0.15700000000651926,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "dd60c80460da4b279dd019aa67f63c18",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713876.8362794
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "d75cd5a67e26450cb290b4388dbaade2",
+          "payload": {
+            "observation_ref": "ef52db97fe044bba9ba26da4cbc37800"
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713876.8362794
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "d0d1c3b2ea1e4636b7ec5091e74cced0",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.13989330641821862,
+            "confidence": 0.8650793502754164,
+            "confidence_threshold": 0.65,
+            "label": "INC001",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713876.8362794
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "ed5f1cbc924243a2ac9f7c587b0c657f",
+          "payload": {
+            "error_count": 8,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713876.8362794
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "08780d1006be440d83860612f64e9a40",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "pool exhaustion",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "CPU work",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "memory pressure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "storage quota",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "service failure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "slow query",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800",
+            "27c864d0642d4958aaf8a5bda0031bd7",
+            "1cb5b24e4f4e4ddfb48be4fab3c631fc"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713876.8519073
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "a1ea2b16d5dd429a9ff17be61490359e",
+          "payload": {
+            "citations": [
+              "RB01-3",
+              "RB01-2",
+              "RB01-1"
+            ]
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800",
+            "27c864d0642d4958aaf8a5bda0031bd7",
+            "1cb5b24e4f4e4ddfb48be4fab3c631fc"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713876.8519073
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "69909aec0efd499481deb299d5cedaa5",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba"
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800",
+            "27c864d0642d4958aaf8a5bda0031bd7",
+            "1cb5b24e4f4e4ddfb48be4fab3c631fc"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713876.8519073
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "59ebd5ebdc9e48f29d32ff9166757d87",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "ef52db97fe044bba9ba26da4cbc37800",
+            "27c864d0642d4958aaf8a5bda0031bd7",
+            "1cb5b24e4f4e4ddfb48be4fab3c631fc"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713876.8519073
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "78cc23c0030d4deeb9a9db324b8b440e",
+          "payload": {
+            "plan_hash": "dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713876.8519073
+        },
+        {
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "id": "d5f703ba4fbd47ab928a5f4e536bdc22",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713876.866981
+        },
+        {
+          "id": "342d867332f542d49d8912150b6a62f1",
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "b7e714d4ae7c4ea2af46f9f34d45568d"
+          },
+          "ts": 1796713876.9751115,
+          "schema_version": 1
+        },
+        {
+          "id": "dce61b40861a490ea0781f5eab72b3bc",
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.0036,
+                "max_ms": 0.028,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.003,
+                "max_ms": 0.0327,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0066,
+                "max_ms": 0.0459,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              6.760000542271882e-05,
+              0.05051559999992605,
+              0.10092640000220854
+            ],
+            "elapsed_s": 0.10094240000762511,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713876.9751115,
+          "schema_version": 1
+        },
+        {
+          "id": "16ca4e6e1c1f4ded9e82f85040808e43",
+          "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713876.9751115,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "ef52db97fe044bba9ba26da4cbc37800",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0005499999999999999,
+            "log_count": 8,
+            "max_ms": 0.0049,
+            "pool_rejections": 8,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713876.8362794
+        },
+        {
+          "id": "27c864d0642d4958aaf8a5bda0031bd7",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0005,
+            "pool_rejections": 8,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713876.8519073
+        },
+        {
+          "id": "1cb5b24e4f4e4ddfb48be4fab3c631fc",
+          "observation": {
+            "error_fraction": 1.0,
+            "pool_rejections": 8
+          },
+          "source": "isolated_fixture",
+          "tool": "pool",
+          "ts": 1796713876.8519073
+        }
+      ],
+      "grant_id": "b7e714d4ae7c4ea2af46f9f34d45568d",
+      "hypotheses": [
+        {
+          "cause": "pool exhaustion",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "CPU work",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "10d7f98446a6417c8c9237d1e31df2f1",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "10d7f98446a6417c8c9237d1e31df2f1"
+      },
+      "plan_hash": "dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.13989330641821862,
+        "confidence": 0.8650793502754164,
+        "confidence_threshold": 0.65,
+        "label": "INC001",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB01-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.26261724986499735,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "connection pool exhaustion pool rejections timeout. Compare repeated connection rejection counts with query latency. Slow queries may raise latency without pool rejections. If evidence conflicts, request more read-only observations and do not execute.",
+          "title": "Connection pool exhaustion: alternative diagnosis",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB01-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.22733053895552893,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "Connection pool connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "Connection pool verification",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB01-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.21128287894078296,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+          "title": "Connection pool diagnosis",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P2",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.0036,
+            "max_ms": 0.028,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.003,
+            "max_ms": 0.0327,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0066,
+            "max_ms": 0.0459,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          6.760000542271882e-05,
+          0.05051559999992605,
+          0.10092640000220854
+        ],
+        "elapsed_s": 0.10094240000762511,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 11,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8206434,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 12,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8206434,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 13,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8206434,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 14,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8362794,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"dd60c80460da4b279dd019aa67f63c18\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713876.8362794}"
+      },
+      {
+        "seq": 15,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8362794,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"d75cd5a67e26450cb290b4388dbaade2\",\"payload\":{\"observation_ref\":\"ef52db97fe044bba9ba26da4cbc37800\"},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713876.8362794}"
+      },
+      {
+        "seq": 16,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8362794,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"d0d1c3b2ea1e4636b7ec5091e74cced0\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.13989330641821862,\"confidence\":0.8650793502754164,\"confidence_threshold\":0.65,\"label\":\"INC001\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713876.8362794}"
+      },
+      {
+        "seq": 17,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8362794,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"ed5f1cbc924243a2ac9f7c587b0c657f\",\"payload\":{\"error_count\":8,\"raw_logs_retained\":false},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713876.8362794}"
+      },
+      {
+        "seq": 18,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"08780d1006be440d83860612f64e9a40\",\"payload\":{\"hypotheses\":[{\"cause\":\"pool exhaustion\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\",\"27c864d0642d4958aaf8a5bda0031bd7\",\"1cb5b24e4f4e4ddfb48be4fab3c631fc\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713876.8519073}"
+      },
+      {
+        "seq": 19,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"a1ea2b16d5dd429a9ff17be61490359e\",\"payload\":{\"citations\":[\"RB01-3\",\"RB01-2\",\"RB01-1\"]},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\",\"27c864d0642d4958aaf8a5bda0031bd7\",\"1cb5b24e4f4e4ddfb48be4fab3c631fc\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713876.8519073}"
+      },
+      {
+        "seq": 20,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"69909aec0efd499481deb299d5cedaa5\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba\"},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\",\"27c864d0642d4958aaf8a5bda0031bd7\",\"1cb5b24e4f4e4ddfb48be4fab3c631fc\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713876.8519073}"
+      },
+      {
+        "seq": 21,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"59ebd5ebdc9e48f29d32ff9166757d87\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"ef52db97fe044bba9ba26da4cbc37800\",\"27c864d0642d4958aaf8a5bda0031bd7\",\"1cb5b24e4f4e4ddfb48be4fab3c631fc\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713876.8519073}"
+      },
+      {
+        "seq": 22,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"78cc23c0030d4deeb9a9db324b8b440e\",\"payload\":{\"plan_hash\":\"dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713876.8519073}"
+      },
+      {
+        "seq": 23,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8519073,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 24,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8629863,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"b7e714d4ae7c4ea2af46f9f34d45568d\"}"
+      },
+      {
+        "seq": 25,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.866981,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"d5f703ba4fbd47ab928a5f4e536bdc22\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"dfda58d49450e41260e43458b7b4f00c820dce036cdd2a4032aa6424f3ca14ba\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713876.866981}"
+      },
+      {
+        "seq": 26,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.8699653,
+        "event": "execution intent",
+        "body": "{\"grant\":\"b7e714d4ae7c4ea2af46f9f34d45568d\"}"
+      },
+      {
+        "seq": 27,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.9751115,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.10094240000762511,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0036,\"log_count\":0,\"logs\":[],\"max_ms\":0.028,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.003,\"log_count\":0,\"logs\":[],\"max_ms\":0.0327,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0066,\"log_count\":0,\"logs\":[],\"max_ms\":0.0459,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[6.760000542271882e-05,0.05051559999992605,0.10092640000220854],\"stable\":false}"
+      },
+      {
+        "seq": 28,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.9751115,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"342d867332f542d49d8912150b6a62f1\",\"payload\":{\"grant_id\":\"b7e714d4ae7c4ea2af46f9f34d45568d\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713876.9751115}"
+      },
+      {
+        "seq": 29,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.9751115,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"dce61b40861a490ea0781f5eab72b3bc\",\"payload\":{\"elapsed_s\":0.10094240000762511,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0036,\"log_count\":0,\"logs\":[],\"max_ms\":0.028,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.003,\"log_count\":0,\"logs\":[],\"max_ms\":0.0327,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0066,\"log_count\":0,\"logs\":[],\"max_ms\":0.0459,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[6.760000542271882e-05,0.05051559999992605,0.10092640000220854],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713876.9751115}"
+      },
+      {
+        "seq": 30,
+        "case_id": "10d7f98446a6417c8c9237d1e31df2f1",
+        "ts": 1796713876.9751115,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"10d7f98446a6417c8c9237d1e31df2f1\",\"id\":\"16ca4e6e1c1f4ded9e82f85040808e43\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713876.9751115}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC002",
+    "elapsed_s": 0.1870000000053551,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "032e5d6f6daa4f2796c7996bd880a6a8",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713877.0051894
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "ac2bac6193ae44cabc442c17a0820cf6",
+          "payload": {
+            "observation_ref": "10b23f0c91654865890231f2f914895f"
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713877.0051894
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "1e2383aac8c4470cb13dde5453394688",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.2317640487272059,
+            "confidence": 0.8731214002756112,
+            "confidence_threshold": 0.65,
+            "label": "INC002",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713877.020839
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "d19e5e9c018047f49471e555ad9f6e37",
+          "payload": {
+            "error_count": 0,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713877.020839
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "12477184f5814930837eb04672dc68ed",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "CPU work",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "pool exhaustion",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "memory pressure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "storage quota",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "service failure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "slow query",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f",
+            "f1d9643a843c4ee2a4f4307ebc242cd0",
+            "2b100450dabe49d88f9370d1acd73f65"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713877.0364556
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "c03e43f1459648f9bb933d32e3f61704",
+          "payload": {
+            "citations": [
+              "RB02-3",
+              "RB02-1",
+              "RB02-2"
+            ]
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f",
+            "f1d9643a843c4ee2a4f4307ebc242cd0",
+            "2b100450dabe49d88f9370d1acd73f65"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713877.0364556
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "416f6ebf74e54c9ba87ba917f0455112",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae"
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f",
+            "f1d9643a843c4ee2a4f4307ebc242cd0",
+            "2b100450dabe49d88f9370d1acd73f65"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713877.0364556
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "3e5e9c1a84684cfab3c8ee67e1d45c15",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "10b23f0c91654865890231f2f914895f",
+            "f1d9643a843c4ee2a4f4307ebc242cd0",
+            "2b100450dabe49d88f9370d1acd73f65"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713877.0364556
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "72d0efd8c154492785d4515753d62972",
+          "payload": {
+            "plan_hash": "0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713877.0364556
+        },
+        {
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "id": "e43540e0d21d45a392c708e781d39a7b",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713877.0486867
+        },
+        {
+          "id": "110789389ff14270913b8432c9c7a372",
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "14b8eb5d648040caa704df78a7bd6e5e"
+          },
+          "ts": 1796713877.1611364,
+          "schema_version": 1
+        },
+        {
+          "id": "86906e260d984623b4af6fb1fb8582b9",
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.00625,
+                "max_ms": 0.0394,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0033499999999999997,
+                "max_ms": 0.0315,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0031000000000000003,
+                "max_ms": 0.033,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              0.0001188000023830682,
+              0.0505671999999322,
+              0.10081150000041816
+            ],
+            "elapsed_s": 0.1008216999907745,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713877.16214,
+          "schema_version": 1
+        },
+        {
+          "id": "8090a2bfb29749c1b67f155ac9fd8013",
+          "case_id": "c0ef661990364f93a6c13443b109e26e",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713877.16214,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "10b23f0c91654865890231f2f914895f",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 0.0,
+            "health_fail": 0,
+            "latency_ms": 0.36719999999999997,
+            "log_count": 0,
+            "max_ms": 0.5046,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 8
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713877.0051894
+        },
+        {
+          "id": "f1d9643a843c4ee2a4f4307ebc242cd0",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 0.0,
+            "health_fail": 0,
+            "latency_ms": 0.19774999999999998,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 8
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713877.0364556
+        },
+        {
+          "id": "2b100450dabe49d88f9370d1acd73f65",
+          "observation": {
+            "latency_ms": 0.25045,
+            "work_count": 8
+          },
+          "source": "isolated_fixture",
+          "tool": "cpu",
+          "ts": 1796713877.0364556
+        }
+      ],
+      "grant_id": "14b8eb5d648040caa704df78a7bd6e5e",
+      "hypotheses": [
+        {
+          "cause": "CPU work",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "c0ef661990364f93a6c13443b109e26e",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "c0ef661990364f93a6c13443b109e26e"
+      },
+      "plan_hash": "0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.2317640487272059,
+        "confidence": 0.8731214002756112,
+        "confidence_threshold": 0.65,
+        "label": "INC002",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB02-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.3333298581239372,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "CPU work overload work count latency. Confirm repeated elevated work count, compare against query latency and error fraction. No external process termination. In the isolated fixture only, propose reset if verified and approved.",
+          "title": "CPU work saturation: confirmation",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB02-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.30998598369446173,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval.",
+          "title": "CPU diagnosis",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB02-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.2796868215773991,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "CPU CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "CPU verification",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P4",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.00625,
+            "max_ms": 0.0394,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0033499999999999997,
+            "max_ms": 0.0315,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0031000000000000003,
+            "max_ms": 0.033,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          0.0001188000023830682,
+          0.0505671999999322,
+          0.10081150000041816
+        ],
+        "elapsed_s": 0.1008216999907745,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 31,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713876.9751115,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 32,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713876.989679,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 33,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713876.989679,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 34,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0051894,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"032e5d6f6daa4f2796c7996bd880a6a8\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713877.0051894}"
+      },
+      {
+        "seq": 35,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0051894,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"ac2bac6193ae44cabc442c17a0820cf6\",\"payload\":{\"observation_ref\":\"10b23f0c91654865890231f2f914895f\"},\"refs\":[\"10b23f0c91654865890231f2f914895f\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713877.0051894}"
+      },
+      {
+        "seq": 36,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.020839,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"1e2383aac8c4470cb13dde5453394688\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.2317640487272059,\"confidence\":0.8731214002756112,\"confidence_threshold\":0.65,\"label\":\"INC002\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"10b23f0c91654865890231f2f914895f\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713877.020839}"
+      },
+      {
+        "seq": 37,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.020839,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"d19e5e9c018047f49471e555ad9f6e37\",\"payload\":{\"error_count\":0,\"raw_logs_retained\":false},\"refs\":[\"10b23f0c91654865890231f2f914895f\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713877.020839}"
+      },
+      {
+        "seq": 38,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"12477184f5814930837eb04672dc68ed\",\"payload\":{\"hypotheses\":[{\"cause\":\"CPU work\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"10b23f0c91654865890231f2f914895f\",\"f1d9643a843c4ee2a4f4307ebc242cd0\",\"2b100450dabe49d88f9370d1acd73f65\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713877.0364556}"
+      },
+      {
+        "seq": 39,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"c03e43f1459648f9bb933d32e3f61704\",\"payload\":{\"citations\":[\"RB02-3\",\"RB02-1\",\"RB02-2\"]},\"refs\":[\"10b23f0c91654865890231f2f914895f\",\"f1d9643a843c4ee2a4f4307ebc242cd0\",\"2b100450dabe49d88f9370d1acd73f65\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713877.0364556}"
+      },
+      {
+        "seq": 40,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"416f6ebf74e54c9ba87ba917f0455112\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae\"},\"refs\":[\"10b23f0c91654865890231f2f914895f\",\"f1d9643a843c4ee2a4f4307ebc242cd0\",\"2b100450dabe49d88f9370d1acd73f65\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713877.0364556}"
+      },
+      {
+        "seq": 41,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"3e5e9c1a84684cfab3c8ee67e1d45c15\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"10b23f0c91654865890231f2f914895f\",\"f1d9643a843c4ee2a4f4307ebc242cd0\",\"2b100450dabe49d88f9370d1acd73f65\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713877.0364556}"
+      },
+      {
+        "seq": 42,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"72d0efd8c154492785d4515753d62972\",\"payload\":{\"plan_hash\":\"0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713877.0364556}"
+      },
+      {
+        "seq": 43,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0364556,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 44,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0446875,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"14b8eb5d648040caa704df78a7bd6e5e\"}"
+      },
+      {
+        "seq": 45,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.0486867,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"e43540e0d21d45a392c708e781d39a7b\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"0f1815b85a962f6767187c85d646f56da64eb9b8524453d0cade24551f26a2ae\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713877.0486867}"
+      },
+      {
+        "seq": 46,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.053691,
+        "event": "execution intent",
+        "body": "{\"grant\":\"14b8eb5d648040caa704df78a7bd6e5e\"}"
+      },
+      {
+        "seq": 47,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.1581578,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.1008216999907745,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00625,\"log_count\":0,\"logs\":[],\"max_ms\":0.0394,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0315,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0031000000000000003,\"log_count\":0,\"logs\":[],\"max_ms\":0.033,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.0001188000023830682,0.0505671999999322,0.10081150000041816],\"stable\":false}"
+      },
+      {
+        "seq": 48,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.1611364,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"110789389ff14270913b8432c9c7a372\",\"payload\":{\"grant_id\":\"14b8eb5d648040caa704df78a7bd6e5e\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713877.1611364}"
+      },
+      {
+        "seq": 49,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.16214,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"86906e260d984623b4af6fb1fb8582b9\",\"payload\":{\"elapsed_s\":0.1008216999907745,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00625,\"log_count\":0,\"logs\":[],\"max_ms\":0.0394,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0315,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0031000000000000003,\"log_count\":0,\"logs\":[],\"max_ms\":0.033,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.0001188000023830682,0.0505671999999322,0.10081150000041816],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713877.16214}"
+      },
+      {
+        "seq": 50,
+        "case_id": "c0ef661990364f93a6c13443b109e26e",
+        "ts": 1796713877.16214,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"c0ef661990364f93a6c13443b109e26e\",\"id\":\"8090a2bfb29749c1b67f155ac9fd8013\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713877.16214}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC003",
+    "elapsed_s": 0.17199999999138527,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "b8d26e9f9fbe4265b3c6bbd3b060e9b4",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713877.1851933
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "edaf99184fac406a9b72e1f32fb4393e",
+          "payload": {
+            "observation_ref": "989b76f39aa048ab929eaa189c680d34"
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713877.1851933
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "b56466b44c084bbfb09454e762c3f831",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.08454320483198774,
+            "confidence": 0.8650808478324234,
+            "confidence_threshold": 0.65,
+            "label": "INC003",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713877.1983767
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "0bc7104c8b9648bd9acdbd92917c69be",
+          "payload": {
+            "error_count": 8,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713877.1983767
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "254cd4c3aabc4d078f316313d4ba3650",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "memory pressure",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "pool exhaustion",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "CPU work",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "storage quota",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "service failure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "slow query",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34",
+            "5a5e4a56547b4fe78aa38c0f9b47b485",
+            "5d78d1de1a0541bc8b970ba85d2d3942"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713877.2134278
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "a3bc774ed130495fbb8b44ae8d2da425",
+          "payload": {
+            "citations": [
+              "RB03-2",
+              "RB03-1",
+              "RB03-3"
+            ]
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34",
+            "5a5e4a56547b4fe78aa38c0f9b47b485",
+            "5d78d1de1a0541bc8b970ba85d2d3942"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713877.2134278
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "97d6b0030bab4b2da7bc623151d669fa",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717"
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34",
+            "5a5e4a56547b4fe78aa38c0f9b47b485",
+            "5d78d1de1a0541bc8b970ba85d2d3942"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713877.2134278
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "d9807a3157d9491fbc9cb267662a23be",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "989b76f39aa048ab929eaa189c680d34",
+            "5a5e4a56547b4fe78aa38c0f9b47b485",
+            "5d78d1de1a0541bc8b970ba85d2d3942"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713877.2134278
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "bcbeca92b0ec4695b430d17fbddd7e42",
+          "payload": {
+            "plan_hash": "2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713877.2134278
+        },
+        {
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "id": "9a0cb7a44fd8438fb0836016d17c2132",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713877.2217028
+        },
+        {
+          "id": "5e78213f62b945578391c5a010d63bd6",
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "b55ebeaa30b546628fa5b441d1eabe82"
+          },
+          "ts": 1796713877.3306422,
+          "schema_version": 1
+        },
+        {
+          "id": "96f8e2b1fc0b43c891091805b658e927",
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.00375,
+                "max_ms": 0.0637,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0031000000000000003,
+                "max_ms": 0.0345,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.007350000000000001,
+                "max_ms": 0.0494,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              0.00011680000170599669,
+              0.050309300000662915,
+              0.10097359999781474
+            ],
+            "elapsed_s": 0.10098679999646265,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713877.3377588,
+          "schema_version": 1
+        },
+        {
+          "id": "872dde226ffe4c1f99243025aa81819a",
+          "case_id": "a898951d7bf44697926bc4b45d0807de",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713877.3377588,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "989b76f39aa048ab929eaa189c680d34",
+          "observation": {
+            "allocation_refusals": 8,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0005499999999999999,
+            "log_count": 8,
+            "max_ms": 0.0067,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713877.1851933
+        },
+        {
+          "id": "5a5e4a56547b4fe78aa38c0f9b47b485",
+          "observation": {
+            "allocation_refusals": 8,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0005,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713877.2134278
+        },
+        {
+          "id": "5d78d1de1a0541bc8b970ba85d2d3942",
+          "observation": {
+            "allocation_refusals": 8,
+            "error_fraction": 1.0
+          },
+          "source": "isolated_fixture",
+          "tool": "memory",
+          "ts": 1796713877.2134278
+        }
+      ],
+      "grant_id": "b55ebeaa30b546628fa5b441d1eabe82",
+      "hypotheses": [
+        {
+          "cause": "memory pressure",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "a898951d7bf44697926bc4b45d0807de",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "a898951d7bf44697926bc4b45d0807de"
+      },
+      "plan_hash": "2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.08454320483198774,
+        "confidence": 0.8650808478324234,
+        "confidence_threshold": 0.65,
+        "label": "INC003",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB03-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.2689521654224585,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "Memory allocation refused memory fixture. Inspect refusal events. Never exhaust host memory. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "Memory verification",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB03-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.26414574714097905,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "allocation refused memory fixture. Inspect refusal events. Never exhaust host memory.",
+          "title": "Memory diagnosis",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB03-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.23159084427430446,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "memory pressure allocation refusals memory exhaustion. Repeat bounded allocation refusal observations. Compare service health with storage quota errors. Do not infer real RSS or container OOM from fixture measurements.",
+          "title": "Memory pressure: evidence discrimination",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P2",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.00375,
+            "max_ms": 0.0637,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0031000000000000003,
+            "max_ms": 0.0345,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.007350000000000001,
+            "max_ms": 0.0494,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          0.00011680000170599669,
+          0.050309300000662915,
+          0.10097359999781474
+        ],
+        "elapsed_s": 0.10098679999646265,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 51,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1670284,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 52,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1690433,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 53,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1819386,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 54,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1851933,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"b8d26e9f9fbe4265b3c6bbd3b060e9b4\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713877.1851933}"
+      },
+      {
+        "seq": 55,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1851933,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"edaf99184fac406a9b72e1f32fb4393e\",\"payload\":{\"observation_ref\":\"989b76f39aa048ab929eaa189c680d34\"},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713877.1851933}"
+      },
+      {
+        "seq": 56,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1983767,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"b56466b44c084bbfb09454e762c3f831\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.08454320483198774,\"confidence\":0.8650808478324234,\"confidence_threshold\":0.65,\"label\":\"INC003\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713877.1983767}"
+      },
+      {
+        "seq": 57,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.1983767,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"0bc7104c8b9648bd9acdbd92917c69be\",\"payload\":{\"error_count\":8,\"raw_logs_retained\":false},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713877.1983767}"
+      },
+      {
+        "seq": 58,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"254cd4c3aabc4d078f316313d4ba3650\",\"payload\":{\"hypotheses\":[{\"cause\":\"memory pressure\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\",\"5a5e4a56547b4fe78aa38c0f9b47b485\",\"5d78d1de1a0541bc8b970ba85d2d3942\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713877.2134278}"
+      },
+      {
+        "seq": 59,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"a3bc774ed130495fbb8b44ae8d2da425\",\"payload\":{\"citations\":[\"RB03-2\",\"RB03-1\",\"RB03-3\"]},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\",\"5a5e4a56547b4fe78aa38c0f9b47b485\",\"5d78d1de1a0541bc8b970ba85d2d3942\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713877.2134278}"
+      },
+      {
+        "seq": 60,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"97d6b0030bab4b2da7bc623151d669fa\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717\"},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\",\"5a5e4a56547b4fe78aa38c0f9b47b485\",\"5d78d1de1a0541bc8b970ba85d2d3942\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713877.2134278}"
+      },
+      {
+        "seq": 61,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"d9807a3157d9491fbc9cb267662a23be\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"989b76f39aa048ab929eaa189c680d34\",\"5a5e4a56547b4fe78aa38c0f9b47b485\",\"5d78d1de1a0541bc8b970ba85d2d3942\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713877.2134278}"
+      },
+      {
+        "seq": 62,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"bcbeca92b0ec4695b430d17fbddd7e42\",\"payload\":{\"plan_hash\":\"2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713877.2134278}"
+      },
+      {
+        "seq": 63,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2134278,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 64,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.218721,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"b55ebeaa30b546628fa5b441d1eabe82\"}"
+      },
+      {
+        "seq": 65,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2217028,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"9a0cb7a44fd8438fb0836016d17c2132\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"2cc339a9e25f8394d3c40cc70cd94af3eb27a780c265620c0980574bb7a0d717\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713877.2217028}"
+      },
+      {
+        "seq": 66,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.2268338,
+        "event": "execution intent",
+        "body": "{\"grant\":\"b55ebeaa30b546628fa5b441d1eabe82\"}"
+      },
+      {
+        "seq": 67,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.3306422,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.10098679999646265,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00375,\"log_count\":0,\"logs\":[],\"max_ms\":0.0637,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0031000000000000003,\"log_count\":0,\"logs\":[],\"max_ms\":0.0345,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.007350000000000001,\"log_count\":0,\"logs\":[],\"max_ms\":0.0494,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00011680000170599669,0.050309300000662915,0.10097359999781474],\"stable\":false}"
+      },
+      {
+        "seq": 68,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.3306422,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"5e78213f62b945578391c5a010d63bd6\",\"payload\":{\"grant_id\":\"b55ebeaa30b546628fa5b441d1eabe82\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713877.3306422}"
+      },
+      {
+        "seq": 69,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.3377588,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"96f8e2b1fc0b43c891091805b658e927\",\"payload\":{\"elapsed_s\":0.10098679999646265,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00375,\"log_count\":0,\"logs\":[],\"max_ms\":0.0637,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0031000000000000003,\"log_count\":0,\"logs\":[],\"max_ms\":0.0345,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.007350000000000001,\"log_count\":0,\"logs\":[],\"max_ms\":0.0494,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00011680000170599669,0.050309300000662915,0.10097359999781474],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713877.3377588}"
+      },
+      {
+        "seq": 70,
+        "case_id": "a898951d7bf44697926bc4b45d0807de",
+        "ts": 1796713877.3377588,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"a898951d7bf44697926bc4b45d0807de\",\"id\":\"872dde226ffe4c1f99243025aa81819a\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713877.3377588}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC004",
+    "elapsed_s": 0.1870000000053551,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "4f27dda12554495fb4bf1b965ae1f1da",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713877.36491
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "51276c012da14a0eb778d0b821986ddc",
+          "payload": {
+            "observation_ref": "823486092ae64ae082d71d025f277000"
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713877.3669353
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "8bc3364a79a342f886ff7919ac04ea5a",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.07312143112182035,
+            "confidence": 0.7273658460820056,
+            "confidence_threshold": 0.65,
+            "label": "INC004",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713877.3834186
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "00440dc613894ca497f8d0d6e7fe562a",
+          "payload": {
+            "error_count": 8,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713877.3834186
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "d043cf6af5304b2593e25764185976b8",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "service failure",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "pool exhaustion",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "CPU work",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "memory pressure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "storage quota",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "slow query",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000",
+            "293043222b324e3b817facdc3058bac8",
+            "0e1c36c3c9604ecebf61a1976b70b9ce"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713877.395178
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "cc5b32be5c714965be8de0aa7f12aca9",
+          "payload": {
+            "citations": [
+              "RB04-3",
+              "RB04-2",
+              "RB04-1"
+            ]
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000",
+            "293043222b324e3b817facdc3058bac8",
+            "0e1c36c3c9604ecebf61a1976b70b9ce"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713877.395178
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "77c2615ee0c843bd866413b2edd10043",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b"
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000",
+            "293043222b324e3b817facdc3058bac8",
+            "0e1c36c3c9604ecebf61a1976b70b9ce"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713877.395178
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "a1378c090eb14b5c9ffd5b47258873f7",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "823486092ae64ae082d71d025f277000",
+            "293043222b324e3b817facdc3058bac8",
+            "0e1c36c3c9604ecebf61a1976b70b9ce"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713877.395178
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "b196b25614a041478de35ab330fc6441",
+          "payload": {
+            "plan_hash": "7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713877.395178
+        },
+        {
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "id": "19a931f295fe44dfbcf7bb5382d9c682",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713877.395178
+        },
+        {
+          "id": "863470aba64b4cae8cf0766aeabc6161",
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "a4fba9271d7c4e47a8f991c3aed8c988"
+          },
+          "ts": 1796713877.5242243,
+          "schema_version": 1
+        },
+        {
+          "id": "73e9e5cf21764841b0e6f9ad3e331367",
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.00455,
+                "max_ms": 0.0469,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.00315,
+                "max_ms": 0.0314,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.00765,
+                "max_ms": 0.0514,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              0.00011229999654460698,
+              0.050292200001422316,
+              0.10155849999864586
+            ],
+            "elapsed_s": 0.10157240000262391,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713877.524659,
+          "schema_version": 1
+        },
+        {
+          "id": "58e4de7d638b48a985a91c42f1b2a0b7",
+          "case_id": "bf6180833f454e9494f184975a03686c",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713877.5256877,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "823486092ae64ae082d71d025f277000",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0012000000000000001,
+            "log_count": 8,
+            "max_ms": 0.0085,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713877.3669353
+        },
+        {
+          "id": "293043222b324e3b817facdc3058bac8",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.00075,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713877.395178
+        },
+        {
+          "id": "0e1c36c3c9604ecebf61a1976b70b9ce",
+          "observation": {
+            "error_fraction": 1.0,
+            "health_fail": 1
+          },
+          "source": "isolated_fixture",
+          "tool": "service",
+          "ts": 1796713877.395178
+        }
+      ],
+      "grant_id": "a4fba9271d7c4e47a8f991c3aed8c988",
+      "hypotheses": [
+        {
+          "cause": "service failure",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "bf6180833f454e9494f184975a03686c",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "bf6180833f454e9494f184975a03686c"
+      },
+      "plan_hash": "7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.07312143112182035,
+        "confidence": 0.7273658460820056,
+        "confidence_threshold": 0.65,
+        "label": "INC004",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB04-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.3085598422308594,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "service failure health fail unavailable. Compare error fraction, pool, allocation and quota evidence. Only propose reset of the isolated fixture when alternatives are excluded; real service restart is unavailable.",
+          "title": "Service failure and dependencies",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.25261176269068303,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "Service verification",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.22178424522329807,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "service unavailable health failures. Verify independent probe. Reset fixture after approval.",
+          "title": "Service diagnosis",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P2",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.00455,
+            "max_ms": 0.0469,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.00315,
+            "max_ms": 0.0314,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.00765,
+            "max_ms": 0.0514,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          0.00011229999654460698,
+          0.050292200001422316,
+          0.10155849999864586
+        ],
+        "elapsed_s": 0.10157240000262391,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 71,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3377588,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 72,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3377588,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 73,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3534017,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 74,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.36491,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"4f27dda12554495fb4bf1b965ae1f1da\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713877.36491}"
+      },
+      {
+        "seq": 75,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3669353,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"51276c012da14a0eb778d0b821986ddc\",\"payload\":{\"observation_ref\":\"823486092ae64ae082d71d025f277000\"},\"refs\":[\"823486092ae64ae082d71d025f277000\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713877.3669353}"
+      },
+      {
+        "seq": 76,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3834186,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"8bc3364a79a342f886ff7919ac04ea5a\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.07312143112182035,\"confidence\":0.7273658460820056,\"confidence_threshold\":0.65,\"label\":\"INC004\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"823486092ae64ae082d71d025f277000\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713877.3834186}"
+      },
+      {
+        "seq": 77,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.3834186,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"00440dc613894ca497f8d0d6e7fe562a\",\"payload\":{\"error_count\":8,\"raw_logs_retained\":false},\"refs\":[\"823486092ae64ae082d71d025f277000\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713877.3834186}"
+      },
+      {
+        "seq": 78,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"d043cf6af5304b2593e25764185976b8\",\"payload\":{\"hypotheses\":[{\"cause\":\"service failure\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"823486092ae64ae082d71d025f277000\",\"293043222b324e3b817facdc3058bac8\",\"0e1c36c3c9604ecebf61a1976b70b9ce\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 79,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"cc5b32be5c714965be8de0aa7f12aca9\",\"payload\":{\"citations\":[\"RB04-3\",\"RB04-2\",\"RB04-1\"]},\"refs\":[\"823486092ae64ae082d71d025f277000\",\"293043222b324e3b817facdc3058bac8\",\"0e1c36c3c9604ecebf61a1976b70b9ce\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 80,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"77c2615ee0c843bd866413b2edd10043\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b\"},\"refs\":[\"823486092ae64ae082d71d025f277000\",\"293043222b324e3b817facdc3058bac8\",\"0e1c36c3c9604ecebf61a1976b70b9ce\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 81,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"a1378c090eb14b5c9ffd5b47258873f7\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"823486092ae64ae082d71d025f277000\",\"293043222b324e3b817facdc3058bac8\",\"0e1c36c3c9604ecebf61a1976b70b9ce\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 82,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"b196b25614a041478de35ab330fc6441\",\"payload\":{\"plan_hash\":\"7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 83,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 84,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"a4fba9271d7c4e47a8f991c3aed8c988\"}"
+      },
+      {
+        "seq": 85,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.395178,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"19a931f295fe44dfbcf7bb5382d9c682\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"7d5c9ec8939f78beaead639fe986832f0ed8853110734e6bc31702067a0a707b\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713877.395178}"
+      },
+      {
+        "seq": 86,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.4132147,
+        "event": "execution intent",
+        "body": "{\"grant\":\"a4fba9271d7c4e47a8f991c3aed8c988\"}"
+      },
+      {
+        "seq": 87,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.518432,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.10157240000262391,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00455,\"log_count\":0,\"logs\":[],\"max_ms\":0.0469,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00315,\"log_count\":0,\"logs\":[],\"max_ms\":0.0314,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00765,\"log_count\":0,\"logs\":[],\"max_ms\":0.0514,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00011229999654460698,0.050292200001422316,0.10155849999864586],\"stable\":false}"
+      },
+      {
+        "seq": 88,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.52431,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"863470aba64b4cae8cf0766aeabc6161\",\"payload\":{\"grant_id\":\"a4fba9271d7c4e47a8f991c3aed8c988\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713877.5242243}"
+      },
+      {
+        "seq": 89,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.524659,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"73e9e5cf21764841b0e6f9ad3e331367\",\"payload\":{\"elapsed_s\":0.10157240000262391,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00455,\"log_count\":0,\"logs\":[],\"max_ms\":0.0469,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00315,\"log_count\":0,\"logs\":[],\"max_ms\":0.0314,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00765,\"log_count\":0,\"logs\":[],\"max_ms\":0.0514,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00011229999654460698,0.050292200001422316,0.10155849999864586],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713877.524659}"
+      },
+      {
+        "seq": 90,
+        "case_id": "bf6180833f454e9494f184975a03686c",
+        "ts": 1796713877.5256877,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"bf6180833f454e9494f184975a03686c\",\"id\":\"58e4de7d638b48a985a91c42f1b2a0b7\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713877.5256877}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC005",
+    "elapsed_s": 0.3600000000005821,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "9c6b96601bde4a48808122aafbbfa882",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713877.543971
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "a983d816cfc14402b8a0140ed8b0e5f5",
+          "payload": {
+            "observation_ref": "92f1dba2ca1a4aa4ba6071e792f3881d"
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713877.6243343
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "b5b4ee8343e24b1292858ada4e433226",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.2317640487272059,
+            "confidence": 0.9748851321363107,
+            "confidence_threshold": 0.65,
+            "label": "INC005",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713877.6341643
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "5799f332a3114bddb3f6953dd3967e87",
+          "payload": {
+            "error_count": 0,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713877.6344354
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "a9c52b716e974ebdaf45691796c85305",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "slow query",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "pool exhaustion",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "CPU work",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "memory pressure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "storage quota",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "service failure",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d",
+            "e8e2a8605b804502935828ded6fd4ebd",
+            "e14cdceeb5dc4279a85efd40da4afa3f"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713877.7557745
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "9034b20d1f544ea29a006b5825711adb",
+          "payload": {
+            "citations": [
+              "RB05-2",
+              "RB05-3",
+              "RB05-1"
+            ]
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d",
+            "e8e2a8605b804502935828ded6fd4ebd",
+            "e14cdceeb5dc4279a85efd40da4afa3f"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713877.7557745
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "0875fd69125a4024b173cfe36b6a6a80",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7"
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d",
+            "e8e2a8605b804502935828ded6fd4ebd",
+            "e14cdceeb5dc4279a85efd40da4afa3f"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713877.7557745
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "c21f234266ac40e49222645e73649cf6",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "92f1dba2ca1a4aa4ba6071e792f3881d",
+            "e8e2a8605b804502935828ded6fd4ebd",
+            "e14cdceeb5dc4279a85efd40da4afa3f"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713877.7557745
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "9c680c516a8747c799e93bc355784541",
+          "payload": {
+            "plan_hash": "0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713877.7557745
+        },
+        {
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "id": "98c47fb5beca4530a2b29d92484d7376",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713877.7638295
+        },
+        {
+          "id": "b7b90268e25c4c48b2230cc069c57e7a",
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "e2355840b0c64ca395088f5772236b06"
+          },
+          "ts": 1796713877.8771923,
+          "schema_version": 1
+        },
+        {
+          "id": "728246b55543451ba1aad80ab154679f",
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.0033499999999999997,
+                "max_ms": 0.0447,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0071,
+                "max_ms": 0.0471,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.0066,
+                "max_ms": 0.0505,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              8.489999163430184e-05,
+              0.05042830000456888,
+              0.10118759999750182
+            ],
+            "elapsed_s": 0.1011999000038486,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713877.8791845,
+          "schema_version": 1
+        },
+        {
+          "id": "5059d5ad91174377a84d45cb1beee4c6",
+          "case_id": "3d5e24927b5a409596242703c6499c88",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713877.8791845,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "92f1dba2ca1a4aa4ba6071e792f3881d",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 0.0,
+            "health_fail": 0,
+            "latency_ms": 6.57835,
+            "log_count": 0,
+            "max_ms": 15.4251,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713877.6243343
+        },
+        {
+          "id": "e8e2a8605b804502935828ded6fd4ebd",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 0.0,
+            "health_fail": 0,
+            "latency_ms": 6.32495,
+            "pool_rejections": 0,
+            "quota_refusals": 0,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713877.7557745
+        },
+        {
+          "id": "e14cdceeb5dc4279a85efd40da4afa3f",
+          "observation": {
+            "latency_ms": 6.5084,
+            "max_ms": 6.7296,
+            "pool_rejections": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "query",
+          "ts": 1796713877.7557745
+        }
+      ],
+      "grant_id": "e2355840b0c64ca395088f5772236b06",
+      "hypotheses": [
+        {
+          "cause": "slow query",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "3d5e24927b5a409596242703c6499c88",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "3d5e24927b5a409596242703c6499c88"
+      },
+      "plan_hash": "0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.2317640487272059,
+        "confidence": 0.9748851321363107,
+        "confidence_threshold": 0.65,
+        "label": "INC005",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB05-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.2749287706719848,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "Slow query database query latency high. Inspect measured query timing and error fraction. Compare baseline. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "Slow query verification",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB05-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.21960112958188688,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "slow query latency database query duration. Repeat read-only query timing and compare connection pool rejections and CPU work indicators. Avoid interpreting simulator timing as database EXPLAIN or production telemetry.",
+          "title": "Slow query: timing evidence",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB05-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.20841449586386693,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "database query latency high. Inspect measured query timing and error fraction. Compare baseline.",
+          "title": "Slow query diagnosis",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P3",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.0033499999999999997,
+            "max_ms": 0.0447,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0071,
+            "max_ms": 0.0471,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.0066,
+            "max_ms": 0.0505,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          8.489999163430184e-05,
+          0.05042830000456888,
+          0.10118759999750182
+        ],
+        "elapsed_s": 0.1011999000038486,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 91,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.5323677,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 92,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.53875,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 93,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.543971,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 94,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.543971,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"9c6b96601bde4a48808122aafbbfa882\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713877.543971}"
+      },
+      {
+        "seq": 95,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.6243343,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"a983d816cfc14402b8a0140ed8b0e5f5\",\"payload\":{\"observation_ref\":\"92f1dba2ca1a4aa4ba6071e792f3881d\"},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713877.6243343}"
+      },
+      {
+        "seq": 96,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.6341643,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"b5b4ee8343e24b1292858ada4e433226\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.2317640487272059,\"confidence\":0.9748851321363107,\"confidence_threshold\":0.65,\"label\":\"INC005\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713877.6341643}"
+      },
+      {
+        "seq": 97,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.6344893,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"5799f332a3114bddb3f6953dd3967e87\",\"payload\":{\"error_count\":0,\"raw_logs_retained\":false},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713877.6344354}"
+      },
+      {
+        "seq": 98,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7557745,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"a9c52b716e974ebdaf45691796c85305\",\"payload\":{\"hypotheses\":[{\"cause\":\"slow query\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"storage quota\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\",\"e8e2a8605b804502935828ded6fd4ebd\",\"e14cdceeb5dc4279a85efd40da4afa3f\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713877.7557745}"
+      },
+      {
+        "seq": 99,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7557745,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"9034b20d1f544ea29a006b5825711adb\",\"payload\":{\"citations\":[\"RB05-2\",\"RB05-3\",\"RB05-1\"]},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\",\"e8e2a8605b804502935828ded6fd4ebd\",\"e14cdceeb5dc4279a85efd40da4afa3f\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713877.7557745}"
+      },
+      {
+        "seq": 100,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7557745,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"0875fd69125a4024b173cfe36b6a6a80\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7\"},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\",\"e8e2a8605b804502935828ded6fd4ebd\",\"e14cdceeb5dc4279a85efd40da4afa3f\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713877.7557745}"
+      },
+      {
+        "seq": 101,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7557745,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"c21f234266ac40e49222645e73649cf6\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"92f1dba2ca1a4aa4ba6071e792f3881d\",\"e8e2a8605b804502935828ded6fd4ebd\",\"e14cdceeb5dc4279a85efd40da4afa3f\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713877.7557745}"
+      },
+      {
+        "seq": 102,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7557745,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"9c680c516a8747c799e93bc355784541\",\"payload\":{\"plan_hash\":\"0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713877.7557745}"
+      },
+      {
+        "seq": 103,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7567751,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 104,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7609143,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"e2355840b0c64ca395088f5772236b06\"}"
+      },
+      {
+        "seq": 105,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.7638295,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"98c47fb5beca4530a2b29d92484d7376\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"0c1bdcf43ba46c06bbed19772acb8e2d0ffc613237cefe9133b6a5b6a8958fa7\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713877.7638295}"
+      },
+      {
+        "seq": 106,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.767828,
+        "event": "execution intent",
+        "body": "{\"grant\":\"e2355840b0c64ca395088f5772236b06\"}"
+      },
+      {
+        "seq": 107,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.8721998,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.1011999000038486,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0447,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0071,\"log_count\":0,\"logs\":[],\"max_ms\":0.0471,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0066,\"log_count\":0,\"logs\":[],\"max_ms\":0.0505,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.489999163430184e-05,0.05042830000456888,0.10118759999750182],\"stable\":false}"
+      },
+      {
+        "seq": 108,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.8771923,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"b7b90268e25c4c48b2230cc069c57e7a\",\"payload\":{\"grant_id\":\"e2355840b0c64ca395088f5772236b06\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713877.8771923}"
+      },
+      {
+        "seq": 109,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.8791845,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"728246b55543451ba1aad80ab154679f\",\"payload\":{\"elapsed_s\":0.1011999000038486,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0447,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0071,\"log_count\":0,\"logs\":[],\"max_ms\":0.0471,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0066,\"log_count\":0,\"logs\":[],\"max_ms\":0.0505,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.489999163430184e-05,0.05042830000456888,0.10118759999750182],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713877.8791845}"
+      },
+      {
+        "seq": 110,
+        "case_id": "3d5e24927b5a409596242703c6499c88",
+        "ts": 1796713877.8791845,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"3d5e24927b5a409596242703c6499c88\",\"id\":\"5059d5ad91174377a84d45cb1beee4c6\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713877.8791845}"
+      }
+    ]
+  },
+  {
+    "fixture_truth_harness_only": "INC006",
+    "elapsed_s": 0.1869999999908032,
+    "case": {
+      "agent_trace": [
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "c053c1a86a9b452282e318c57ab8593a",
+          "payload": {
+            "profile": "deterministic_mock"
+          },
+          "refs": [],
+          "role": "Supervisor",
+          "schema_version": 1,
+          "status": "started",
+          "task": "route",
+          "ts": 1796713877.9042096
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "3302232e8f42455eb415e3d7c90d899b",
+          "payload": {
+            "observation_ref": "47ba705313e6408a98a84698468278cc"
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc"
+          ],
+          "role": "AG01 Monitoring",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "probe",
+          "ts": 1796713877.905205
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "83f836d75d66489aa01922ffb8953dd6",
+          "payload": {
+            "anomaly": true,
+            "anomaly_score": -0.0728276523734579,
+            "confidence": 0.8650826051020117,
+            "confidence_threshold": 0.65,
+            "label": "INC006",
+            "origin": "supplied",
+            "run_id": "132cdb9aea704966be846d4ed12892eb",
+            "threshold_status": "prototype default; not validated"
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc"
+          ],
+          "role": "AG02 Classification",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "predict",
+          "ts": 1796713877.911091
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "3fea162635924f558434ba23f4c921aa",
+          "payload": {
+            "error_count": 8,
+            "raw_logs_retained": false
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc"
+          ],
+          "role": "AG03 Log Analysis",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "pattern counts",
+          "ts": 1796713877.911091
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "237e5184aed04b1b8d956bb50fcebbb4",
+          "payload": {
+            "hypotheses": [
+              {
+                "cause": "storage quota",
+                "corroborated": true,
+                "support": 2.0
+              },
+              {
+                "cause": "pool exhaustion",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "CPU work",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "memory pressure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "service failure",
+                "corroborated": false,
+                "support": 0.0
+              },
+              {
+                "cause": "slow query",
+                "corroborated": false,
+                "support": 0.0
+              }
+            ],
+            "profile": "mock_langgraph"
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc",
+            "5ee9e192a1604637b2da9d114d506ec8",
+            "777c59235c0049f9b9b1e1e338dc2f42"
+          ],
+          "role": "AG04 Root Cause",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "rank and check alternatives",
+          "ts": 1796713877.9307556
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "2dc7d9bb0a8d408dbe183d4a6b19d353",
+          "payload": {
+            "citations": [
+              "RB06-1",
+              "RB06-2",
+              "RB06-3"
+            ]
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc",
+            "5ee9e192a1604637b2da9d114d506ec8",
+            "777c59235c0049f9b9b1e1e338dc2f42"
+          ],
+          "role": "AG05 Retrieval",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "scoped retrieval",
+          "ts": 1796713877.9307556
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "68796aa0a5af4d11849f5191f19c4e20",
+          "payload": {
+            "alternative": "escalate without change",
+            "plan_hash": "fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5"
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc",
+            "5ee9e192a1604637b2da9d114d506ec8",
+            "777c59235c0049f9b9b1e1e338dc2f42"
+          ],
+          "role": "AG06 Planning",
+          "schema_version": 1,
+          "status": "complete",
+          "task": "propose fixture reset",
+          "ts": 1796713877.9307556
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "32eb19e519454f4ca39695fd4b3ec608",
+          "payload": {
+            "action": "reset_fixture",
+            "real_mutation": false
+          },
+          "refs": [
+            "47ba705313e6408a98a84698468278cc",
+            "5ee9e192a1604637b2da9d114d506ec8",
+            "777c59235c0049f9b9b1e1e338dc2f42"
+          ],
+          "role": "AG07 Security",
+          "schema_version": 1,
+          "status": "approval_required",
+          "task": "allowlist validation",
+          "ts": 1796713877.9307556
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "89d32261f2cc4603adf53751401b73cb",
+          "payload": {
+            "plan_hash": "fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "waiting",
+          "task": "interrupt",
+          "ts": 1796713877.9307556
+        },
+        {
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "id": "da8b8907a7db400191ece3c4d7fb6d8f",
+          "payload": {
+            "actor": "demo-approver",
+            "plan_hash": "fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5"
+          },
+          "refs": [],
+          "role": "AG08 Approval",
+          "schema_version": 1,
+          "status": "approve",
+          "task": "human decision",
+          "ts": 1796713877.943352
+        },
+        {
+          "id": "97c3b531bf73459dba18c486550f3571",
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "role": "AG09 Execution",
+          "task": "bounded fixture reset",
+          "status": "complete",
+          "refs": [],
+          "payload": {
+            "grant_id": "51693642db684a5ea4a8e0a1e8a2836b"
+          },
+          "ts": 1796713878.0634403,
+          "schema_version": 1
+        },
+        {
+          "id": "787cdabc20824b8997b5aadd29508fdc",
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "role": "AG10 Verification",
+          "task": "independent post-action probes",
+          "status": "fixture_probe_success",
+          "refs": [],
+          "payload": {
+            "observations": [
+              {
+                "latency_ms": 0.00375,
+                "max_ms": 0.0441,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.015349999999999999,
+                "max_ms": 0.1526,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              },
+              {
+                "latency_ms": 0.01465,
+                "max_ms": 0.0875,
+                "error_fraction": 0.0,
+                "pool_rejections": 0,
+                "work_count": 0,
+                "allocation_refusals": 0,
+                "quota_refusals": 0,
+                "health_fail": 0,
+                "log_count": 0,
+                "logs": []
+              }
+            ],
+            "offsets_s": [
+              8.630000229459256e-05,
+              0.05088370000885334,
+              0.10139650000201073
+            ],
+            "elapsed_s": 0.10142800000903662,
+            "stable": false,
+            "fixture_probe_success": true,
+            "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+          },
+          "ts": 1796713878.068189,
+          "schema_version": 1
+        },
+        {
+          "id": "323840fef5a2408a9681cdb24441e294",
+          "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+          "role": "Supervisor",
+          "task": "report",
+          "status": "RESOLVED",
+          "refs": [],
+          "payload": {
+            "stability_confirmed": false
+          },
+          "ts": 1796713878.068189,
+          "schema_version": 1
+        }
+      ],
+      "description": "Explicit isolated fixture demonstration",
+      "diagnostic_profile": "mock_langgraph",
+      "diagnostic_transport": "direct_fixture",
+      "evidence": [
+        {
+          "id": "47ba705313e6408a98a84698468278cc",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.00115,
+            "log_count": 8,
+            "max_ms": 0.0091,
+            "pool_rejections": 0,
+            "quota_refusals": 8,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "ts": 1796713877.905205
+        },
+        {
+          "id": "5ee9e192a1604637b2da9d114d506ec8",
+          "observation": {
+            "allocation_refusals": 0,
+            "error_fraction": 1.0,
+            "health_fail": 1,
+            "latency_ms": 0.0006,
+            "pool_rejections": 0,
+            "quota_refusals": 8,
+            "work_count": 0
+          },
+          "source": "isolated_fixture",
+          "tool": "health",
+          "ts": 1796713877.9307556
+        },
+        {
+          "id": "777c59235c0049f9b9b1e1e338dc2f42",
+          "observation": {
+            "error_fraction": 1.0,
+            "quota_refusals": 8
+          },
+          "source": "isolated_fixture",
+          "tool": "disk",
+          "ts": 1796713877.9307556
+        }
+      ],
+      "grant_id": "51693642db684a5ea4a8e0a1e8a2836b",
+      "hypotheses": [
+        {
+          "cause": "storage quota",
+          "corroborated": true,
+          "support": 2.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "corroborated": false,
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "corroborated": false,
+          "support": 0.0
+        }
+      ],
+      "id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+      "plan": {
+        "action": "reset_fixture",
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "params": {},
+        "policy_version": 1,
+        "revision": 1,
+        "target": "5f2f55e69cca41e79a5161a2cdbe8a08"
+      },
+      "plan_hash": "fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5",
+      "prediction": {
+        "anomaly": true,
+        "anomaly_score": -0.0728276523734579,
+        "confidence": 0.8650826051020117,
+        "confidence_threshold": 0.65,
+        "label": "INC006",
+        "origin": "supplied",
+        "run_id": "132cdb9aea704966be846d4ed12892eb",
+        "threshold_status": "prototype default; not validated"
+      },
+      "profile": "v3_isolated_fixture",
+      "revision": 1,
+      "runbooks": [
+        {
+          "id": "RB06-1",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.35079163841685557,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk.",
+          "title": "Storage diagnosis",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB06-2",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.3202258122316267,
+          "source": "project-authored prototype runbook",
+          "status": "active",
+          "text": "Storage scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "title": "Storage verification",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB06-3",
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "retrieval_passes": 2,
+          "revision": 1,
+          "scope": "lab",
+          "score": 0.30547039570516615,
+          "source": "V3 project-authored fixture runbook",
+          "status": "active",
+          "text": "storage quota disk exhaustion quota refusals. Distinguish fixture quota errors from permission errors and service unavailability. No file deletion or host disk cleanup is permitted.",
+          "title": "Storage quota: write refusal",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "severity": "P2",
+      "source": "manual",
+      "status": "RESOLVED",
+      "recovery": {
+        "observations": [
+          {
+            "latency_ms": 0.00375,
+            "max_ms": 0.0441,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.015349999999999999,
+            "max_ms": 0.1526,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          },
+          {
+            "latency_ms": 0.01465,
+            "max_ms": 0.0875,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0,
+            "logs": []
+          }
+        ],
+        "offsets_s": [
+          8.630000229459256e-05,
+          0.05088370000885334,
+          0.10139650000201073
+        ],
+        "elapsed_s": 0.10142800000903662,
+        "stable": false,
+        "fixture_probe_success": true,
+        "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+      }
+    },
+    "timeline": [
+      {
+        "seq": 111,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.885653,
+        "event": "registered",
+        "body": "{\"source\":\"manual\"}"
+      },
+      {
+        "seq": 112,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.8916495,
+        "event": "fixture attached",
+        "body": "{\"profile\":\"v3_isolated_fixture\"}"
+      },
+      {
+        "seq": 113,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9002075,
+        "event": "approver assigned",
+        "body": "{\"actor\":\"demo-op\",\"approver\":\"demo-approver\"}"
+      },
+      {
+        "seq": 114,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9042096,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"c053c1a86a9b452282e318c57ab8593a\",\"payload\":{\"profile\":\"deterministic_mock\"},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"started\",\"task\":\"route\",\"ts\":1796713877.9042096}"
+      },
+      {
+        "seq": 115,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.905205,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"3302232e8f42455eb415e3d7c90d899b\",\"payload\":{\"observation_ref\":\"47ba705313e6408a98a84698468278cc\"},\"refs\":[\"47ba705313e6408a98a84698468278cc\"],\"role\":\"AG01 Monitoring\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"probe\",\"ts\":1796713877.905205}"
+      },
+      {
+        "seq": 116,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.911091,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"83f836d75d66489aa01922ffb8953dd6\",\"payload\":{\"anomaly\":true,\"anomaly_score\":-0.0728276523734579,\"confidence\":0.8650826051020117,\"confidence_threshold\":0.65,\"label\":\"INC006\",\"origin\":\"supplied\",\"run_id\":\"132cdb9aea704966be846d4ed12892eb\",\"threshold_status\":\"prototype default; not validated\"},\"refs\":[\"47ba705313e6408a98a84698468278cc\"],\"role\":\"AG02 Classification\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"predict\",\"ts\":1796713877.911091}"
+      },
+      {
+        "seq": 117,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.911091,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"3fea162635924f558434ba23f4c921aa\",\"payload\":{\"error_count\":8,\"raw_logs_retained\":false},\"refs\":[\"47ba705313e6408a98a84698468278cc\"],\"role\":\"AG03 Log Analysis\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"pattern counts\",\"ts\":1796713877.911091}"
+      },
+      {
+        "seq": 118,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"237e5184aed04b1b8d956bb50fcebbb4\",\"payload\":{\"hypotheses\":[{\"cause\":\"storage quota\",\"corroborated\":true,\"support\":2.0},{\"cause\":\"pool exhaustion\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"CPU work\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"memory pressure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"service failure\",\"corroborated\":false,\"support\":0.0},{\"cause\":\"slow query\",\"corroborated\":false,\"support\":0.0}],\"profile\":\"mock_langgraph\"},\"refs\":[\"47ba705313e6408a98a84698468278cc\",\"5ee9e192a1604637b2da9d114d506ec8\",\"777c59235c0049f9b9b1e1e338dc2f42\"],\"role\":\"AG04 Root Cause\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"rank and check alternatives\",\"ts\":1796713877.9307556}"
+      },
+      {
+        "seq": 119,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"2dc7d9bb0a8d408dbe183d4a6b19d353\",\"payload\":{\"citations\":[\"RB06-1\",\"RB06-2\",\"RB06-3\"]},\"refs\":[\"47ba705313e6408a98a84698468278cc\",\"5ee9e192a1604637b2da9d114d506ec8\",\"777c59235c0049f9b9b1e1e338dc2f42\"],\"role\":\"AG05 Retrieval\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"scoped retrieval\",\"ts\":1796713877.9307556}"
+      },
+      {
+        "seq": 120,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"68796aa0a5af4d11849f5191f19c4e20\",\"payload\":{\"alternative\":\"escalate without change\",\"plan_hash\":\"fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5\"},\"refs\":[\"47ba705313e6408a98a84698468278cc\",\"5ee9e192a1604637b2da9d114d506ec8\",\"777c59235c0049f9b9b1e1e338dc2f42\"],\"role\":\"AG06 Planning\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"propose fixture reset\",\"ts\":1796713877.9307556}"
+      },
+      {
+        "seq": 121,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"32eb19e519454f4ca39695fd4b3ec608\",\"payload\":{\"action\":\"reset_fixture\",\"real_mutation\":false},\"refs\":[\"47ba705313e6408a98a84698468278cc\",\"5ee9e192a1604637b2da9d114d506ec8\",\"777c59235c0049f9b9b1e1e338dc2f42\"],\"role\":\"AG07 Security\",\"schema_version\":1,\"status\":\"approval_required\",\"task\":\"allowlist validation\",\"ts\":1796713877.9307556}"
+      },
+      {
+        "seq": 122,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"89d32261f2cc4603adf53751401b73cb\",\"payload\":{\"plan_hash\":\"fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"waiting\",\"task\":\"interrupt\",\"ts\":1796713877.9307556}"
+      },
+      {
+        "seq": 123,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "plan proposed",
+        "body": "{\"plan_hash\":\"fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5\",\"profile\":\"mock_langgraph\"}"
+      },
+      {
+        "seq": 124,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.9307556,
+        "event": "approved",
+        "body": "{\"actor\":\"demo-approver\",\"grant_id\":\"51693642db684a5ea4a8e0a1e8a2836b\"}"
+      },
+      {
+        "seq": 125,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.943352,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"da8b8907a7db400191ece3c4d7fb6d8f\",\"payload\":{\"actor\":\"demo-approver\",\"plan_hash\":\"fc7b20197e23b97e6b446c1678740c2b664faa3bdaed0ff0edfbe508f45f58c5\"},\"refs\":[],\"role\":\"AG08 Approval\",\"schema_version\":1,\"status\":\"approve\",\"task\":\"human decision\",\"ts\":1796713877.943352}"
+      },
+      {
+        "seq": 126,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713877.943352,
+        "event": "execution intent",
+        "body": "{\"grant\":\"51693642db684a5ea4a8e0a1e8a2836b\"}"
+      },
+      {
+        "seq": 127,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713878.0535686,
+        "event": "verification",
+        "body": "{\"elapsed_s\":0.10142800000903662,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00375,\"log_count\":0,\"logs\":[],\"max_ms\":0.0441,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.015349999999999999,\"log_count\":0,\"logs\":[],\"max_ms\":0.1526,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.01465,\"log_count\":0,\"logs\":[],\"max_ms\":0.0875,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.630000229459256e-05,0.05088370000885334,0.10139650000201073],\"stable\":false}"
+      },
+      {
+        "seq": 128,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713878.064029,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"97c3b531bf73459dba18c486550f3571\",\"payload\":{\"grant_id\":\"51693642db684a5ea4a8e0a1e8a2836b\"},\"refs\":[],\"role\":\"AG09 Execution\",\"schema_version\":1,\"status\":\"complete\",\"task\":\"bounded fixture reset\",\"ts\":1796713878.0634403}"
+      },
+      {
+        "seq": 129,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713878.068189,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"787cdabc20824b8997b5aadd29508fdc\",\"payload\":{\"elapsed_s\":0.10142800000903662,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00375,\"log_count\":0,\"logs\":[],\"max_ms\":0.0441,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.015349999999999999,\"log_count\":0,\"logs\":[],\"max_ms\":0.1526,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.01465,\"log_count\":0,\"logs\":[],\"max_ms\":0.0875,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.630000229459256e-05,0.05088370000885334,0.10139650000201073],\"stable\":false},\"refs\":[],\"role\":\"AG10 Verification\",\"schema_version\":1,\"status\":\"fixture_probe_success\",\"task\":\"independent post-action probes\",\"ts\":1796713878.068189}"
+      },
+      {
+        "seq": 130,
+        "case_id": "5f2f55e69cca41e79a5161a2cdbe8a08",
+        "ts": 1796713878.068189,
+        "event": "agent finding",
+        "body": "{\"case_id\":\"5f2f55e69cca41e79a5161a2cdbe8a08\",\"id\":\"323840fef5a2408a9681cdb24441e294\",\"payload\":{\"stability_confirmed\":false},\"refs\":[],\"role\":\"Supervisor\",\"schema_version\":1,\"status\":\"RESOLVED\",\"task\":\"report\",\"ts\":1796713878.068189}"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "RB01-2",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Connection pool verification",
+  "text": "Connection pool connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+  "source": "project-authored prototype runbook"
+}

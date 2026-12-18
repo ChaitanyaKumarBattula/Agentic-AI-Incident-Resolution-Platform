@@ -1,0 +1,9 @@
+{
+  "id": "RB04-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Service diagnosis",
+  "text": "service unavailable health failures. Verify independent probe. Reset fixture after approval.",
+  "source": "project-authored prototype runbook"
+}

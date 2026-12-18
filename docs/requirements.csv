@@ -1,0 +1,389 @@
+id,requirement,planned_test,status,evidence
+P05-FR-001,Monitor CPU utilisation.,P05-T-001,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic CPU health readings and threshold test; not host utilization
+P05-FR-002,Monitor memory utilisation.,P05-T-002,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic memory health readings and threshold test; not host utilization
+P05-FR-003,Monitor disk utilisation and available storage.,P05-T-003,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic disk quota readings; not actual free storage
+P05-FR-004,Monitor network connectivity and latency.,P05-T-004,NOT_STARTED,
+P05-FR-005,Monitor application availability.,P05-T-005,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic UP/DOWN health mapped from isolated fixture
+P05-FR-006,Monitor API response times.,P05-T-006,PARTIAL_NOT_ACCEPTED,src/lab_collector.py; V6 owner-reported HTTP latency across seven emulated profiles
+P05-FR-007,Monitor application error rates.,P05-T-007,PARTIAL_NOT_ACCEPTED,src/lab_collector.py; V6 owner-reported status counts across 105 observations
+P05-FR-008,Monitor database connection utilisation.,P05-T-008,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic pool readings mapped from fixture rejection counts
+P05-FR-009,Monitor database query performance.,P05-T-009,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Synthetic query latency mapped from fixture timing; no operational DB benchmark
+P05-FR-010,Monitor Redis cache health.,P05-T-010,NOT_STARTED,
+P05-FR-011,Monitor background task queues.,P05-T-011,NOT_STARTED,
+P05-FR-012,Monitor Docker container health.,P05-T-012,NOT_STARTED,
+P05-FR-013,Maintain historical operational measurements.,P05-T-013,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Seven-column per-session CSV; synthetic data only
+P05-FR-014,Support configurable monitoring intervals.,P05-T-014,NOT_STARTED,
+P05-FR-015,Support configurable warning and critical thresholds.,P05-T-015,NOT_STARTED,
+P05-FR-016,Detect and report monitoring service failures.,P05-T-016,NOT_STARTED,
+P05-FR-017,Establish normal operational baselines.,P05-T-017,NOT_STARTED,
+P05-FR-018,Automatically detect incidents based on predefined operational thresholds.,P05-T-018,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: Independent threshold detector, auto creation and six-fault cycle tests; synthetic data only"
+P05-FR-019,Detect abnormal system behaviour using ML-based anomaly detection.,P05-T-019,NOT_STARTED,
+P05-FR-020,Allow operators to report incidents using natural language.,P05-T-020,PARTIAL_NOT_ACCEPTED,API manual registration test
+P05-FR-021,Receive external incident alerts through APIs.,P05-T-021,PARTIAL_NOT_ACCEPTED,"API external alert route implemented, not independently tested"
+P05-FR-022,Validate incoming incident information.,P05-T-022,NOT_STARTED,
+P05-FR-023,Generate a unique incident identification number.,P05-T-023,PARTIAL_NOT_ACCEPTED,Engine unique ID; API test
+P05-FR-024,Record incident detection date and time.,P05-T-024,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Timestamped threshold observation and registration audit event
+P05-FR-025,Record the incident detection source.,P05-T-025,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Manual versus automatic source verified in API and monitor tests
+P05-FR-026,Identify affected applications and services.,P05-T-026,NOT_STARTED,
+P05-FR-027,Assign preliminary incident severity.,P05-T-027,NOT_STARTED,
+P05-FR-028,Identify and correlate duplicate alerts.,P05-T-028,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: One active fault and duplicate-prevention cycle test; not cross-service correlation | Prior: test_dedup
+P05-FR-029,Correlate potentially related incidents.,P05-T-029,NOT_STARTED,
+P05-FR-030,Maintain an incident investigation queue.,P05-T-030,NOT_STARTED,
+P05-FR-031,Prioritise incidents according to severity.,P05-T-031,NOT_STARTED,
+P05-FR-032,Notify the Supervisor Agent of newly registered incidents.,P05-T-032,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Automatic invocation of existing Supervisor workflow; mock tests
+P05-FR-033,Maintain a permanent incident registration history.,P05-T-033,NOT_STARTED,
+P05-FR-034,Support simultaneous incident detection and registration.,P05-T-034,NOT_STARTED,
+P05-FR-035,Collect operational metrics at configurable intervals.,P05-T-035,NOT_STARTED,
+P05-FR-036,Collect application and infrastructure logs.,P05-T-036,PARTIAL_NOT_ACCEPTED,fixture log collection only
+P05-FR-037,Collect database performance measurements.,P05-T-037,NOT_STARTED,
+P05-FR-038,Collect Docker container operational data.,P05-T-038,NOT_STARTED,
+P05-FR-039,Collect Redis and background worker measurements.,P05-T-039,NOT_STARTED,
+P05-FR-040,Associate collected data with its originating service.,P05-T-040,NOT_STARTED,
+P05-FR-041,Assign consistent timestamps to collected data.,P05-T-041,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: UTC timestamp and 2-second sample report
+P05-FR-042,Validate collected data for completeness and correctness.,P05-T-042,PARTIAL_NOT_ACCEPTED,prototype data split checks only
+P05-FR-043,Identify missing and invalid measurements.,P05-T-043,NOT_STARTED,
+P05-FR-044,Standardise data formats across different sources.,P05-T-044,NOT_STARTED,
+P05-FR-045,Store historical operational data.,P05-T-045,PARTIAL_TESTED,V8 tests/test_v8.py; reports/v8-health-timing.json: Per-session CSV persisted; no operational retention policy
+P05-FR-046,Support configurable data retention policies.,P05-T-046,NOT_STARTED,
+P05-FR-047,Collect data during normal system operation.,P05-T-047,PARTIAL_NOT_ACCEPTED,NORMAL fixture only
+P05-FR-048,Collect data during deliberately introduced failures.,P05-T-048,PARTIAL_NOT_ACCEPTED,simulated fault fixture only
+P05-FR-049,"Collect data before, during and after remediation.",P05-T-049,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: V8 timing sample: healthy, persistent fault and post-reset recovery rows"
+P05-FR-050,Maintain separate ground truth records for injected incidents.,P05-T-050,NOT_STARTED,
+P05-FR-051,Support dataset exports for ML training and evaluation.,P05-T-051,PARTIAL_NOT_ACCEPTED,features CSV generation
+P05-FR-052,Maintain dataset provenance and version information.,P05-T-052,PARTIAL_NOT_ACCEPTED,dataset manifest
+P05-FR-053,Prevent sensitive information from entering datasets.,P05-T-053,NOT_STARTED,
+P05-FR-054,Prevent ground truth information from leaking into model inputs or agent investigations.,P05-T-054,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: Detector reads public telemetry; existing fixture agent sees observations, not hidden scenario; not full leakage audit"
+P05-FR-055,Process operational metrics as ML model inputs.,P05-T-055,PARTIAL_NOT_ACCEPTED,trained numeric fixture models
+P05-FR-056,Extract relevant features from application and infrastructure logs.,P05-T-056,PARTIAL_NOT_ACCEPTED,numeric fixture log count only
+P05-FR-057,Classify incidents into the six approved incident categories.,P05-T-057,PARTIAL_NOT_ACCEPTED,prototype classifier report
+P05-FR-058,Support normal operational behaviour as a classification outcome.,P05-T-058,PARTIAL_NOT_ACCEPTED,NORMAL prototype class
+P05-FR-059,Generate classification confidence scores.,P05-T-059,PARTIAL_NOT_ACCEPTED,Models.predict confidence
+P05-FR-060,Identify unknown or low-confidence incidents for further investigation.,P05-T-060,PARTIAL_NOT_ACCEPTED,prototype abstention default
+P05-FR-061,Detect abnormal operational patterns.,P05-T-061,NOT_STARTED,
+P05-FR-062,Communicate ML predictions to the Supervisor Agent.,P05-T-062,NOT_STARTED,
+P05-FR-063,Support reproducible CPU-based model training.,P05-T-063,PARTIAL_NOT_ACCEPTED,actual CPU fit here; not local Windows
+P05-FR-064,"Support independent training, validation and testing datasets.",P05-T-064,PARTIAL_NOT_ACCEPTED,campaign-disjoint fixture splits
+P05-FR-065,Support comparison of alternative ML algorithms.,P05-T-065,PARTIAL_NOT_ACCEPTED,training validation candidates
+P05-FR-066,Support hyperparameter tuning.,P05-T-066,PARTIAL_NOT_ACCEPTED,bounded hyperparameter search
+P05-FR-067,Generate trained model artifacts.,P05-T-067,PARTIAL_NOT_ACCEPTED,genuine joblib prototypes
+P05-FR-068,Support loading supplied pretrained model artifacts.,P05-T-068,PARTIAL_NOT_ACCEPTED,supplied model reload
+P05-FR-069,Support generation of locally trained model artifacts.,P05-T-069,PARTIAL_NOT_ACCEPTED,local training command untested Windows
+P05-FR-070,Maintain separate supplied and locally trained models.,P05-T-070,PARTIAL_NOT_ACCEPTED,separate origin paths
+P05-FR-071,Generate genuine model training and execution records.,P05-T-071,PARTIAL_NOT_ACCEPTED,actual training report
+P05-FR-072,Maintain model versions and training provenance.,P05-T-072,PARTIAL_NOT_ACCEPTED,model manifest
+P05-FR-073,Generate model evaluation reports.,P05-T-073,PARTIAL_NOT_ACCEPTED,training and reload reports
+P05-FR-074,Monitor model prediction performance.,P05-T-074,NOT_STARTED,
+P05-FR-075,Support model retraining using additional datasets.,P05-T-075,NOT_STARTED,
+P05-FR-076,Prevent data leakage during model training and evaluation.,P05-T-076,PARTIAL_NOT_ACCEPTED,"campaign grouping, training-only preprocessing; further leakage review needed"
+P05-FR-077,Support continued incident investigation when ML predictions are unavailable or inconclusive.,P05-T-077,NOT_STARTED,
+P05-FR-078,Provide centralised agent orchestration through a Supervisor Agent.,P05-T-078,PARTIAL_NOT_ACCEPTED,src/agentic.py Supervisor.run; tests/test_v2.py::test_mock_graph_scope_budget; direct fallback only
+P05-FR-079,Support configurable specialist agent roles and responsibilities.,P05-T-079,NOT_STARTED,
+P05-FR-080,Decompose complex incident resolution objectives into executable tasks.,P05-T-080,NOT_STARTED,
+P05-FR-081,Generate dynamic investigation and execution plans.,P05-T-081,NOT_STARTED,
+P05-FR-082,Delegate tasks to appropriate specialist agents.,P05-T-082,PARTIAL_NOT_ACCEPTED,src/agentic.py MockProvider; tests/test_v2.py::test_mock_graph_scope_budget
+P05-FR-083,Support structured communication between agents.,P05-T-083,NOT_STARTED,
+P05-FR-084,Support validated tool and function calling.,P05-T-084,NOT_STARTED,
+P05-FR-085,Enable dynamic tool selection.,P05-T-085,PARTIAL_NOT_ACCEPTED,src/local_reasoning.py; tests/test_v7.py::test_local_provider_request; mock response only
+P05-FR-086,Support sequential task execution.,P05-T-086,NOT_STARTED,
+P05-FR-087,Support parallel execution of independent tasks.,P05-T-087,NOT_STARTED,
+P05-FR-088,Support conditional workflow routing.,P05-T-088,NOT_STARTED,
+P05-FR-089,Maintain shared incident-specific context.,P05-T-089,NOT_STARTED,
+P05-FR-090,Support short-term agent memory.,P05-T-090,NOT_STARTED,
+P05-FR-091,Support controlled long-term memory and knowledge retrieval.,P05-T-091,NOT_STARTED,
+P05-FR-092,Maintain persistent workflow state.,P05-T-092,NOT_STARTED,
+P05-FR-093,Enable agents to revise plans based on intermediate results.,P05-T-093,NOT_STARTED,
+P05-FR-094,Support reflection and evaluation of agent outputs.,P05-T-094,NOT_STARTED,
+P05-FR-095,Detect and resolve conflicting agent recommendations.,P05-T-095,NOT_STARTED,
+P05-FR-096,Validate agent-generated structured outputs.,P05-T-096,NOT_STARTED,
+P05-FR-097,Support bounded agent execution and retries.,P05-T-097,PARTIAL_NOT_ACCEPTED,src/agentic.py; tests/test_v2.py::test_invalid_provider_and_budget
+P05-FR-098,Support agent execution timeouts.,P05-T-098,NOT_STARTED,
+P05-FR-099,Support workflow cancellation and human intervention.,P05-T-099,PARTIAL_TESTED,src/engine.py cancel; tests/test_core.py::test_cancel; V9 tests/test_v9.py and reports/v9-ui-state.log: Cancellation revokes grants and records audit; in-flight LLM may finish before cancellation acknowledgement.
+P05-FR-100,Maintain observable agent activity and tool execution records.,P05-T-100,NOT_STARTED,
+P05-FR-101,"Monitor agent token consumption, latency and operational costs.",P05-T-101,NOT_STARTED,
+P05-FR-102,Support configurable LLM providers.,P05-T-102,PARTIAL_NOT_ACCEPTED,src/local_reasoning.py; tests/test_v7.py::test_local_provider_requires_opt_in; no actual model inference
+P05-FR-103,Prevent agents from exceeding their assigned permissions.,P05-T-103,NOT_STARTED,
+P05-FR-104,"Support simultaneous, isolated incident investigation workflows.",P05-T-104,NOT_STARTED,
+P05-FR-105,Initiate an investigation following incident registration.,P05-T-105,NOT_STARTED,
+P05-FR-106,Generate an incident-specific investigation plan.,P05-T-106,NOT_STARTED,
+P05-FR-107,"Identify affected applications, services and dependencies.",P05-T-107,NOT_STARTED,
+P05-FR-108,Retrieve relevant application and infrastructure logs.,P05-T-108,NOT_STARTED,
+P05-FR-109,Retrieve current and historical operational metrics.,P05-T-109,NOT_STARTED,
+P05-FR-110,Identify abnormal operational patterns.,P05-T-110,NOT_STARTED,
+P05-FR-111,"Correlate logs, metrics and operational events.",P05-T-111,NOT_STARTED,
+P05-FR-112,Analyse service dependencies and cascading failures.,P05-T-112,NOT_STARTED,
+P05-FR-113,Retrieve relevant historical incident records.,P05-T-113,NOT_STARTED,
+P05-FR-114,Generate multiple probable root cause hypotheses.,P05-T-114,NOT_STARTED,
+P05-FR-115,Rank root cause hypotheses based on supporting evidence.,P05-T-115,NOT_STARTED,
+P05-FR-116,Select appropriate diagnostic tools dynamically.,P05-T-116,PARTIAL_NOT_ACCEPTED,src/agentic.py; src/local_reasoning.py; structured read-only tool selection tests; mock response only
+P05-FR-117,Collect additional evidence to validate diagnostic hypotheses.,P05-T-117,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Request evidence repeats bounded investigation and appends fresh fixture observations; not independent operational evaluation.
+P05-FR-118,Identify contradictory or insufficient evidence.,P05-T-118,NOT_STARTED,
+P05-FR-119,Reject unsupported diagnostic hypotheses.,P05-T-119,NOT_STARTED,
+P05-FR-120,Revise investigation plans based on intermediate findings.,P05-T-120,NOT_STARTED,
+P05-FR-121,Generate root cause confidence assessments.,P05-T-121,NOT_STARTED,
+P05-FR-122,Distinguish symptoms from underlying root causes.,P05-T-122,NOT_STARTED,
+P05-FR-123,Support investigation of multiple simultaneous failures.,P05-T-123,NOT_STARTED,
+P05-FR-124,Support investigation of previously unknown incident types.,P05-T-124,NOT_STARTED,
+P05-FR-125,Escalate incidents when reliable diagnosis cannot be established.,P05-T-125,NOT_STARTED,
+P05-FR-126,Maintain a complete investigation timeline.,P05-T-126,NOT_STARTED,
+P05-FR-127,Generate structured root cause analysis reports.,P05-T-127,NOT_STARTED,
+P05-FR-128,Communicate validated findings to the Remediation Planning Agent.,P05-T-128,NOT_STARTED,
+P05-FR-129,Prevent unauthorised system modifications during investigation.,P05-T-129,NOT_STARTED,
+P05-FR-130,Maintain a centralised technical knowledge base.,P05-T-130,PARTIAL_NOT_ACCEPTED,12 local runbooks
+P05-FR-131,Support ingestion of technical documents.,P05-T-131,NOT_STARTED,
+P05-FR-132,Extract and preprocess document content.,P05-T-132,NOT_STARTED,
+P05-FR-133,Support document chunking and indexing.,P05-T-133,NOT_STARTED,
+P05-FR-134,Generate document embeddings.,P05-T-134,NOT_STARTED,
+P05-FR-135,Support vector-based semantic search.,P05-T-135,NOT_STARTED,
+P05-FR-136,Support keyword-based search.,P05-T-136,PARTIAL_NOT_ACCEPTED,src/retrieval.py; tests/test_core.py::test_retrieval
+P05-FR-137,Support hybrid retrieval combining semantic and keyword searches.,P05-T-137,PARTIAL_NOT_ACCEPTED,"src/retrieval.py hashed lexical vectors, not semantic; tests/test_v2.py::test_retrieval_revocation_and_case"
+P05-FR-138,Maintain document metadata and source references.,P05-T-138,NOT_STARTED,
+P05-FR-139,Support document version management.,P05-T-139,NOT_STARTED,
+P05-FR-140,Dynamically generate retrieval queries based on incident context.,P05-T-140,NOT_STARTED,
+P05-FR-141,Support iterative knowledge retrieval.,P05-T-141,PARTIAL_NOT_ACCEPTED,src/retrieval.py::refined; V6 owner-reported dashboard runbook citations
+P05-FR-142,Refine retrieval queries when initial results are insufficient.,P05-T-142,NOT_STARTED,
+P05-FR-143,Rank retrieved information according to relevance.,P05-T-143,NOT_STARTED,
+P05-FR-144,Evaluate the relevance and reliability of retrieved information.,P05-T-144,NOT_STARTED,
+P05-FR-145,Retrieve relevant historical incident resolutions.,P05-T-145,NOT_STARTED,
+P05-FR-146,Identify contradictory technical recommendations.,P05-T-146,NOT_STARTED,
+P05-FR-147,Identify outdated or superseded documentation.,P05-T-147,NOT_STARTED,
+P05-FR-148,Provide source references for agent-generated recommendations.,P05-T-148,NOT_STARTED,
+P05-FR-149,Prevent unauthorised knowledge base access.,P05-T-149,NOT_STARTED,
+P05-FR-150,Mitigate prompt injection through retrieved documents.,P05-T-150,NOT_STARTED,
+P05-FR-151,Support authorised knowledge base updates.,P05-T-151,NOT_STARTED,
+P05-FR-152,Maintain knowledge retrieval and access history.,P05-T-152,NOT_STARTED,
+P05-FR-153,Evaluate retrieval accuracy and relevance.,P05-T-153,NOT_STARTED,
+P05-FR-154,Support escalation when reliable technical knowledge is unavailable.,P05-T-154,NOT_STARTED,
+P05-FR-155,Initiate remediation planning following a sufficiently supported diagnosis.,P05-T-155,NOT_STARTED,
+P05-FR-156,Generate incident-specific corrective action plans.,P05-T-156,NOT_STARTED,
+P05-FR-157,Retrieve relevant operational runbooks.,P05-T-157,NOT_STARTED,
+P05-FR-158,Generate alternative remediation strategies where feasible.,P05-T-158,NOT_STARTED,
+P05-FR-159,Evaluate alternative remediation strategies.,P05-T-159,NOT_STARTED,
+P05-FR-160,Estimate the potential operational impact of proposed actions.,P05-T-160,NOT_STARTED,
+P05-FR-161,Assess risks associated with each proposed action.,P05-T-161,NOT_STARTED,
+P05-FR-162,Identify affected services and dependencies.,P05-T-162,NOT_STARTED,
+P05-FR-163,Identify required operational permissions.,P05-T-163,NOT_STARTED,
+P05-FR-164,Identify mandatory human approval requirements.,P05-T-164,NOT_STARTED,
+P05-FR-165,Identify remediation prerequisites.,P05-T-165,NOT_STARTED,
+P05-FR-166,Support multi-step remediation plans.,P05-T-166,NOT_STARTED,
+P05-FR-167,Determine the appropriate execution sequence.,P05-T-167,NOT_STARTED,
+P05-FR-168,Estimate expected recovery duration.,P05-T-168,NOT_STARTED,
+P05-FR-169,Define measurable recovery success criteria.,P05-T-169,NOT_STARTED,
+P05-FR-170,Generate rollback and contingency plans.,P05-T-170,NOT_STARTED,
+P05-FR-171,"Rank remediation alternatives according to risk, effectiveness and operational impact.",P05-T-171,NOT_STARTED,
+P05-FR-172,Recommend the most appropriate remediation strategy.,P05-T-172,NOT_STARTED,
+P05-FR-173,Provide evidence and source references supporting recommendations.,P05-T-173,NOT_STARTED,
+P05-FR-174,"Generate structured, machine-readable remediation plans.",P05-T-174,NOT_STARTED,
+P05-FR-175,Submit remediation plans for independent security validation.,P05-T-175,NOT_STARTED,
+P05-FR-176,Support remediation plan revisions following validation failures.,P05-T-176,NOT_STARTED,
+P05-FR-177,Support dynamic replanning following unsuccessful remediation.,P05-T-177,NOT_STARTED,
+P05-FR-178,Escalate incidents when no acceptable remediation strategy is available.,P05-T-178,NOT_STARTED,
+P05-FR-179,Maintain remediation plan versions and revision history.,P05-T-179,NOT_STARTED,
+P05-FR-180,Prevent direct execution of unvalidated or unauthorised remediation plans.,P05-T-180,NOT_STARTED,
+P05-FR-181,Maintain a centralised operational security policy repository.,P05-T-181,PARTIAL_NOT_ACCEPTED,prototype fixture policy; not complete
+P05-FR-182,Classify operations according to approved authority levels.,P05-T-182,NOT_STARTED,
+P05-FR-183,Maintain agent-specific operational permissions.,P05-T-183,NOT_STARTED,
+P05-FR-184,Enforce role-based access control.,P05-T-184,NOT_STARTED,
+P05-FR-185,Enforce the principle of least privilege.,P05-T-185,NOT_STARTED,
+P05-FR-186,Maintain an allowlist of permitted tools and operations.,P05-T-186,NOT_STARTED,
+P05-FR-187,Maintain an allowlist of authorised target resources.,P05-T-187,NOT_STARTED,
+P05-FR-188,Validate tool invocation parameters.,P05-T-188,NOT_STARTED,
+P05-FR-189,Validate proposed remediation actions against security policies.,P05-T-189,NOT_STARTED,
+P05-FR-190,Identify operations requiring mandatory human approval.,P05-T-190,NOT_STARTED,
+P05-FR-191,Reject prohibited operations automatically.,P05-T-191,NOT_STARTED,
+P05-FR-192,Prevent unrestricted system command execution.,P05-T-192,NOT_STARTED,
+P05-FR-193,Prevent unauthorised access to databases and services.,P05-T-193,NOT_STARTED,
+P05-FR-194,Prevent unauthorised modification or deletion of business data.,P05-T-194,NOT_STARTED,
+P05-FR-195,Prevent agents from modifying their own permissions.,P05-T-195,NOT_STARTED,
+P05-FR-196,Mitigate prompt injection attacks.,P05-T-196,NOT_STARTED,
+P05-FR-197,Prevent disclosure of credentials and sensitive information.,P05-T-197,NOT_STARTED,
+P05-FR-198,Enforce operational resource consumption limits.,P05-T-198,NOT_STARTED,
+P05-FR-199,Restrict corrective actions to the isolated experimental environment.,P05-T-199,NOT_STARTED,
+P05-FR-200,Revalidate operational permissions immediately before execution.,P05-T-200,NOT_STARTED,
+P05-FR-201,Prevent execution when security validation is unavailable or unsuccessful.,P05-T-201,NOT_STARTED,
+P05-FR-202,Prevent unauthorised changes to approved remediation plans.,P05-T-202,NOT_STARTED,
+P05-FR-203,"Detect and reject expired, altered or replayed authorisations.",P05-T-203,NOT_STARTED,
+P05-FR-204,Maintain security validation records.,P05-T-204,NOT_STARTED,
+P05-FR-205,Record and report attempted security violations.,P05-T-205,NOT_STARTED,
+P05-FR-206,Support authorised security policy version management.,P05-T-206,NOT_STARTED,
+P05-FR-207,Support automated security and permission enforcement testing.,P05-T-207,NOT_STARTED,
+P05-FR-208,Automatically generate approval requests for L2 operations.,P05-T-208,PARTIAL_NOT_ACCEPTED,prototype approval flow; not complete
+P05-FR-209,Assign a unique identification number to each approval request.,P05-T-209,NOT_STARTED,
+P05-FR-210,Associate approval requests with specific incidents and remediation plans.,P05-T-210,NOT_STARTED,
+P05-FR-211,Present supporting diagnostic evidence to human operators.,P05-T-211,NOT_STARTED,
+P05-FR-212,Present proposed corrective actions and associated risks.,P05-T-212,NOT_STARTED,
+P05-FR-213,Present expected outcomes and rollback procedures.,P05-T-213,NOT_STARTED,
+P05-FR-214,Notify authorised operators of pending approval requests.,P05-T-214,NOT_STARTED,
+P05-FR-215,Allow authorised operators to approve proposed actions.,P05-T-215,NOT_STARTED,
+P05-FR-216,Allow authorised operators to reject proposed actions.,P05-T-216,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Signed-in demo operator can reject isolated fixture plan.
+P05-FR-217,Allow operators to request additional information.,P05-T-217,NOT_STARTED,
+P05-FR-218,Allow operators to provide approval or rejection comments.,P05-T-218,NOT_STARTED,
+P05-FR-219,Validate operator identity and authorisation.,P05-T-219,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Editable local demo login verified; separate technical role enforcement retained.
+P05-FR-220,Suspend affected workflows while awaiting approval.,P05-T-220,NOT_STARTED,
+P05-FR-221,Maintain persistent workflow checkpoints during approval delays.,P05-T-221,NOT_STARTED,
+P05-FR-222,Support configurable approval expiration periods.,P05-T-222,NOT_STARTED,
+P05-FR-223,Reject expired or invalid approval requests.,P05-T-223,NOT_STARTED,
+P05-FR-224,"Bind approvals to specific actions, parameters, resources and plan versions.",P05-T-224,NOT_STARTED,
+P05-FR-225,Prevent reuse of consumed authorisations.,P05-T-225,NOT_STARTED,
+P05-FR-226,Require fresh approval following remediation plan modifications.,P05-T-226,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Evidence request increments plan revision; stale approval denied.
+P05-FR-227,Resume suspended workflows following valid approval.,P05-T-227,NOT_STARTED,
+P05-FR-228,Support replanning or escalation following rejection.,P05-T-228,NOT_STARTED,
+P05-FR-229,Support cancellation of pending approval requests.,P05-T-229,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Fixture cancellation invalidates unused grants; audit retained.
+P05-FR-230,Maintain complete approval and rejection histories.,P05-T-230,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Fixture approval/rejection/cancel events retained with actor and scope.
+P05-FR-231,"Record operator identity, decision, comments and timestamps.",P05-T-231,NOT_STARTED,
+P05-FR-232,Prevent AI agents from approving their own corrective actions.,P05-T-232,NOT_STARTED,
+P05-FR-233,Support automated testing of the human approval workflow.,P05-T-233,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: V9 approval and cancellation API tests; no production acceptance.
+P05-FR-234,Execute only security-validated corrective actions on allowlisted lab resources.,P05-T-234,NOT_STARTED,
+P05-FR-235,"Verify the exact plan version, target, parameters and operator authorisation immediately before each consequential action.",P05-T-235,NOT_STARTED,
+P05-FR-236,"Reject prohibited, expired, altered or already consumed authorisations.",P05-T-236,NOT_STARTED,
+P05-FR-237,Check action prerequisites and current resource state before execution.,P05-T-237,NOT_STARTED,
+P05-FR-238,Provide a dry-run or preview mode where supported without performing mutations.,P05-T-238,NOT_STARTED,
+P05-FR-239,Support approved service or container restarts.,P05-T-239,NOT_STARTED,
+P05-FR-240,Support approved termination of designated resource-intensive lab processes.,P05-T-240,NOT_STARTED,
+P05-FR-241,Support approved changes to allowlisted application configuration parameters.,P05-T-241,NOT_STARTED,
+P05-FR-242,Support approved cache clearing within the isolated lab.,P05-T-242,NOT_STARTED,
+P05-FR-243,Support approved bounded database maintenance operations.,P05-T-243,NOT_STARTED,
+P05-FR-244,Support approved removal of designated temporary lab files.,P05-T-244,NOT_STARTED,
+P05-FR-245,Support approved rollback operations without deleting business data.,P05-T-245,NOT_STARTED,
+P05-FR-246,Execute multi-step plans in their validated order.,P05-T-246,NOT_STARTED,
+P05-FR-247,"Use typed, bounded execution tools rather than arbitrary shell commands.",P05-T-247,NOT_STARTED,
+P05-FR-248,Maintain unique execution and idempotency identifiers for each action.,P05-T-248,NOT_STARTED,
+P05-FR-249,Prevent duplicate consequential operations across concurrent workflows or retries.,P05-T-249,NOT_STARTED,
+P05-FR-250,"Enforce resource quotas, action timeouts and cancellation boundaries.",P05-T-250,NOT_STARTED,
+P05-FR-251,Record pre-execution state and relevant recovery information.,P05-T-251,NOT_STARTED,
+P05-FR-252,"Capture action output, exit status, timestamps and affected resources.",P05-T-252,NOT_STARTED,
+P05-FR-253,"Distinguish success, failure, partial success and uncertain execution outcome.",P05-T-253,NOT_STARTED,
+P05-FR-254,Stop dependent actions if a prerequisite action fails.,P05-T-254,NOT_STARTED,
+P05-FR-255,Reconcile uncertain action outcomes before any retry.,P05-T-255,NOT_STARTED,
+P05-FR-256,Require fresh validation and approval for changed plans and rollback actions where applicable.,P05-T-256,NOT_STARTED,
+P05-FR-257,Escalate when safe execution or rollback is unavailable.,P05-T-257,NOT_STARTED,
+P05-FR-258,Notify the Supervisor and Recovery Verification component of execution outcomes.,P05-T-258,NOT_STARTED,
+P05-FR-259,Maintain an auditable execution history with sensitive values redacted.,P05-T-259,NOT_STARTED,
+P05-FR-260,Capture a pre-remediation operational baseline for the affected services.,P05-T-260,NOT_STARTED,
+P05-FR-261,Retrieve fresh post-remediation health measurements independently of the Execution Agent.,P05-T-261,NOT_STARTED,
+P05-FR-262,Validate application availability and relevant API health checks.,P05-T-262,PARTIAL_TESTED,tests/test_v5.py::test_commerce_http; local pilot only
+P05-FR-263,"Verify CPU, memory, storage, network and service metrics relevant to the incident.",P05-T-263,NOT_STARTED,
+P05-FR-264,Verify database connection and query performance where applicable.,P05-T-264,NOT_STARTED,
+P05-FR-265,"Verify container, cache and worker health where applicable.",P05-T-265,NOT_STARTED,
+P05-FR-266,Validate representative synthetic business transactions without real customer or payment data.,P05-T-266,NOT_STARTED,
+P05-FR-267,Compare measurements with incident-specific recovery criteria and normal baselines.,P05-T-267,NOT_STARTED,
+P05-FR-268,Verify downstream dependencies and detect unintended regressions.,P05-T-268,NOT_STARTED,
+P05-FR-269,Observe stability for a configurable incident-specific period.,P05-T-269,PARTIAL_TESTED,tests/test_v5.py::test_timed_fixture_observation; configurable bounded fixture only; incident-specific criteria pending
+P05-FR-270,Detect recurring symptoms during the observation period.,P05-T-270,PARTIAL_TESTED,tests/test_v5.py::test_observation_recurrence; fixture only
+P05-FR-271,"Identify missing, stale or contradictory verification evidence.",P05-T-271,NOT_STARTED,
+P05-FR-272,Distinguish action execution success from verified service recovery.,P05-T-272,NOT_STARTED,
+P05-FR-273,Record before-and-after measurements with timestamps and units.,P05-T-273,NOT_STARTED,
+P05-FR-274,"Produce a structured verification result with pass, fail or inconclusive status.",P05-T-274,NOT_STARTED,
+P05-FR-275,Prevent automatic closure when mandatory verification criteria are not met.,P05-T-275,NOT_STARTED,
+P05-FR-276,"Route failed or inconclusive recovery to bounded reinvestigation, approved rollback or escalation.",P05-T-276,NOT_STARTED,
+P05-FR-277,Record MTTD and MTTR using defined lifecycle timestamps where measurable.,P05-T-277,NOT_STARTED,
+P05-FR-278,Support reopening of resolved incidents when the underlying problem recurs.,P05-T-278,NOT_STARTED,
+P05-FR-279,Maintain independent verification and stability records.,P05-T-279,PARTIAL_TESTED,src/engine.py execute recovery records; tests/test_v5.py timed observation; independent operational verification pending
+P05-FR-280,Persist incident workflow state and lifecycle transitions durably.,P05-T-280,NOT_STARTED,
+P05-FR-281,Create versioned checkpoints at defined workflow boundaries.,P05-T-281,NOT_STARTED,
+P05-FR-282,"Persist investigation context, evidence references, plan versions and pending approvals.",P05-T-282,NOT_STARTED,
+P05-FR-283,Restore interrupted workflows from their last valid checkpoint.,P05-T-283,NOT_STARTED,
+P05-FR-284,Validate restored state and current security policies before resumption.,P05-T-284,NOT_STARTED,
+P05-FR-285,Preserve pending human approval across process restarts.,P05-T-285,NOT_STARTED,
+P05-FR-286,"Detect and handle tool, agent, provider and infrastructure failures.",P05-T-286,NOT_STARTED,
+P05-FR-287,Support configurable timeouts and bounded retries for transient failures.,P05-T-287,NOT_STARTED,
+P05-FR-288,Use idempotency and reconciliation to prevent duplicate side effects.,P05-T-288,NOT_STARTED,
+P05-FR-289,Handle malformed or invalid structured agent outputs.,P05-T-289,NOT_STARTED,
+P05-FR-290,Support controlled fallback or escalation when an LLM provider is unavailable.,P05-T-290,PARTIAL_NOT_ACCEPTED,src/workflow.py diagnostic exception escalation; tests/test_v7.py::test_local_provider_failure_not_mock validates error propagation only
+P05-FR-291,Support cancellation and safe interruption of active workflows.,P05-T-291,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Fixture cancellation and late UI response suppression tested; in-flight diagnostic can complete before cancellation.
+P05-FR-292,Isolate concurrent incident workflows and prevent state contamination.,P05-T-292,NOT_STARTED,
+P05-FR-293,Coordinate conflicting actions on shared resources.,P05-T-293,NOT_STARTED,
+P05-FR-294,Detect stale or conflicting workflow updates.,P05-T-294,NOT_STARTED,
+P05-FR-295,Preserve failed task evidence and failure reasons.,P05-T-295,NOT_STARTED,
+P05-FR-296,Support bounded dynamic replanning after unsuccessful remediation.,P05-T-296,NOT_STARTED,
+P05-FR-297,Require renewed authorisation when changed actions or expired approvals demand it.,P05-T-297,NOT_STARTED,
+P05-FR-298,"Escalate when retry, time, cost or safety budgets are exhausted.",P05-T-298,NOT_STARTED,
+P05-FR-299,Test recovery after process interruption and partial execution failures.,P05-T-299,NOT_STARTED,
+P05-FR-300,Maintain a complete checkpoint and recovery audit history.,P05-T-300,NOT_STARTED,
+P05-FR-301,"Generate incident reports for resolved, unresolved, rejected and escalated cases.",P05-T-301,NOT_STARTED,
+P05-FR-302,Include all approved RP01–RP14 report components from Phase 1.,P05-T-302,NOT_STARTED,
+P05-FR-303,Maintain a chronological incident lifecycle timeline.,P05-T-303,NOT_STARTED,
+P05-FR-304,"Record detection source, severity changes and supporting evidence.",P05-T-304,NOT_STARTED,
+P05-FR-305,"Record agent decisions, concise observable rationale and tool results.",P05-T-305,NOT_STARTED,
+P05-FR-306,"Record diagnostic hypotheses, uncertainty and evidence references.",P05-T-306,NOT_STARTED,
+P05-FR-307,Record remediation plan versions and security validation outcomes.,P05-T-307,NOT_STARTED,
+P05-FR-308,"Record human approvals, rejections, comments and operator identities.",P05-T-308,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Actual signed-in operator identity included in demo decision trace; comments not implemented.
+P05-FR-309,"Record execution actions, results and recovery verification measurements.",P05-T-309,NOT_STARTED,
+P05-FR-310,"Record detection and recovery durations, agent latency and actual cost where available.",P05-T-310,NOT_STARTED,
+P05-FR-311,"Distinguish measured facts, estimates, recommendations and unresolved hypotheses.",P05-T-311,NOT_STARTED,
+P05-FR-312,Support HTML dashboard reports and PDF incident reports.,P05-T-312,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: HTML dashboard/report assets and API; browser blocked, PDF reporting not verified"
+P05-FR-313,Support machine-readable JSON reports and CSV analytical exports.,P05-T-313,NOT_STARTED,
+P05-FR-314,Support filtering and retrieval of historical incident and audit records.,P05-T-314,NOT_STARTED,
+P05-FR-315,Enforce role-based access to reports and exports.,P05-T-315,NOT_STARTED,
+P05-FR-316,"Redact credentials, sensitive data and unnecessary personal identifiers.",P05-T-316,NOT_STARTED,
+P05-FR-317,"Maintain append-oriented audit events with timestamps, actors and correlation identifiers.",P05-T-317,NOT_STARTED,
+P05-FR-318,Detect and report audit write failures; block consequential actions when required audit evidence cannot be recorded.,P05-T-318,NOT_STARTED,
+P05-FR-319,Apply authorised retention and archival policies without silent record alteration.,P05-T-319,NOT_STARTED,
+P05-FR-320,Support audit completeness and report consistency testing.,P05-T-320,NOT_STARTED,
+P05-FR-321,Provide an authenticated operator interface with role-appropriate access.,P05-T-321,NOT_STARTED,
+P05-FR-322,Display current infrastructure health and metric freshness.,P05-T-322,NOT_STARTED,
+P05-FR-323,"Display CPU, memory, disk, network, database, application, cache and worker indicators.",P05-T-323,NOT_STARTED,
+P05-FR-324,"Display historical operational charts with units, timestamps and service filters.",P05-T-324,NOT_STARTED,
+P05-FR-325,Display incident counts by severity and status.,P05-T-325,NOT_STARTED,
+P05-FR-326,Provide searchable and filterable incident queues.,P05-T-326,NOT_STARTED,
+P05-FR-327,Support manual incident reporting in natural language.,P05-T-327,NOT_STARTED,
+P05-FR-328,Display incident timelines and current workflow stages.,P05-T-328,NOT_STARTED,
+P05-FR-329,"Display evidence, diagnostic hypotheses and confidence assessments with limitations.",P05-T-329,NOT_STARTED,
+P05-FR-330,Display retrieved knowledge sources and document references.,P05-T-330,NOT_STARTED,
+P05-FR-331,"Display remediation alternatives, risks and expected outcomes.",P05-T-331,NOT_STARTED,
+P05-FR-332,"Provide authorised approval, rejection and information-request controls.",P05-T-332,PARTIAL_TESTED,"V9 tests/test_v9.py and reports/v9-ui-state.log: Single shared panel and decision API for approve, reject and request evidence; only isolated fixture actions."
+P05-FR-333,"Display approval expiry, exact action details and decision history.",P05-T-333,NOT_STARTED,
+P05-FR-334,Display execution progress and actual action outcomes.,P05-T-334,NOT_STARTED,
+P05-FR-335,"Display recovery criteria, before-and-after measurements and stability results.",P05-T-335,NOT_STARTED,
+P05-FR-336,Display security validation and audit events to authorised roles.,P05-T-336,NOT_STARTED,
+P05-FR-337,Provide incident reports and approved export options.,P05-T-337,NOT_STARTED,
+P05-FR-338,"Display model provenance, evaluation results and agent operational metrics.",P05-T-338,NOT_STARTED,
+P05-FR-339,Clearly identify supplied versus locally trained models and live versus mock runs.,P05-T-339,NOT_STARTED,
+P05-FR-340,"Display missing, stale, unavailable and failed data explicitly.",P05-T-340,NOT_STARTED,
+P05-FR-341,Support authorised workflow cancellation and escalation controls.,P05-T-341,PARTIAL_TESTED,V9 tests/test_v9.py and reports/v9-ui-state.log: Cancellation clears presentation pane after confirmed backend response; audit preserved. Node-only handler test.
+P05-FR-342,Prevent dashboard controls from bypassing backend security enforcement.,P05-T-342,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: Operator/approver API separation, cookie and authorization tests; not full security audit; V9 tests/test_v9.py and reports/v9-ui-state.log: New demo-only guard denies nonfixture and disabled-mode requests; legacy technical approval still requires HR02."
+P05-FR-343,"Provide accessible status labels, readable charts and consistent navigation.",P05-T-343,NOT_STARTED,
+P05-FR-344,"Expose documented, versioned interfaces for authorised external systems.",P05-T-344,NOT_STARTED,
+P05-FR-345,Accept structured incident alerts through an authenticated API.,P05-T-345,NOT_STARTED,
+P05-FR-346,"Validate incoming payload schemas, timestamps and source identity.",P05-T-346,NOT_STARTED,
+P05-FR-347,Support idempotent alert ingestion and duplicate detection.,P05-T-347,NOT_STARTED,
+P05-FR-348,Provide structured error responses and request correlation identifiers.,P05-T-348,NOT_STARTED,
+P05-FR-349,Support authorised read-only incident and status retrieval APIs.,P05-T-349,NOT_STARTED,
+P05-FR-350,Support authorised metrics and report retrieval APIs.,P05-T-350,NOT_STARTED,
+P05-FR-351,"Integrate monitoring, logging and lab service interfaces using bounded adapters.",P05-T-351,NOT_STARTED,
+P05-FR-352,Support configurable LLM provider integration through a defined interface.,P05-T-352,PARTIAL_NOT_ACCEPTED,src/local_reasoning.py; tests/test_v7.py; optional local endpoint not exercised
+P05-FR-353,Support controlled MCP server exposure of approved diagnostic tools and resources.,P05-T-353,NOT_STARTED,
+P05-FR-354,Support MCP client discovery and invocation of authorised tools.,P05-T-354,NOT_STARTED,
+P05-FR-355,Validate MCP tool inputs and outputs and independently enforce permissions.,P05-T-355,NOT_STARTED,
+P05-FR-356,Evaluate A2A interoperability as a conditional extension only where independent agents justify it.,P05-T-356,NOT_STARTED,
+P05-FR-357,Protect credentials through external configuration and redacted logs.,P05-T-357,NOT_STARTED,
+P05-FR-358,"Enforce authentication, authorisation, request limits and timeouts.",P05-T-358,PARTIAL_TESTED,"V8 tests/test_v8.py; reports/v8-health-timing.json: Local opt-in hashed demo credentials, cookie session and failure limits; not production authentication or complete request limits"
+P05-FR-359,Handle integration failures without unsafe fallback or duplicate side effects.,P05-T-359,NOT_STARTED,
+P05-FR-360,Provide deterministic test adapters clearly labelled as mock implementations.,P05-T-360,NOT_STARTED,
+P05-FR-361,Maintain integration activity and error audit records.,P05-T-361,NOT_STARTED,
+P05-FR-362,"Test API contracts, interoperability and failure handling.",P05-T-362,NOT_STARTED,
+P05-FR-363,"Document integration setup, limitations and external network or cost requirements.",P05-T-363,NOT_STARTED,
+P05-FR-364,Maintain independent ground truth for approved incident scenarios.,P05-T-364,NOT_STARTED,
+P05-FR-365,"Define evaluation datasets, scenario splits and acceptance criteria before final tests.",P05-T-365,NOT_STARTED,
+P05-FR-366,"Evaluate normal operation, known faults, unknown faults, concurrent faults and transient alerts.",P05-T-366,NOT_STARTED,
+P05-FR-367,"Evaluate incident detection rate, false alarm rate and MTTD.",P05-T-367,NOT_STARTED,
+P05-FR-368,"Evaluate classifier accuracy, precision, recall, macro F1 and per-class support.",P05-T-368,NOT_STARTED,
+P05-FR-369,Generate confusion matrices and applicable anomaly detection metrics.,P05-T-369,NOT_STARTED,
+P05-FR-370,Evaluate root cause accuracy and evidence-supported diagnostic conclusions.,P05-T-370,NOT_STARTED,
+P05-FR-371,"Evaluate retrieval relevance, ranking, citations and faithfulness.",P05-T-371,NOT_STARTED,
+P05-FR-372,Evaluate tool selection validity and workflow task completion.,P05-T-372,NOT_STARTED,
+P05-FR-373,Evaluate verified remediation success and MTTR.,P05-T-373,NOT_STARTED,
+P05-FR-374,"Evaluate escalation, abstention and failed recovery handling.",P05-T-374,NOT_STARTED,
+P05-FR-375,Evaluate security enforcement and mandatory approval compliance.,P05-T-375,NOT_STARTED,
+P05-FR-376,"Evaluate resilience to tool outages, invalid outputs, interruption and duplicate alerts.",P05-T-376,NOT_STARTED,
+P05-FR-377,"Compare deterministic, single-agent and multi-agent baselines on equivalent cases.",P05-T-377,NOT_STARTED,
+P05-FR-378,Compare baseline and tuned ML models on appropriate independent data.,P05-T-378,NOT_STARTED,
+P05-FR-379,"Compare agent prompt, retrieval and orchestration configurations without tuning on held-out tests.",P05-T-379,NOT_STARTED,
+P05-FR-380,Measure inference and end-to-end latency including p50 and p95 where meaningful.,P05-T-380,NOT_STARTED,
+P05-FR-381,"Measure resource consumption, token usage and actual provider cost where available.",P05-T-381,NOT_STARTED,
+P05-FR-382,"Record test denominators, raw counts, versions, seeds, configurations and execution environment.",P05-T-382,NOT_STARTED,
+P05-FR-383,"Distinguish measured live-lab results from replay, mock and illustrative results.",P05-T-383,NOT_STARTED,
+P05-FR-384,Generate reproducible evaluation reports and Jupyter notebook outputs from actual records.,P05-T-384,NOT_STARTED,
+P05-FR-385,"Track acceptance outcomes as passed, failed, partial or not tested.",P05-T-385,NOT_STARTED,
+P05-FR-386,"Document error analysis, limitations, uncertainty and improvement recommendations.",P05-T-386,NOT_STARTED,
+P05-FR-387,"Support unit, integration, API contract, end-to-end, security, regression and reproducibility tests.",P05-T-387,NOT_STARTED,
+P05-FR-388,"Prevent fabricated metrics, training artifacts or execution provenance.",P05-T-388,NOT_STARTED,

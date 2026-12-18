@@ -1,0 +1,9 @@
+{
+  "id": "RB06-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Storage quota: write refusal",
+  "text": "storage quota disk exhaustion quota refusals. Distinguish fixture quota errors from permission errors and service unavailability. No file deletion or host disk cleanup is permitted.",
+  "source": "V3 project-authored fixture runbook"
+}

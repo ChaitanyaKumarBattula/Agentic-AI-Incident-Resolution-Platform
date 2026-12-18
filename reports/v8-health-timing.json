@@ -1,0 +1,21 @@
+{
+  "profile": "synthetic_health_telemetry_mock_fixture_test",
+  "interval_s": 2,
+  "rows": 8,
+  "initial_healthy": 2,
+  "unhealthy": 3,
+  "post_reset_healthy": 3,
+  "spacing_seconds": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "source": "automatic",
+  "final_case_status": "RESOLVED",
+  "approval": "test principals, fixture only",
+  "operational_stability": false
+}

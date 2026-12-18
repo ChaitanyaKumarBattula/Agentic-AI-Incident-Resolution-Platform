@@ -1,0 +1,155 @@
+{
+  "run_id": "9102e8754a5c4c3089364227a8e4d934",
+  "profile": "new instrumented in-process fixture campaigns; not Docker telemetry or final holdout",
+  "started_utc": "2026-12-08T03:57:53.073404+00:00",
+  "finished_utc": "2026-12-08T03:58:08.248985+00:00",
+  "elapsed_s": 15.175630259000172,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sklearn": "1.8.0",
+  "counts": {
+    "train": 252,
+    "validation": 126,
+    "holdout": 126
+  },
+  "frozen_selection_sha256": "ce34f5b578fea7885c66d3c53139b6bb8e13fd3325a584672d90db09bee15b3f",
+  "selected": "logistic_0.1",
+  "holdout_accuracy": 1.0,
+  "holdout_macro_f1": 1.0,
+  "holdout_classification": {
+    "INC001": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "INC002": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "INC003": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "INC004": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "INC005": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "INC006": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "NORMAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 126.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 126.0
+    }
+  },
+  "holdout_confusion": [
+    [
+      18,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      18,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      18,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18
+    ]
+  ],
+  "accepted_count": 126,
+  "selective_accuracy": 1.0,
+  "normal_false_alarms": 0,
+  "normal_count": 18,
+  "fault_flags": 36,
+  "fault_count": 108,
+  "challenge_count": 42,
+  "challenge_accepted": 0,
+  "challenge_anomaly_flags": 24,
+  "challenge_interpretation": "descriptive only; mixed-window challenges have no single-class gold label",
+  "artifact_sha256": "1d523242f85d22b4c4a812a0fe5e19f570b1e94cba5803a2aace3b91b8d9d079",
+  "script_sha256": "611e60c32c08acb5888fb0b28977f081bf8143113a98bfa9f22dfe9abe90bb9f",
+  "reload_verified": true,
+  "runtime_default_changed": false
+}

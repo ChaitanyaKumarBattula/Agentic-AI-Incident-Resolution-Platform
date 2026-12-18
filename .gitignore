@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+reports/*.sqlite*
+models/local/*.joblib
+models/local/manifest.json
+
+.launch.local.json
+reports/health_telemetry/
+
+*.pyc
+reports/*browser.png
+
+.launch.local.*.tmp

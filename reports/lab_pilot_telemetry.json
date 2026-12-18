@@ -1,0 +1,122 @@
+[
+  {
+    "cycle": 0,
+    "endpoint": "/health",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.007401,
+    "elapsed_ms": 193.5803799997302
+  },
+  {
+    "cycle": 0,
+    "endpoint": "/catalog",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.06681,
+    "elapsed_ms": 4.640859000119235
+  },
+  {
+    "cycle": 0,
+    "endpoint": "/cart-preview",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.114816,
+    "elapsed_ms": 4.854588999933185
+  },
+  {
+    "cycle": 1,
+    "endpoint": "/health",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.007101,
+    "elapsed_ms": 5.180636000204686
+  },
+  {
+    "cycle": 1,
+    "endpoint": "/catalog",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.060908,
+    "elapsed_ms": 4.551445999823045
+  },
+  {
+    "cycle": 1,
+    "endpoint": "/cart-preview",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.21563,
+    "elapsed_ms": 4.776578000019072
+  },
+  {
+    "cycle": 2,
+    "endpoint": "/health",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.003401,
+    "elapsed_ms": 2.1153000002414046
+  },
+  {
+    "cycle": 2,
+    "endpoint": "/catalog",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.031204,
+    "elapsed_ms": 1.663636000102997
+  },
+  {
+    "cycle": 2,
+    "endpoint": "/cart-preview",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.052908,
+    "elapsed_ms": 1.814658000057534
+  },
+  {
+    "cycle": 3,
+    "endpoint": "/health",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.007701,
+    "elapsed_ms": 6.100466000134475
+  },
+  {
+    "cycle": 3,
+    "endpoint": "/catalog",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.102014,
+    "elapsed_ms": 6.857273000150599
+  },
+  {
+    "cycle": 3,
+    "endpoint": "/cart-preview",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.149721,
+    "elapsed_ms": 6.6034369997396425
+  },
+  {
+    "cycle": 4,
+    "endpoint": "/health",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.007001,
+    "elapsed_ms": 4.640357999960543
+  },
+  {
+    "cycle": 4,
+    "endpoint": "/catalog",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.061209,
+    "elapsed_ms": 4.587951000303292
+  },
+  {
+    "cycle": 4,
+    "endpoint": "/cart-preview",
+    "source": "bounded_http_pilot",
+    "status": 200,
+    "service_ms": 0.114116,
+    "elapsed_ms": 4.4243279999136575
+  }
+]

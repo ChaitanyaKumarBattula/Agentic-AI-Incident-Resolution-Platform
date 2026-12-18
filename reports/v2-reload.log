@@ -1,0 +1,11 @@
+{
+  "origin": "local",
+  "run_id": "fe92a917894f48bc9920a9b417cced2a",
+  "timestamp": "2026-12-07T10:51:37.813949+00:00",
+  "profile": "prototype fixture holdout reproduction",
+  "count": 70,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "anomaly_detection_count": 60,
+  "normal_false_alarms": 1
+}

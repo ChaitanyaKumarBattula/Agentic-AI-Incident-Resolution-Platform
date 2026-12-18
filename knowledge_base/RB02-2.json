@@ -1,0 +1,9 @@
+{
+  "id": "RB02-2",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "CPU verification",
+  "text": "CPU CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+  "source": "project-authored prototype runbook"
+}

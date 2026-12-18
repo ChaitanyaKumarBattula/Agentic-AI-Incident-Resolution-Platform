@@ -1,0 +1,10 @@
+{
+  "total": 388,
+  "statuses": {
+    "PARTIAL_TESTED": 23,
+    "NOT_STARTED": 321,
+    "PARTIAL_NOT_ACCEPTED": 44
+  },
+  "accepted": 0,
+  "limitation": "Partial evidence mapping; no complete assertion audit, original requirement texts and planned tests preserved."
+}

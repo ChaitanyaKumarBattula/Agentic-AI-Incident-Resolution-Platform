@@ -1,0 +1,9 @@
+{
+  "id": "RB07-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Missing evidence and normal observations",
+  "text": "normal health no fault evidence. A normal prediction is not proof of recovery; if telemetry is missing or conflicting, escalate. No plan should follow from a user description alone.",
+  "source": "V3 project-authored fixture runbook"
+}

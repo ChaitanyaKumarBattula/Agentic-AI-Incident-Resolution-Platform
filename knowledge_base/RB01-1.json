@@ -1,0 +1,9 @@
+{
+  "id": "RB01-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Connection pool diagnosis",
+  "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+  "source": "project-authored prototype runbook"
+}

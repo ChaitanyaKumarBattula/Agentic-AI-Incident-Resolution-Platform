@@ -1,0 +1,10 @@
+{
+  "total": 388,
+  "statuses": {
+    "NOT_STARTED": 339,
+    "PARTIAL_NOT_ACCEPTED": 45,
+    "PARTIAL_TESTED": 4
+  },
+  "accepted": 0,
+  "limitation": "Register status review, not individual functional assertion execution; original planned tests preserved."
+}

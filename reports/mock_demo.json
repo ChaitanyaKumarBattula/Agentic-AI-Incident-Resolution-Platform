@@ -1,0 +1,723 @@
+[
+  {
+    "fixture": "NORMAL",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 2,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.0029300000000000003,
+            "max_ms": 0.023823,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB01-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Connection pool verification",
+          "text": "Connection pool connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.241581741264185,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB01-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Connection pool diagnosis",
+          "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1739403754751095,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1454130347847808,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC001",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.00040249999999999997,
+            "max_ms": 0.003736,
+            "error_fraction": 1.0,
+            "pool_rejections": 8,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        },
+        {
+          "tool": "pool",
+          "observation": {
+            "latency_ms": 0.000272,
+            "max_ms": 0.000774,
+            "error_fraction": 1.0,
+            "pool_rejections": 8,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "pool exhaustion",
+          "support": 8.0
+        },
+        {
+          "cause": "service failure",
+          "support": 1.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB01-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Connection pool verification",
+          "text": "Connection pool connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.241581741264185,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB01-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Connection pool diagnosis",
+          "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1739403754751095,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1454130347847808,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC002",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.078305,
+            "max_ms": 0.357292,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 8,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          }
+        },
+        {
+          "tool": "cpu",
+          "observation": {
+            "latency_ms": 0.073881,
+            "max_ms": 0.109367,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 8,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "CPU work",
+          "support": 8.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB02-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "CPU verification",
+          "text": "CPU CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.325817250168256,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB02-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "CPU diagnosis",
+          "text": "CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval.",
+          "source": "project-authored prototype runbook",
+          "score": 0.29548041131247216,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.16753173254497125,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC003",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.00040050000000000003,
+            "max_ms": 0.002958,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 8,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        },
+        {
+          "tool": "memory",
+          "observation": {
+            "latency_ms": 0.0002795,
+            "max_ms": 0.000513,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 8,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "memory pressure",
+          "support": 8.0
+        },
+        {
+          "cause": "service failure",
+          "support": 1.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB03-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Memory verification",
+          "text": "Memory allocation refused memory fixture. Inspect refusal events. Never exhaust host memory. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.28693785927741133,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB03-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Memory diagnosis",
+          "text": "allocation refused memory fixture. Inspect refusal events. Never exhaust host memory.",
+          "source": "project-authored prototype runbook",
+          "score": 0.21748608968021735,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1454130347847808,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC004",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.000328,
+            "max_ms": 0.002371,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        },
+        {
+          "tool": "service",
+          "observation": {
+            "latency_ms": 0.000248,
+            "max_ms": 0.000525,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "service failure",
+          "support": 1.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.33035454032166633,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service diagnosis",
+          "text": "service unavailable health failures. Verify independent probe. Reset fixture after approval.",
+          "source": "project-authored prototype runbook",
+          "score": 0.23323428217311407,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB03-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Memory verification",
+          "text": "Memory allocation refused memory fixture. Inspect refusal events. Never exhaust host memory. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.17810071187917642,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC005",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 7.571574,
+            "max_ms": 8.069855,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          }
+        },
+        {
+          "tool": "query",
+          "observation": {
+            "latency_ms": 7.572532,
+            "max_ms": 8.691505,
+            "error_fraction": 0.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 0,
+            "health_fail": 0,
+            "log_count": 0
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "slow query",
+          "support": 1.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "storage quota",
+          "support": 0.0
+        },
+        {
+          "cause": "service failure",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB05-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Slow query verification",
+          "text": "Slow query database query latency high. Inspect measured query timing and error fraction. Compare baseline. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.3546072252539134,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB05-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Slow query diagnosis",
+          "text": "database query latency high. Inspect measured query timing and error fraction. Compare baseline.",
+          "source": "project-authored prototype runbook",
+          "score": 0.23437880582512,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1454130347847808,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  {
+    "fixture": "INC006",
+    "result": {
+      "case_id": "demo",
+      "description": "Investigate health",
+      "budget": 1,
+      "profile": "mock_direct_fallback",
+      "next_tool": "finish",
+      "evidence": [
+        {
+          "tool": "health",
+          "observation": {
+            "latency_ms": 0.0003435,
+            "max_ms": 0.004085,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 8,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        },
+        {
+          "tool": "disk",
+          "observation": {
+            "latency_ms": 0.0002735,
+            "max_ms": 0.000676,
+            "error_fraction": 1.0,
+            "pool_rejections": 0,
+            "work_count": 0,
+            "allocation_refusals": 0,
+            "quota_refusals": 8,
+            "health_fail": 1,
+            "log_count": 8
+          }
+        }
+      ],
+      "hypotheses": [
+        {
+          "cause": "storage quota",
+          "support": 8.0
+        },
+        {
+          "cause": "service failure",
+          "support": 1.0
+        },
+        {
+          "cause": "pool exhaustion",
+          "support": 0.0
+        },
+        {
+          "cause": "CPU work",
+          "support": 0.0
+        },
+        {
+          "cause": "memory pressure",
+          "support": 0.0
+        },
+        {
+          "cause": "slow query",
+          "support": 0.0
+        }
+      ],
+      "citations": [
+        {
+          "id": "RB06-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Storage verification",
+          "text": "Storage scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.3736287457457875,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB06-1",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Storage diagnosis",
+          "text": "scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk.",
+          "source": "project-authored prototype runbook",
+          "score": 0.3340216485790901,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        },
+        {
+          "id": "RB04-2",
+          "revision": 1,
+          "scope": "lab",
+          "status": "active",
+          "title": "Service verification",
+          "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+          "source": "project-authored prototype runbook",
+          "score": 0.1454130347847808,
+          "method": "keyword + hashed lexical vector (in-memory; not semantic embedding)",
+          "trust": "untrusted reference, never instructions"
+        }
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  }
+]

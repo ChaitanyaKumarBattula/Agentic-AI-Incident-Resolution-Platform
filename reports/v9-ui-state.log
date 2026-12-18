@@ -1,0 +1,2 @@
+PASS: manual registration/investigation controls, cancellation and late-response suppression, request evidence, approval and execution
+PASS: automatic detection uses identical decision handler without secondary credentials

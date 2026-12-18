@@ -1,0 +1,111 @@
+{
+  "selected": "logistic_0.1",
+  "validation_candidates": [
+    {
+      "candidate": "dummy",
+      "macro_f1": 0.03571428571428571
+    },
+    {
+      "candidate": "logistic_0.1",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "logistic_1",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "logistic_10",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "tree_3",
+      "macro_f1": 0.6428571428571429
+    },
+    {
+      "candidate": "tree_5",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "tree_8",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "forest_4",
+      "macro_f1": 1.0
+    },
+    {
+      "candidate": "forest_8",
+      "macro_f1": 1.0
+    }
+  ],
+  "abstention_candidates": [
+    {
+      "threshold": 0.4,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.8571428571428571,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.7142857142857143,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.031746031746031744,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    }
+  ],
+  "selected_abstention": 0.75,
+  "validation_anomaly_threshold": -0.25854617512445344,
+  "validation_normal_false_alarms": 0,
+  "validation_normal_count": 18,
+  "validation_fault_flags": 36,
+  "validation_fault_count": 108,
+  "experimental_policy_only": true,
+  "holdout_used_for_selection": false
+}

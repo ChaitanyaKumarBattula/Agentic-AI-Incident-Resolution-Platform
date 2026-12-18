@@ -1,0 +1,198 @@
+{
+  "run_id": "fe92a917894f48bc9920a9b417cced2a",
+  "origin": "local",
+  "evidence": "prototype fixture data only; not accepted lab evaluation",
+  "started_utc": "2026-12-07T10:51:35.616407+00:00",
+  "finished_utc": "2026-12-07T10:51:35.987449+00:00",
+  "elapsed_s": 0.37106952399972215,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sklearn": "1.8.0",
+  "seed": 7,
+  "dataset_hash": "9df7227ff6a08b77540d1bb7df11e3415f2e53285e8d2f502a2fef670099b4f3",
+  "labels_hash": "44d13b441785be0111e389adf7a5f8ce3ab4cfe42fce7b5c15436d31b6dc8e0e",
+  "script_hash": "c6e59af4a3a8bfd32feb6ab6ae0e8dd472cdd9ada3b915294f54740d66c16ecd",
+  "counts": {
+    "train": 210,
+    "validation": 70,
+    "test": 70
+  },
+  "validation": [
+    {
+      "name": "dummy",
+      "macro_f1": 0.03571428571428571
+    },
+    {
+      "name": "logistic_0.1",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "logistic_1",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "logistic_10",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "tree_3",
+      "macro_f1": 0.8095238095238094
+    },
+    {
+      "name": "tree_5",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "tree_8",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "forest_4",
+      "macro_f1": 1.0
+    },
+    {
+      "name": "forest_8",
+      "macro_f1": 1.0
+    }
+  ],
+  "selected": "logistic_0.1",
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "classification": {
+    "INC001": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "INC002": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "INC003": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "INC004": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "INC005": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "INC006": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "NORMAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 70.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 70.0
+    }
+  },
+  "confusion": [
+    [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "anomaly_threshold": -0.04426252971870959,
+  "anomaly_detected": 60,
+  "anomaly_fault_count": 60,
+  "false_alarms": 1,
+  "normal_count": 10,
+  "artifacts": {
+    "models/local/incident_classifier.joblib": {
+      "sha256": "7bedca56737a26618b9ce565a4ad262560b642ccc112a1f39032817cfb7260a6",
+      "bytes": 3237
+    },
+    "models/local/anomaly_detector.joblib": {
+      "sha256": "6669cdc1492720ef0e66feff6a39e170a73b50f4479bd3b0c0a600d552c97138",
+      "bytes": 183535
+    }
+  }
+}

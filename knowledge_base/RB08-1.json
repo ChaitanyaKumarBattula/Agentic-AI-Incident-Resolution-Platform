@@ -1,0 +1,9 @@
+{
+  "id": "RB08-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Approval and verification boundaries",
+  "text": "fixture reset approval grant exact case revision action policy. Require distinct human approver, check expiry, consume once, record action intent, and independently probe after reset. Two immediate probes do not establish sustained stability.",
+  "source": "V3 project-authored fixture runbook"
+}

@@ -1,0 +1,17 @@
+.venv
+.git
+.env
+.launch.local.json
+**/__pycache__
+**/*.pyc
+reports
+experiments
+models/local
+TERRAFORM/.terraform
+TERRAFORM/*.tfstate*
+TERRAFORM/*.tfplan
+TERRAFORM/runtime.auto.tfvars.json
+TERRAFORM/Credential_file.json
+TERRAFORM/evidence
+TERRAFORM/build
+TERRAFORM/kubeconfig

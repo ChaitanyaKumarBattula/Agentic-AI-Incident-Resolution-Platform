@@ -1,0 +1,9 @@
+{
+  "id": "RB02-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "CPU work saturation: confirmation",
+  "text": "CPU work overload work count latency. Confirm repeated elevated work count, compare against query latency and error fraction. No external process termination. In the isolated fixture only, propose reset if verified and approved.",
+  "source": "V3 project-authored fixture runbook"
+}

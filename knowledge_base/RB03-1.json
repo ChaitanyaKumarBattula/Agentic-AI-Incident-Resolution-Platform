@@ -1,0 +1,9 @@
+{
+  "id": "RB03-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Memory diagnosis",
+  "text": "allocation refused memory fixture. Inspect refusal events. Never exhaust host memory.",
+  "source": "project-authored prototype runbook"
+}

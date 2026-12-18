@@ -1,0 +1,9 @@
+{
+  "id": "RB02-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "CPU diagnosis",
+  "text": "CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval.",
+  "source": "project-authored prototype runbook"
+}

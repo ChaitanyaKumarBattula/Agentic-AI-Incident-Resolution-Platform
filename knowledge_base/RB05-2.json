@@ -1,0 +1,9 @@
+{
+  "id": "RB05-2",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Slow query verification",
+  "text": "Slow query database query latency high. Inspect measured query timing and error fraction. Compare baseline. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+  "source": "project-authored prototype runbook"
+}

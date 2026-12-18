@@ -1,0 +1,9 @@
+{
+  "id": "RB04-2",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Service verification",
+  "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+  "source": "project-authored prototype runbook"
+}

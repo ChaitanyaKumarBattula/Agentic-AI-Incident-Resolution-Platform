@@ -1,0 +1,30 @@
+{
+  "profile": "new in-process simulator campaign only",
+  "train_normal_count": 18,
+  "validation_count": 126,
+  "holdout_count": 126,
+  "threshold": 1.0,
+  "validation_false_alarms": 0,
+  "validation_fault_detected": 108,
+  "normal_false_alarms": 0,
+  "normal_count": 18,
+  "fault_detected": 108,
+  "fault_count": 108,
+  "per_fault": {
+    "INC001": 18,
+    "INC002": 18,
+    "INC003": 18,
+    "INC004": 18,
+    "INC005": 18,
+    "INC006": 18
+  },
+  "runtime_default_changed": false,
+  "elapsed_s": 10.657110399999965,
+  "hashes": {
+    "selection.json": "b2e56557cbefea5767a3fbeb2ec8666630530aa3cdc371ba94f6b5c8961fc847",
+    "features.csv": "916dc662d3bf7e95d7bc5669a537ec3e7f3051d4475f8eb0b4b788869d2669bc",
+    "labels.csv": "f93bf588704d0c5e1468acaf22c57d1e75247e86ac51e5a5876c3fb66fd76788",
+    "baseline.joblib": "49a89c9adf824d9d5fbbad5c14e2f1c03539254f740f828dcdbdcd0de4725d9d",
+    "predictions.csv": "e56a12a2a4d89aad4f075b963a32f03fb036d5f9f232e9fbdd67a4a74afad954"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "RB06-1",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Storage diagnosis",
+  "text": "scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk.",
+  "source": "project-authored prototype runbook"
+}

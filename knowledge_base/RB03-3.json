@@ -1,0 +1,9 @@
+{
+  "id": "RB03-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Memory pressure: evidence discrimination",
+  "text": "memory pressure allocation refusals memory exhaustion. Repeat bounded allocation refusal observations. Compare service health with storage quota errors. Do not infer real RSS or container OOM from fixture measurements.",
+  "source": "V3 project-authored fixture runbook"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "RB05-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Slow query: timing evidence",
+  "text": "slow query latency database query duration. Repeat read-only query timing and compare connection pool rejections and CPU work indicators. Avoid interpreting simulator timing as database EXPLAIN or production telemetry.",
+  "source": "V3 project-authored fixture runbook"
+}

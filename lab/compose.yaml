@@ -1,0 +1,34 @@
+# Isolated read-only workload pilot. No host ports, volumes or Docker socket.
+services:
+  commerce:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    environment:
+      P05_LAB_OBSERVATION_TOKEN: ${P05_LAB_OBSERVATION_TOKEN:?set locally}
+      P05_LAB_SCENARIO: ${P05_LAB_SCENARIO:-NORMAL}
+    networks: [isolated]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+  collector:
+    build:
+      context: ..
+      dockerfile: lab/Collector.Dockerfile
+    environment:
+      P05_LAB_OBSERVATION_TOKEN: ${P05_LAB_OBSERVATION_TOKEN:?set locally}
+    networks: [isolated]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 96m
+    cpus: 0.25
+    pids_limit: 16
+    depends_on: [commerce]
+    profiles: [pilot]
+networks:
+  isolated:
+    internal: true

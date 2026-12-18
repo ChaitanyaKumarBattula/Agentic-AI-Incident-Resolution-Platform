@@ -1,0 +1,9 @@
+{
+  "id": "RB01-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Connection pool exhaustion: alternative diagnosis",
+  "text": "connection pool exhaustion pool rejections timeout. Compare repeated connection rejection counts with query latency. Slow queries may raise latency without pool rejections. If evidence conflicts, request more read-only observations and do not execute.",
+  "source": "V3 project-authored fixture runbook"
+}

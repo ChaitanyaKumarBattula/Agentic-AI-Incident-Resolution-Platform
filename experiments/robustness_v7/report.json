@@ -1,0 +1,105 @@
+{
+  "profile": "bounded loopback HTTP startup profiles; distinct collection campaigns in same environment; no logical counters in features; not operational generalization",
+  "python": "3.13.5",
+  "counts": {
+    "train": 70,
+    "validation": 35,
+    "holdout": 70
+  },
+  "candidates": [
+    {
+      "C": 0.1,
+      "validation_macro_f1": 0.8095238095238094
+    },
+    {
+      "C": 1,
+      "validation_macro_f1": 0.8095238095238094
+    },
+    {
+      "C": 10,
+      "validation_macro_f1": 0.8639455782312925
+    }
+  ],
+  "selected": {
+    "C": 10,
+    "validation_macro_f1": 0.8639455782312925
+  },
+  "accuracy": 0.8714285714285714,
+  "macro_f1": 0.838781907747425,
+  "labels": [
+    "NORMAL",
+    "INC001",
+    "INC002",
+    "INC003",
+    "INC004",
+    "INC005",
+    "INC006"
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "runtime_default_changed": false,
+  "artifact_sha256": "4c38f171bf31087cdcdb46218833a688c6cf319b84985d4bd46f322f98009e86"
+}

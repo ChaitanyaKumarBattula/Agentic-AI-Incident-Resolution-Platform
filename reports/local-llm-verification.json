@@ -1,0 +1,2145 @@
+[
+  {
+    "fixture_truth": "NORMAL",
+    "investigation_status": "UNRESOLVED",
+    "status": "UNRESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "id": "16d43619a3d04236ada96ced80bb1772",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "Supervisor",
+        "task": "route",
+        "status": "started",
+        "refs": [],
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "ts": 1796715812.9347174,
+        "schema_version": 1
+      },
+      {
+        "id": "eb336fe4e49c4bea974af37d3e5acc7d",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "AG01 Monitoring",
+        "task": "probe",
+        "status": "complete",
+        "refs": [
+          "9b85d522c5e84e50be086af8208d4a32"
+        ],
+        "payload": {
+          "observation_ref": "9b85d522c5e84e50be086af8208d4a32"
+        },
+        "ts": 1796715812.9357226,
+        "schema_version": 1
+      },
+      {
+        "id": "d327ecd5e2874135808c6e1ad5cbbf26",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "AG02 Classification",
+        "task": "predict",
+        "status": "complete",
+        "refs": [
+          "9b85d522c5e84e50be086af8208d4a32"
+        ],
+        "payload": {
+          "label": "NORMAL",
+          "confidence": 0.7985208659578803,
+          "anomaly_score": -0.213542202510841,
+          "anomaly": true,
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "confidence_threshold": 0.65,
+          "threshold_status": "prototype default; not validated"
+        },
+        "ts": 1796715812.9439433,
+        "schema_version": 1
+      },
+      {
+        "id": "884065b8729244048fd2daf2e42bdb12",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "AG03 Log Analysis",
+        "task": "pattern counts",
+        "status": "complete",
+        "refs": [
+          "9b85d522c5e84e50be086af8208d4a32"
+        ],
+        "payload": {
+          "error_count": 0,
+          "raw_logs_retained": false
+        },
+        "ts": 1796715812.9439433,
+        "schema_version": 1
+      },
+      {
+        "id": "1ddf18a3d8f840be88edd5706fb9566d",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "AG04 Root Cause",
+        "task": "rank and check alternatives",
+        "status": "complete",
+        "refs": [
+          "9b85d522c5e84e50be086af8208d4a32",
+          "4eca80e52d824e8fafbd51c9ed306fc6"
+        ],
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "pool exhaustion",
+              "support": 0.0,
+              "corroborated": false
+            },
+            {
+              "cause": "CPU work",
+              "support": 0.0,
+              "corroborated": false
+            },
+            {
+              "cause": "memory pressure",
+              "support": 0.0,
+              "corroborated": false
+            },
+            {
+              "cause": "storage quota",
+              "support": 0.0,
+              "corroborated": false
+            },
+            {
+              "cause": "service failure",
+              "support": 0.0,
+              "corroborated": false
+            },
+            {
+              "cause": "slow query",
+              "support": 0.0,
+              "corroborated": false
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "ts": 1796715822.9311032,
+        "schema_version": 1
+      },
+      {
+        "id": "62b12248d5c14af492a536873e50c32d",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "AG05 Retrieval",
+        "task": "scoped retrieval",
+        "status": "complete",
+        "refs": [
+          "9b85d522c5e84e50be086af8208d4a32",
+          "4eca80e52d824e8fafbd51c9ed306fc6"
+        ],
+        "payload": {
+          "citations": [
+            "RB02-3",
+            "RB04-1",
+            "RB04-3"
+          ]
+        },
+        "ts": 1796715822.932101,
+        "schema_version": 1
+      },
+      {
+        "id": "c939b6886da74ddaa0c1e0280bab3f8b",
+        "case_id": "76ef50e0beb744d28afb14005747909f",
+        "role": "Supervisor",
+        "task": "stop",
+        "status": "UNRESOLVED",
+        "refs": [],
+        "payload": {},
+        "ts": 1796715822.9331014,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "pool exhaustion",
+        "support": 0.0,
+        "corroborated": false
+      },
+      {
+        "cause": "CPU work",
+        "support": 0.0,
+        "corroborated": false
+      },
+      {
+        "cause": "memory pressure",
+        "support": 0.0,
+        "corroborated": false
+      },
+      {
+        "cause": "storage quota",
+        "support": 0.0,
+        "corroborated": false
+      },
+      {
+        "cause": "service failure",
+        "support": 0.0,
+        "corroborated": false
+      },
+      {
+        "cause": "slow query",
+        "support": 0.0,
+        "corroborated": false
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 10.063
+  },
+  {
+    "fixture_truth": "INC001",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "d2d209b1243546719457130903d071b9",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715822.9712896
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "556654b36b5345a585966d34b90fd5cd",
+        "payload": {
+          "observation_ref": "3ae63db0ce8c4847bbd7b3cde25d3142"
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715822.9722898
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "67e89cffbf6045ee863a1edb12eafbc1",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.07598128257314507,
+          "confidence": 0.8650825368291091,
+          "confidence_threshold": 0.65,
+          "label": "INC001",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715822.9829822
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "b799616cb24241b99afcf6076ddd6e3d",
+        "payload": {
+          "error_count": 8,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715822.9829822
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "def093f74a804e82ba877f52884dbb2b",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "pool exhaustion",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "CPU work",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "memory pressure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "storage quota",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "service failure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "slow query",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142",
+          "bcea6154b1f3461e8ec06eaa2b8109d1",
+          "179f969c521b4a14ad207c0c4b4936dc"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715826.5357225
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "41021c7d294e4c61aa3c1b483e1c7979",
+        "payload": {
+          "citations": [
+            "RB01-3",
+            "RB01-2",
+            "RB01-1"
+          ]
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142",
+          "bcea6154b1f3461e8ec06eaa2b8109d1",
+          "179f969c521b4a14ad207c0c4b4936dc"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715826.536242
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "e662d54ec6164e7986606f16f05a61e2",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "21ed1f3a3e564129c0c078021433ff1df4dc21a0fb114bceb2ed54bdb36e80ee"
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142",
+          "bcea6154b1f3461e8ec06eaa2b8109d1",
+          "179f969c521b4a14ad207c0c4b4936dc"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715826.536242
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "26f9da0be5f747d1bdcdad80d8366a74",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "3ae63db0ce8c4847bbd7b3cde25d3142",
+          "bcea6154b1f3461e8ec06eaa2b8109d1",
+          "179f969c521b4a14ad207c0c4b4936dc"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715826.536242
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "35431b50a36945839e78a7d54213709d",
+        "payload": {
+          "plan_hash": "21ed1f3a3e564129c0c078021433ff1df4dc21a0fb114bceb2ed54bdb36e80ee"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715826.536242
+      },
+      {
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "id": "01c346fcc9c84d5c956020a617e6518f",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "21ed1f3a3e564129c0c078021433ff1df4dc21a0fb114bceb2ed54bdb36e80ee"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715826.5444417
+      },
+      {
+        "id": "ae759244b5fc4791af08487f9eeb228d",
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "eb1031de1d234d1ea4c0ee1e0fb89697"
+        },
+        "ts": 1796715826.659809,
+        "schema_version": 1
+      },
+      {
+        "id": "e2aa4b5f56814e00a8a10b0b82470294",
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.0034000000000000002,
+              "max_ms": 0.0337,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0075,
+              "max_ms": 0.054,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0041,
+              "max_ms": 0.0322,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            7.340000593103468e-05,
+            0.050268499995581806,
+            0.1007192999968538
+          ],
+          "elapsed_s": 0.10073010000633076,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715826.659809,
+        "schema_version": 1
+      },
+      {
+        "id": "1b8a55b7d7b144269c1fb6e9c22b92dd",
+        "case_id": "4964d765ccdb49568d5688b6b9da540b",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715826.659809,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "pool exhaustion",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "CPU work",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "memory pressure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "storage quota",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "service failure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "slow query",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 3.734
+  },
+  {
+    "fixture_truth": "INC002",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "3b5022bddb7e45a788dbefb3576a8776",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715826.7021248
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "f88ccd9ff8054e3d9b711cfcd2262e3d",
+        "payload": {
+          "observation_ref": "c7267b17c2104dc3b20e98ac864623fd"
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715826.7071252
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "30698e44c36d4ce98afec1b8446e049b",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.2317640487272059,
+          "confidence": 0.8731410676157764,
+          "confidence_threshold": 0.65,
+          "label": "INC002",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715826.7191255
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "1c5e1a2282f04b23b557e2cd4b689b3b",
+        "payload": {
+          "error_count": 0,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715826.7191255
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "f45cd8ef40ff493da81fa99b729820e4",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "CPU work",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "pool exhaustion",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "memory pressure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "storage quota",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "service failure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "slow query",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd",
+          "2480681f2efe4d30ade7be31b3eadfa8",
+          "2c17a1bbf0034bde9e9a84003d7f7fae"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715830.370738
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "416d46e4898d469991c2421511a9f129",
+        "payload": {
+          "citations": [
+            "RB02-3",
+            "RB02-1",
+            "RB02-2"
+          ]
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd",
+          "2480681f2efe4d30ade7be31b3eadfa8",
+          "2c17a1bbf0034bde9e9a84003d7f7fae"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715830.3712626
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "28b325a42d524611ad693855f087963e",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "90901145d94458f960dbcfb09550764dac03cdfca8aa07796e357ec746663280"
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd",
+          "2480681f2efe4d30ade7be31b3eadfa8",
+          "2c17a1bbf0034bde9e9a84003d7f7fae"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715830.3712626
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "ad44138c94b040ec877f0c27d5e4b94d",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "c7267b17c2104dc3b20e98ac864623fd",
+          "2480681f2efe4d30ade7be31b3eadfa8",
+          "2c17a1bbf0034bde9e9a84003d7f7fae"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715830.3712626
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "05ad13e4c90c4e2e9f16fe75b7dd60da",
+        "payload": {
+          "plan_hash": "90901145d94458f960dbcfb09550764dac03cdfca8aa07796e357ec746663280"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715830.3712626
+      },
+      {
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "id": "4f1ea8168f5e4881b91ac98b3db5c2c2",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "90901145d94458f960dbcfb09550764dac03cdfca8aa07796e357ec746663280"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715830.378466
+      },
+      {
+        "id": "e0828c0351464b589ec161aa77eff26d",
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "b911f746305845af86a8ca7ca11b8103"
+        },
+        "ts": 1796715830.4916785,
+        "schema_version": 1
+      },
+      {
+        "id": "2ce0625f65ec4bf0b294511f746d709b",
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.004399999999999999,
+              "max_ms": 0.0297,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00685,
+              "max_ms": 0.0582,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00955,
+              "max_ms": 0.0521,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            9.129999671131372e-05,
+            0.05035420000785962,
+            0.10059650000766851
+          ],
+          "elapsed_s": 0.1006104999978561,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715830.4926789,
+        "schema_version": 1
+      },
+      {
+        "id": "d8c3d6c452684fcebb102d48e80bea75",
+        "case_id": "4268c05175be43079e8cbe7c64ec9279",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715830.4926789,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "CPU work",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "pool exhaustion",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "memory pressure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "storage quota",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "service failure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "slow query",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 3.828
+  },
+  {
+    "fixture_truth": "INC003",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "b27e5df3043f43939540c83eabebb553",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715830.525675
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "9b7fb39c3c5d4ce48d41adce2ccf9e50",
+        "payload": {
+          "observation_ref": "ff83774b42564482a85ce24dae5ac2f3"
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715830.5266752
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "3901e6e79cf9427280168f5deac905f0",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.13989330641821862,
+          "confidence": 0.8650790775671763,
+          "confidence_threshold": 0.65,
+          "label": "INC003",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715830.5366747
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "c0938d728d8c4aca87b2c862320a6437",
+        "payload": {
+          "error_count": 8,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715830.5366747
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "da86fc4a56084196b9798a37d3404bd2",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "memory pressure",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "pool exhaustion",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "CPU work",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "storage quota",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "service failure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "slow query",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3",
+          "b1aa41c7d2994eb891084386fa48d615",
+          "8f47b509fd1a45b182f55ef309a03adc"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715834.021253
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "8c8503d432b048ca94827640655cce21",
+        "payload": {
+          "citations": [
+            "RB03-2",
+            "RB03-1",
+            "RB03-3"
+          ]
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3",
+          "b1aa41c7d2994eb891084386fa48d615",
+          "8f47b509fd1a45b182f55ef309a03adc"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715834.0217838
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "df95de271fe2438f95ff4fc710c4b303",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "a92edf0ea4c511e5d56afb056d70d5a9fc0b3bf584d4388d5cc5fba99f013af2"
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3",
+          "b1aa41c7d2994eb891084386fa48d615",
+          "8f47b509fd1a45b182f55ef309a03adc"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715834.0217838
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "e907a3b4c0304a0b9f9e039f921e5cd0",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "ff83774b42564482a85ce24dae5ac2f3",
+          "b1aa41c7d2994eb891084386fa48d615",
+          "8f47b509fd1a45b182f55ef309a03adc"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715834.0217838
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "a926ddca7bff48f7a35d9435b7bec692",
+        "payload": {
+          "plan_hash": "a92edf0ea4c511e5d56afb056d70d5a9fc0b3bf584d4388d5cc5fba99f013af2"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715834.0217838
+      },
+      {
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "id": "dc84087b14d44d60a42a00469bc54928",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "a92edf0ea4c511e5d56afb056d70d5a9fc0b3bf584d4388d5cc5fba99f013af2"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715834.0295267
+      },
+      {
+        "id": "84bac1949cf94bbca0699ae5f78764db",
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "3ab42c87cdfd4ab691414722b253c44d"
+        },
+        "ts": 1796715834.1405149,
+        "schema_version": 1
+      },
+      {
+        "id": "9b1835caad3145cab7f73f56ef979bde",
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.0036,
+              "max_ms": 0.0478,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.008199999999999999,
+              "max_ms": 0.0468,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00625,
+              "max_ms": 0.042,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            9.439999121241271e-05,
+            0.050336699991021305,
+            0.10145370000100229
+          ],
+          "elapsed_s": 0.10146499999973457,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715834.1415157,
+        "schema_version": 1
+      },
+      {
+        "id": "5458751202dd4835bc8e05ceccd20282",
+        "case_id": "3090dd3c85334c21b1828a42479f3830",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715834.1415157,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "memory pressure",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "pool exhaustion",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "CPU work",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "storage quota",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "service failure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "slow query",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 3.656
+  },
+  {
+    "fixture_truth": "INC004",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "cc5c14fdbb194045a8fccad4ee727efd",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715834.1747525
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "f86c21ab1f454a8cbadd8a74d293b5da",
+        "payload": {
+          "observation_ref": "5607c2a0b77441d7a9d75e8daf405fb7"
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715834.1757348
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "b32081404eab4b23a66d13fdb0dad8fe",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.13989330641821862,
+          "confidence": 0.7273743747211104,
+          "confidence_threshold": 0.65,
+          "label": "INC004",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715834.1869302
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "01b7c0902c21464dbe5dbc82c768ddbe",
+        "payload": {
+          "error_count": 8,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715834.1869302
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "fb51196e26a24a9eb5b06f7541fb507d",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "service failure",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "pool exhaustion",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "CPU work",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "memory pressure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "storage quota",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "slow query",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7",
+          "5592245735c549539c71f65ad151247d",
+          "3a5ec3665df84db18572fbf9aec381a0"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715838.0761635
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "99c482142c264af8ada0333ea9b8556d",
+        "payload": {
+          "citations": [
+            "RB04-3",
+            "RB04-2",
+            "RB04-1"
+          ]
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7",
+          "5592245735c549539c71f65ad151247d",
+          "3a5ec3665df84db18572fbf9aec381a0"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715838.0761635
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "28d02b1dd61943589674dc60f05b1357",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "4e363109e7bfbbbfb85e71bfad3f447fe719549c8f88c79f7230870a7f2260e2"
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7",
+          "5592245735c549539c71f65ad151247d",
+          "3a5ec3665df84db18572fbf9aec381a0"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715838.0761635
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "1646218fad2b46ae9df2db35581c9247",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "5607c2a0b77441d7a9d75e8daf405fb7",
+          "5592245735c549539c71f65ad151247d",
+          "3a5ec3665df84db18572fbf9aec381a0"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715838.0761635
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "d2e7e44f741f4652a87629bad4adab52",
+        "payload": {
+          "plan_hash": "4e363109e7bfbbbfb85e71bfad3f447fe719549c8f88c79f7230870a7f2260e2"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715838.0771635
+      },
+      {
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "id": "6ca627013c71426a9f304b24207378e0",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "4e363109e7bfbbbfb85e71bfad3f447fe719549c8f88c79f7230870a7f2260e2"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715838.085334
+      },
+      {
+        "id": "4a887e01b5284d698dce3f0273a1fa31",
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "57ab06312e864fd6916679bfef1f8667"
+        },
+        "ts": 1796715838.1999078,
+        "schema_version": 1
+      },
+      {
+        "id": "f8c53654d6594efb86052011f23757f5",
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.00545,
+              "max_ms": 0.0927,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0037,
+              "max_ms": 0.0324,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0038,
+              "max_ms": 0.0315,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.00017250000382773578,
+            0.050534000009065494,
+            0.10114939999766648
+          ],
+          "elapsed_s": 0.10115790000418201,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715838.1999078,
+        "schema_version": 1
+      },
+      {
+        "id": "b28742da2b704e84bb08f8f9f3b786cd",
+        "case_id": "01d4a4bf95a545738d4b072762ac4d91",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715838.1999078,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "service failure",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "pool exhaustion",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "CPU work",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "memory pressure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "storage quota",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "slow query",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 4.047
+  },
+  {
+    "fixture_truth": "INC005",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "c3be7b1929b14d46a7a5e6f85f716c62",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715838.2476013
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "1352a856ce8f44b7967e2d190329ae6f",
+        "payload": {
+          "observation_ref": "6cb4610310be4c35a06136fbd121450f"
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715838.3018906
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "cb64062aa7db4315805a7c42f4c986bf",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.2317640487272059,
+          "confidence": 0.8087363754153273,
+          "confidence_threshold": 0.65,
+          "label": "INC005",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715838.3108888
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "119d26095d9841e2b2b02173fff6116b",
+        "payload": {
+          "error_count": 0,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715838.3108888
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "4cdf3d29247044739eab2abcb589c2c8",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "slow query",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "pool exhaustion",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "CPU work",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "memory pressure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "storage quota",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "service failure",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f",
+          "11195ae154dc4bc59d734e4cf4fe7bf7",
+          "9b3c02542d7e440282bb6999a2bf73f2"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715842.1205046
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "5bff7d6a692f470688993283e71e84d4",
+        "payload": {
+          "citations": [
+            "RB05-2",
+            "RB05-3",
+            "RB05-1"
+          ]
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f",
+          "11195ae154dc4bc59d734e4cf4fe7bf7",
+          "9b3c02542d7e440282bb6999a2bf73f2"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715842.1205046
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "ccca77616ab6423c9dafa8c609f6eea8",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "c723190a7b9dd0ca4be4134ed72d708794fb7752da763093974cf1610773c535"
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f",
+          "11195ae154dc4bc59d734e4cf4fe7bf7",
+          "9b3c02542d7e440282bb6999a2bf73f2"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715842.1210399
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "311d7f53d4d649828dd7a98ab459337a",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "6cb4610310be4c35a06136fbd121450f",
+          "11195ae154dc4bc59d734e4cf4fe7bf7",
+          "9b3c02542d7e440282bb6999a2bf73f2"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715842.1210399
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "8777cd76635c459db66ae841fba04091",
+        "payload": {
+          "plan_hash": "c723190a7b9dd0ca4be4134ed72d708794fb7752da763093974cf1610773c535"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715842.1210399
+      },
+      {
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "id": "0adb66679ab048e6a2b540045a41cd69",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "c723190a7b9dd0ca4be4134ed72d708794fb7752da763093974cf1610773c535"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715842.1291158
+      },
+      {
+        "id": "182007028a814cf29968491081bb3b86",
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "050c3d8b6dd246eb829747dc2b226f76"
+        },
+        "ts": 1796715842.240368,
+        "schema_version": 1
+      },
+      {
+        "id": "6bda7f624dbd4e5a9c5036b8ee8b709d",
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.00455,
+              "max_ms": 0.0529,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0066,
+              "max_ms": 0.0579,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0032500000000000003,
+              "max_ms": 0.0351,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.00011069999891333282,
+            0.05086770000343677,
+            0.10135409999929834
+          ],
+          "elapsed_s": 0.10136260000581387,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715842.2413678,
+        "schema_version": 1
+      },
+      {
+        "id": "ff2fcebeaeae4d7cb6ca63f9deb0dfbb",
+        "case_id": "a4baf8ec7f3f42deaf2894cb7d7de964",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715842.2413678,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "slow query",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "pool exhaustion",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "CPU work",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "memory pressure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "storage quota",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "service failure",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 4.031
+  },
+  {
+    "fixture_truth": "INC006",
+    "investigation_status": "PENDING APPROVAL",
+    "status": "RESOLVED",
+    "profile": "local_ollama_langgraph",
+    "trace": [
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "31aa39251b0541dcb78cb78c0d5d15ce",
+        "payload": {
+          "profile": "local_ollama"
+        },
+        "refs": [],
+        "role": "Supervisor",
+        "schema_version": 1,
+        "status": "started",
+        "task": "route",
+        "ts": 1796715842.2827256
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "3f9c4f213970442c8570ef3a34c327d4",
+        "payload": {
+          "observation_ref": "972dda71248649eb9e04bd43e0867a68"
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68"
+        ],
+        "role": "AG01 Monitoring",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "probe",
+        "ts": 1796715842.283708
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "b61acd7d2ef94554a7ea9026f85d6a1e",
+        "payload": {
+          "anomaly": true,
+          "anomaly_score": -0.07486511504866178,
+          "confidence": 0.8650810400009615,
+          "confidence_threshold": 0.65,
+          "label": "INC006",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68"
+        ],
+        "role": "AG02 Classification",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "predict",
+        "ts": 1796715842.3019254
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "9f7b7cd936ec48409a60ef2f30206e28",
+        "payload": {
+          "error_count": 8,
+          "raw_logs_retained": false
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68"
+        ],
+        "role": "AG03 Log Analysis",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "pattern counts",
+        "ts": 1796715842.3019254
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "aa9c4d62da804e19a92d3218b92d9844",
+        "payload": {
+          "hypotheses": [
+            {
+              "cause": "storage quota",
+              "corroborated": true,
+              "support": 2.0
+            },
+            {
+              "cause": "pool exhaustion",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "CPU work",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "memory pressure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "service failure",
+              "corroborated": false,
+              "support": 0.0
+            },
+            {
+              "cause": "slow query",
+              "corroborated": false,
+              "support": 0.0
+            }
+          ],
+          "profile": "local_ollama_langgraph"
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68",
+          "a7c3f13c7d9a4bb9a020ee8bdd555129",
+          "bad78568357e4cea943ec9666656e7f1"
+        ],
+        "role": "AG04 Root Cause",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "rank and check alternatives",
+        "ts": 1796715846.2837796
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "9c0e0a8f5c894198b59623bc9a12e919",
+        "payload": {
+          "citations": [
+            "RB06-1",
+            "RB06-2",
+            "RB06-3"
+          ]
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68",
+          "a7c3f13c7d9a4bb9a020ee8bdd555129",
+          "bad78568357e4cea943ec9666656e7f1"
+        ],
+        "role": "AG05 Retrieval",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "scoped retrieval",
+        "ts": 1796715846.2837796
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "141f9cb047b1467ea1f8e6ef30960c91",
+        "payload": {
+          "alternative": "escalate without change",
+          "plan_hash": "82fb52952dadb2886d00d2dcd9250eccbeb5bf36b358d3e8f0908e76ed62840f"
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68",
+          "a7c3f13c7d9a4bb9a020ee8bdd555129",
+          "bad78568357e4cea943ec9666656e7f1"
+        ],
+        "role": "AG06 Planning",
+        "schema_version": 1,
+        "status": "complete",
+        "task": "propose fixture reset",
+        "ts": 1796715846.2837796
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "aef4cf18c88541269826937a3e143086",
+        "payload": {
+          "action": "reset_fixture",
+          "real_mutation": false
+        },
+        "refs": [
+          "972dda71248649eb9e04bd43e0867a68",
+          "a7c3f13c7d9a4bb9a020ee8bdd555129",
+          "bad78568357e4cea943ec9666656e7f1"
+        ],
+        "role": "AG07 Security",
+        "schema_version": 1,
+        "status": "approval_required",
+        "task": "allowlist validation",
+        "ts": 1796715846.2837796
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "a9b73abf4835451bbc9c66cf0184afdb",
+        "payload": {
+          "plan_hash": "82fb52952dadb2886d00d2dcd9250eccbeb5bf36b358d3e8f0908e76ed62840f"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "waiting",
+        "task": "interrupt",
+        "ts": 1796715846.2837796
+      },
+      {
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "id": "3dea2a5e89824547b73bf0c0ba94e6f9",
+        "payload": {
+          "actor": "demo-approver",
+          "plan_hash": "82fb52952dadb2886d00d2dcd9250eccbeb5bf36b358d3e8f0908e76ed62840f"
+        },
+        "refs": [],
+        "role": "AG08 Approval",
+        "schema_version": 1,
+        "status": "approve",
+        "task": "human decision",
+        "ts": 1796715846.2936165
+      },
+      {
+        "id": "0ce639861d3b4d04bcc5ff94840656ab",
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "role": "AG09 Execution",
+        "task": "bounded fixture reset",
+        "status": "complete",
+        "refs": [],
+        "payload": {
+          "grant_id": "586459e5a5ff4f9381c42c1998d8ad2d"
+        },
+        "ts": 1796715846.4076817,
+        "schema_version": 1
+      },
+      {
+        "id": "715d353a697a415eb414a2f9a3fa329a",
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "role": "AG10 Verification",
+        "task": "independent post-action probes",
+        "status": "fixture_probe_success",
+        "refs": [],
+        "payload": {
+          "observations": [
+            {
+              "latency_ms": 0.00405,
+              "max_ms": 0.0591,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.006699999999999999,
+              "max_ms": 0.0508,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00655,
+              "max_ms": 0.0442,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.00010959999053739011,
+            0.05051999998977408,
+            0.10102489999553654
+          ],
+          "elapsed_s": 0.1010385999979917,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        },
+        "ts": 1796715846.4076817,
+        "schema_version": 1
+      },
+      {
+        "id": "79cc8ddc12b645f1bac02d1361175430",
+        "case_id": "133a1b097cff480dbacd28c1103d2de8",
+        "role": "Supervisor",
+        "task": "report",
+        "status": "RESOLVED",
+        "refs": [],
+        "payload": {
+          "stability_confirmed": false
+        },
+        "ts": 1796715846.40868,
+        "schema_version": 1
+      }
+    ],
+    "hypotheses": [
+      {
+        "cause": "storage quota",
+        "corroborated": true,
+        "support": 2.0
+      },
+      {
+        "cause": "pool exhaustion",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "CPU work",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "memory pressure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "service failure",
+        "corroborated": false,
+        "support": 0.0
+      },
+      {
+        "cause": "slow query",
+        "corroborated": false,
+        "support": 0.0
+      }
+    ],
+    "pass": true,
+    "elapsed_s": 4.172
+  }
+]

@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+runtime.auto.tfvars.json
+Credential_file.json
+kubeconfig
+evidence/
+build/
+AWS_Access_Details.txt
+crash.log

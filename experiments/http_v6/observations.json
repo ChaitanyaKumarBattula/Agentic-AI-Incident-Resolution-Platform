@@ -1,0 +1,6162 @@
+[
+  {
+    "episode": 0,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.013986,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 13.742661999913253
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00832,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7388630001514684
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005446,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5478930002027482
+      }
+    ]
+  },
+  {
+    "episode": 1,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.008292,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9037439999701746
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.061832,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6233859999156266
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.140263,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6359849999171274
+      }
+    ]
+  },
+  {
+    "episode": 2,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00771,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8170769997377647
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.073498,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7638179999958083
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.059315,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5993859999762208
+      }
+    ]
+  },
+  {
+    "episode": 3,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.402146,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.4442169999238104
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.415992,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0795279999438208
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.523363,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.043491999960679
+      }
+    ]
+  },
+  {
+    "episode": 4,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006719,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.805172999662318
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.006589,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6310300000222924
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005079,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.576126999931148
+      }
+    ]
+  },
+  {
+    "episode": 5,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006023,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.734556000224984
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.03502,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5390290002651454
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004637,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 1.584571999956097
+      }
+    ]
+  },
+  {
+    "episode": 6,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.008459,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9747219996825152
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005601,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6408609997379244
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004759,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6845799998700386
+      }
+    ]
+  },
+  {
+    "episode": 7,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007766,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9579190000295057
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.006836,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8880729997144954
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005321,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6110149997766712
+      }
+    ]
+  },
+  {
+    "episode": 8,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.360798,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.1519239997141995
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.436815,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9519559998807381
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.487327,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9512799997537513
+      }
+    ]
+  },
+  {
+    "episode": 9,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007035,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7638319998477527
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035083,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.55879499996081
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004881,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.454879999779223
+      }
+    ]
+  },
+  {
+    "episode": 10,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002917,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.8470400002806855
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001955,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.54547600029764
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001474,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.47273899963329313
+      }
+    ]
+  },
+  {
+    "episode": 11,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007002,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8218670000132988
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035155,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5870540003343194
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.00493,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5037290002292139
+      }
+    ]
+  },
+  {
+    "episode": 12,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007253,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8311609999509528
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005756,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5269540001791029
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005149,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5898760000491166
+      }
+    ]
+  },
+  {
+    "episode": 13,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007001,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7707109998591477
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004764,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.520592000157194
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004272,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4746119998344511
+      }
+    ]
+  },
+  {
+    "episode": 14,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002992,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7792719998178654
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001846,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4897929998151085
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001708,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5579979997492046
+      }
+    ]
+  },
+  {
+    "episode": 15,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.334281,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9393029999955615
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.362636,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9228480003002915
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.371515,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0042589997283358
+      }
+    ]
+  },
+  {
+    "episode": 16,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002625,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7480130002477381
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001606,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5912440001338837
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001424,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.46995299999252893
+      }
+    ]
+  },
+  {
+    "episode": 17,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004728,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7705960001658241
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003935,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5193470001358946
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003095,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5815099998471851
+      }
+    ]
+  },
+  {
+    "episode": 18,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004338,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7316309997804638
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004037,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7505179996769584
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003586,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.49704799994287896
+      }
+    ]
+  },
+  {
+    "episode": 19,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004968,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.075863000096433
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003393,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5028209998272359
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00321,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.44156800004202523
+      }
+    ]
+  },
+  {
+    "episode": 20,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.348479,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0372109999916574
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.279755,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.807274000133475
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.347773,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8571509997163957
+      }
+    ]
+  },
+  {
+    "episode": 21,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00495,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8399170001212042
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003542,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4447950000212586
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003286,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4799090002052253
+      }
+    ]
+  },
+  {
+    "episode": 22,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007043,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.716748999820993
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.034192,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5895290000808018
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.050217,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5986050000501564
+      }
+    ]
+  },
+  {
+    "episode": 23,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007216,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7261199998538359
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.074406,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4640970000764355
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004753,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.4254979999132047
+      }
+    ]
+  },
+  {
+    "episode": 24,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006912,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7389250004052883
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.036247,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5529479999495379
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.054003,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.48665799977243296
+      }
+    ]
+  },
+  {
+    "episode": 25,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003805,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8040449997679389
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003371,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5249350001577113
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002652,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4527129999587487
+      }
+    ]
+  },
+  {
+    "episode": 26,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.348841,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0873490000449237
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.412888,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.95629999987068
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.416706,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9743539999362838
+      }
+    ]
+  },
+  {
+    "episode": 27,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004222,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7407759999296104
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003265,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5410559997471864
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002827,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5150150000190479
+      }
+    ]
+  },
+  {
+    "episode": 28,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007121,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7454340002368554
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035535,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.48037400028988486
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.048735,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5313450001267483
+      }
+    ]
+  },
+  {
+    "episode": 29,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00665,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7663609999326582
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058862,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5207570002312423
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.046753,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6940680000298016
+      }
+    ]
+  },
+  {
+    "episode": 30,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007387,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6744190000063099
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.070124,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8589540002503782
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004951,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5740289998357184
+      }
+    ]
+  },
+  {
+    "episode": 31,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004147,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0484620001989242
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004225,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5317499999364372
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003115,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5094049997751426
+      }
+    ]
+  },
+  {
+    "episode": 32,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.428982,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.245486999730929
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.550222,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.211747000023024
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.336212,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8544930000862223
+      }
+    ]
+  },
+  {
+    "episode": 33,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002648,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.852838999890082
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00238,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7537760002378491
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001939,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5949579999651178
+      }
+    ]
+  },
+  {
+    "episode": 34,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.414302,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.3162280001779436
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.360567,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8304900002258364
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.778363,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.293889000407944
+      }
+    ]
+  },
+  {
+    "episode": 35,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002758,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7310109999707493
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001791,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4501870002968644
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00154,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.43955700039077783
+      }
+    ]
+  },
+  {
+    "episode": 36,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001691,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6694809999316931
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001432,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5322879997038399
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001396,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4605840003932826
+      }
+    ]
+  },
+  {
+    "episode": 37,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006425,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6297859999904176
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.03483,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4436509998413385
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004473,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.46683800019309274
+      }
+    ]
+  },
+  {
+    "episode": 38,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005697,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7136250001167355
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005891,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7664610002393601
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004678,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5163509999874805
+      }
+    ]
+  },
+  {
+    "episode": 39,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004741,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7545580001533381
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004246,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4858970000896079
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003117,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.40321699998457916
+      }
+    ]
+  },
+  {
+    "episode": 40,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.331125,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.145586999882653
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.360895,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.1063510000894894
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.397991,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9916750000229513
+      }
+    ]
+  },
+  {
+    "episode": 41,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007334,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7028289996924286
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005052,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4750809998768091
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.006437,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.763972000186186
+      }
+    ]
+  },
+  {
+    "episode": 42,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007454,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7799330001034832
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.037878,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5746950000684592
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.05797,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.583684000048379
+      }
+    ]
+  },
+  {
+    "episode": 43,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.425198,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.2270140000036918
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.425926,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.1894809999357676
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 4.879229,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 6.1715330002698465
+      }
+    ]
+  },
+  {
+    "episode": 44,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007861,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6963559999348945
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058456,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4890669997621444
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.045886,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.46097699987512897
+      }
+    ]
+  },
+  {
+    "episode": 45,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.358384,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.1122209998575272
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.396086,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0193890002483386
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.447882,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0857919996851706
+      }
+    ]
+  },
+  {
+    "episode": 46,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.329242,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0265969999636582
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.356744,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8057780000854109
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.398552,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8335309998983575
+      }
+    ]
+  },
+  {
+    "episode": 47,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.363908,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.2474730001486023
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.369547,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8900910002012097
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.442863,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9439909999855445
+      }
+    ]
+  },
+  {
+    "episode": 48,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007222,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6902919999447477
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.006066,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5357039999580593
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005967,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6274699999266886
+      }
+    ]
+  },
+  {
+    "episode": 49,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.238394,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9583469995959604
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.074456,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5161750000297616
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.005036,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.4086879998794757
+      }
+    ]
+  },
+  {
+    "episode": 50,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007994,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.762179999583168
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.006329,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.5721409999969183
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.007493,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6071309999242658
+      }
+    ]
+  },
+  {
+    "episode": 51,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00711,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5931470000177796
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005046,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4413120000208437
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004811,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.43679700002030586
+      }
+    ]
+  },
+  {
+    "episode": 52,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002795,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7974809996085241
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001938,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.51428599999781
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001602,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5278309999994235
+      }
+    ]
+  },
+  {
+    "episode": 53,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.32857,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9481070000656473
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.351284,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8084450000278594
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.369664,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9292149997672823
+      }
+    ]
+  },
+  {
+    "episode": 54,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007716,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0224200000266137
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.07275,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5711630001314916
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004803,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.42613200002961094
+      }
+    ]
+  },
+  {
+    "episode": 55,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003085,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 1.0149740000997554
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002373,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6278400001065165
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002287,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5425379999905999
+      }
+    ]
+  },
+  {
+    "episode": 56,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00735,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6106320001890708
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035572,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5142519999026263
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.051366,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5635870002151933
+      }
+    ]
+  },
+  {
+    "episode": 57,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.342453,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.071271999990131
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.360478,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9630359995753679
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.404844,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9762859999682405
+      }
+    ]
+  },
+  {
+    "episode": 58,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002632,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7326390000343963
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004585,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.8757199998399301
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001794,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4344489998402423
+      }
+    ]
+  },
+  {
+    "episode": 59,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.623591,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.4326330001022143
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.406798,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 4.205808999813598
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 3.481846,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 4.225547999794799
+      }
+    ]
+  },
+  {
+    "episode": 60,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002906,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6711109999741893
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001794,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.42194799971184693
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001357,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4094599999007187
+      }
+    ]
+  },
+  {
+    "episode": 61,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.340327,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.074294000318332
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.416405,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9348439998575486
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.375646,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.880193999819312
+      }
+    ]
+  },
+  {
+    "episode": 62,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.592093,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.2590999999229098
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.315308,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8064620000805007
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.259966,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.701035999962187
+      }
+    ]
+  },
+  {
+    "episode": 63,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.332017,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9424679996736813
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.350718,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.946407999843359
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.342955,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9404360002445173
+      }
+    ]
+  },
+  {
+    "episode": 64,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.312681,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0037669998819183
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.38039,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8179420000924438
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.804148,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.3315099999526865
+      }
+    ]
+  },
+  {
+    "episode": 65,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004014,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8242429998972511
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.0267,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.46578599994973047
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003333,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6525640001200372
+      }
+    ]
+  },
+  {
+    "episode": 66,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.340158,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9729539997351822
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.356616,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7735320000392676
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.376787,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.804729999799747
+      }
+    ]
+  },
+  {
+    "episode": 67,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007267,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.623389999873325
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.036932,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4474079996725777
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.045993,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.37909000002400717
+      }
+    ]
+  },
+  {
+    "episode": 68,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006238,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6711039995934698
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.033543,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5134080001880648
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004304,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.4058579997945344
+      }
+    ]
+  },
+  {
+    "episode": 69,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003227,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6019120000928524
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002679,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5089070000394713
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002809,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.49765199992179987
+      }
+    ]
+  },
+  {
+    "episode": 70,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00379,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5550309997488512
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00288,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.3894070000569627
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002538,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.3886370000145689
+      }
+    ]
+  },
+  {
+    "episode": 71,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003852,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6937200000720622
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002828,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.41436700030317297
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00232,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4672079999181733
+      }
+    ]
+  },
+  {
+    "episode": 72,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.507141,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.406326000003901
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.520408,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0751520002922916
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.38379,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.827119000357925
+      }
+    ]
+  },
+  {
+    "episode": 73,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.332414,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.004510999744525
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.371638,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.1733730002088123
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.4012,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0948850003369444
+      }
+    ]
+  },
+  {
+    "episode": 74,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007679,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.912743999833765
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.060312,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5799309997200908
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.047239,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5158839999239717
+      }
+    ]
+  },
+  {
+    "episode": 75,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00619,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7812559997546487
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.032956,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5478040002344642
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004758,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5334580000635469
+      }
+    ]
+  },
+  {
+    "episode": 76,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.3812,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.021963999799482
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.421352,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9235619999781193
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.318228,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.799168999899848
+      }
+    ]
+  },
+  {
+    "episode": 77,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.008463,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7582200000797457
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.038379,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.47059500002433197
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.00507,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.4859839996242954
+      }
+    ]
+  },
+  {
+    "episode": 78,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007707,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6956170000194106
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.037549,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5730039997615677
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.005965,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5505140002242115
+      }
+    ]
+  },
+  {
+    "episode": 79,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002116,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6458780003413267
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.0016,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.43142799995621317
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001459,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.3966880003645201
+      }
+    ]
+  },
+  {
+    "episode": 80,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007099,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7081890003064473
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004753,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4276959998605889
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.026181,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4470650001167087
+      }
+    ]
+  },
+  {
+    "episode": 81,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00693,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.66245500011064
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004894,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5417610000222339
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004535,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4596560002028127
+      }
+    ]
+  },
+  {
+    "episode": 82,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007843,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6923129999449884
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.042398,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6412129996533622
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.059199,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5872350002391613
+      }
+    ]
+  },
+  {
+    "episode": 83,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.370557,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.0220439999102382
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.392187,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9543239998492936
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.411521,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8807510002952768
+      }
+    ]
+  },
+  {
+    "episode": 84,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004303,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.696178999987751
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003072,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4428629999893019
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00276,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.3816440002992749
+      }
+    ]
+  },
+  {
+    "episode": 85,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002824,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6597400001737697
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001624,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5532029999812949
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001535,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.3961180000260356
+      }
+    ]
+  },
+  {
+    "episode": 86,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006946,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7736909997220209
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.037989,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7305630001610552
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004589,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.43907200006287894
+      }
+    ]
+  },
+  {
+    "episode": 87,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.557502,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.277895999872271
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.318698,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.193183999883331
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.512359,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.124295999896276
+      }
+    ]
+  },
+  {
+    "episode": 88,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.329302,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9766779999154096
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.367608,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.88160900031653
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.394304,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8317289998558408
+      }
+    ]
+  },
+  {
+    "episode": 89,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006141,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5219310000939004
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.033605,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4608709996318794
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.00455,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.3998409997620911
+      }
+    ]
+  },
+  {
+    "episode": 90,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004579,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5686350000360108
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003215,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5429509997156856
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003523,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.3964489997088094
+      }
+    ]
+  },
+  {
+    "episode": 91,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002388,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.598810000155936
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001565,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.41765300011320505
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001294,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.3686070003823261
+      }
+    ]
+  },
+  {
+    "episode": 92,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.446767,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.274641000189149
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.343879,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0476160000034724
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.47541,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.041801999643212
+      }
+    ]
+  },
+  {
+    "episode": 93,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.00737,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6257830000322429
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.036215,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4629020004358608
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.006667,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5744049999520939
+      }
+    ]
+  },
+  {
+    "episode": 94,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.413636,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.208954999990965
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.483988,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0876020000505378
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.494658,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.041464000034466
+      }
+    ]
+  },
+  {
+    "episode": 95,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007963,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6854829998701462
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.037591,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5774070000370557
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.006466,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.6511880001198733
+      }
+    ]
+  },
+  {
+    "episode": 96,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002621,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7356040000559005
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001696,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4463140003281296
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001477,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.45138600034988485
+      }
+    ]
+  },
+  {
+    "episode": 97,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00454,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7589689998894755
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003842,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7519079999838141
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003066,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.41865100001814426
+      }
+    ]
+  },
+  {
+    "episode": 98,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006974,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7143559996620752
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004175,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4295439998713846
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004167,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5449999998745625
+      }
+    ]
+  },
+  {
+    "episode": 99,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.32905,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9887820001495129
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.734456,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.1798680002357287
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.397879,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9056779999809805
+      }
+    ]
+  },
+  {
+    "episode": 100,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.33965,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9872529999483959
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.40297,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.895560000117257
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.375629,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.814667000213376
+      }
+    ]
+  },
+  {
+    "episode": 101,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007598,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7889250000516768
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.037598,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5452320001495536
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058816,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5720009999095055
+      }
+    ]
+  },
+  {
+    "episode": 102,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007348,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5363790000956214
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.028115,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6173169999783568
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004084,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.42270499989172095
+      }
+    ]
+  },
+  {
+    "episode": 103,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007605,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6571029998667655
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005989,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5982829998174566
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005894,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5882000000383414
+      }
+    ]
+  },
+  {
+    "episode": 104,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.74205,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.6419830003069364
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.52681,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0106690001048264
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.604961,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.0569969999305613
+      }
+    ]
+  },
+  {
+    "episode": 105,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004936,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6275340001593577
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002987,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.46385399991777376
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002679,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.44163099983052234
+      }
+    ]
+  },
+  {
+    "episode": 106,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.068394,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8255900002041017
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.070989,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6717549999848416
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.117657,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6926909995854658
+      }
+    ]
+  },
+  {
+    "episode": 107,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.331995,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.270564000151353
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.3571,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8751789996495063
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.42769,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.974663999841141
+      }
+    ]
+  },
+  {
+    "episode": 108,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00249,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.8667420001984283
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.00188,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5211869997765461
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001463,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.38401600022552884
+      }
+    ]
+  },
+  {
+    "episode": 109,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.008124,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7287019998329924
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.105695,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6846950000181096
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.053546,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8192069999495288
+      }
+    ]
+  },
+  {
+    "episode": 110,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006906,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6902430000081949
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058348,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.47657400000389316
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.044538,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.3929009999410482
+      }
+    ]
+  },
+  {
+    "episode": 111,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007438,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7903670002633589
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005271,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.630119000106788
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004534,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5092540000077861
+      }
+    ]
+  },
+  {
+    "episode": 112,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006672,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6634960000155843
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004426,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7658549998268427
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004031,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6017689997861453
+      }
+    ]
+  },
+  {
+    "episode": 113,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006824,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6179169999995793
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.03614,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4474330003176874
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.005068,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.607236999712768
+      }
+    ]
+  },
+  {
+    "episode": 114,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007469,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5850269999427837
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.034941,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.599019000219414
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.004546,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.5074659998172137
+      }
+    ]
+  },
+  {
+    "episode": 115,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.457665,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.984085999742092
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.506728,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.962592999665503
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.564714,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.005537999797525
+      }
+    ]
+  },
+  {
+    "episode": 116,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002552,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5980200003250502
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001908,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5473290002555586
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001453,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4046349999953236
+      }
+    ]
+  },
+  {
+    "episode": 117,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007889,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5962139998700877
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005776,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5001250001441804
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.007172,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4594460001499101
+      }
+    ]
+  },
+  {
+    "episode": 118,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002191,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.7097829998201632
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001453,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.5589419997704681
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001276,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.37079799994899076
+      }
+    ]
+  },
+  {
+    "episode": 119,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.338509,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9911279998959799
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.394821,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8043249999900581
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.383299,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.827964999643882
+      }
+    ]
+  },
+  {
+    "episode": 120,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.456708,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.041877000214299
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.378723,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.9000859999541717
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.436354,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8904909995617345
+      }
+    ]
+  },
+  {
+    "episode": 121,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.328725,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9655499998189043
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.362477,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8222310002565791
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.404057,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.820290000319801
+      }
+    ]
+  },
+  {
+    "episode": 122,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002338,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6813469999542576
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001652,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4907630000161589
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001543,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.40393900007984485
+      }
+    ]
+  },
+  {
+    "episode": 123,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004792,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7466330002898758
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004323,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5377699999371544
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004497,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5560899999181856
+      }
+    ]
+  },
+  {
+    "episode": 124,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007679,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6481820000772132
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.036122,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5399359997682041
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.005102,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.4334449999987555
+      }
+    ]
+  },
+  {
+    "episode": 125,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.457091,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.964460000384861
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.895713,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.366335999999137
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.355515,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.162363000228652
+      }
+    ]
+  },
+  {
+    "episode": 126,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004815,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9607859997231571
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.003717,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5369200002860453
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002938,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4029120000268449
+      }
+    ]
+  },
+  {
+    "episode": 127,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004711,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.771657999848685
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004287,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5197139998927014
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004953,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6072510000194598
+      }
+    ]
+  },
+  {
+    "episode": 128,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006925,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6788279997635982
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035832,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5272120001791336
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.047448,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5570779999288789
+      }
+    ]
+  },
+  {
+    "episode": 129,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007865,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7855040003050817
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058957,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4706869999608898
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 507,
+        "service_ms": 0.006285,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 1,
+        "health_fail": 0,
+        "elapsed_ms": 0.511296999775368
+      }
+    ]
+  },
+  {
+    "episode": 130,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.005001,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6433530002141197
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004475,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5782009998256399
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004342,
+        "pool_rejections": 1,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5150960000719351
+      }
+    ]
+  },
+  {
+    "episode": 131,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007465,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7159729998420516
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004774,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.457859000107419
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004433,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5292320001899498
+      }
+    ]
+  },
+  {
+    "episode": 132,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007759,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6448650001402711
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.035156,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5687990001206344
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.047308,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.46434900013991864
+      }
+    ]
+  },
+  {
+    "episode": 133,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.0072,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 1.5728140001556312
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.060606,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7634459998371312
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.051498,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5270249998829968
+      }
+    ]
+  },
+  {
+    "episode": 134,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 1.248231,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.5435759998799767
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.68087,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.1181319998504478
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.422145,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.8774780003477645
+      }
+    ]
+  },
+  {
+    "episode": 135,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.331919,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9244660000149452
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.361342,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.7825170000614889
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.381357,
+        "pool_rejections": 0,
+        "work_count": 1,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.9187959999508166
+      }
+    ]
+  },
+  {
+    "episode": 136,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.67095,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.507948999867949
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.578117,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 3.24818100034463
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 2.381511,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 2.8889649997836386
+      }
+    ]
+  },
+  {
+    "episode": 137,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.002878,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.6598370000574505
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001766,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.4534979998425115
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.001516,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 1,
+        "elapsed_ms": 0.39735400014251354
+      }
+    ]
+  },
+  {
+    "episode": 138,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.007183,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.657702999887988
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004572,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.4208170003039413
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 503,
+        "service_ms": 0.004288,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 1,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.5009830001654336
+      }
+    ]
+  },
+  {
+    "episode": 139,
+    "observations": [
+      {
+        "cycle": 0,
+        "endpoint": "/health",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.006908,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.6230489998415578
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/catalog",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.058198,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.48232800008918275
+      },
+      {
+        "cycle": 0,
+        "endpoint": "/cart-preview",
+        "source": "bounded_http_pilot",
+        "status": 200,
+        "service_ms": 0.046381,
+        "pool_rejections": 0,
+        "work_count": 0,
+        "allocation_refusals": 0,
+        "quota_refusals": 0,
+        "health_fail": 0,
+        "elapsed_ms": 0.425662999987253
+      }
+    ]
+  }
+]

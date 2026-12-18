@@ -1,0 +1,1081 @@
+Constraint | Decision
+Compute | CPU only; no mandatory GPU, paid cloud or large-model training.
+Data | 35-episode pilot; 350 core episodes, 42 challenges; 210/70/70 split; 100 MB portable target.
+Models | Classifier and anomaly detector; separate root-cause predictor deferred.
+Agentic core | Supervisor and 10 roles; independent policy and approval enforcement.
+Operating modes | Mock offline; hosted live reasoning optional with budget; supplied/local ML artifacts.
+Scope | 388 Phase 2 requirements retained; source competency dispositions in appendices.
+Design element | Specification
+Lab plane | Catalogue/order API, PostgreSQL, Redis, worker, bounded fault harness; isolated network.
+Evidence plane | Collectors emit timestamped metrics/logs; ingestion normalises and correlates.
+Control plane | FastAPI, durable incident records, LangGraph supervisor, ML and retrieval adapters.
+Safety plane | Independent policy, approval ledger and restricted action executor. Recovery probes independent of agents.
+Presentation | Authenticated operator UI, reporting and notebooks; evaluation isolated from ground truth.
+Design element | Specification
+Python / FastAPI / Pydantic | Typed REST, validation, modular service boundaries; candidate Python 3.12 or 3.13 x64, exact runtime after wheel check.
+LangGraph / LangChain | State graph and provider/retrieval adapters; no second mandatory orchestration framework.
+scikit-learn / joblib | CPU pipelines and serialization; trusted artifacts only.
+PostgreSQL / pgvector | Durable business records, checkpoint store and semantic retrieval in one database server with separate roles.
+Redis | Lab cache and worker queue; control-plane cache optional, never authoritative.
+MCP / OpenTelemetry | Read-only diagnostic tool interoperability; structured spans and local export.
+Docker Compose / Pytest / Jupyter | Reproducible lab, automated test suite, saved demonstration notebooks.
+HTML/CSS/JS | Server-served UI with local assets; no Django or mandatory Node build.
+Deferred | Kubernetes, A2A, multi-framework interoperability, cloud, large local LLM; no claims of implementation.
+Design element | Specification
+Pilot host | Windows 11 x64, hardware virtualisation, WSL2 if Docker Desktop; verify administrative permissions.
+Recommended target | 4+ logical cores, 16 GB RAM, 20 GB free disk; 8 GB host may need reduced profile and sequential execution.
+ML process | One worker, target <1 GB peak RAM, <10 minutes for bounded training on prepared data, <10 MB per artifact.
+Lab budget | Start with ~3–4 GB aggregate container memory cap and 2–3 CPU cores; measure overhead, shrink if needed.
+Network | Offline mock/ML after dependencies and data present; hosted LLM needs network/key; images and packages initially require downloads.
+Preflight | Report CPU architecture, memory, disk, Python, Docker/Compose, WSL, port availability and wheel availability; no machine identifiers.
+Design element | Specification
+Workspace | Owner-selected root; proposed D:\P05_Agentic_AI. VS Code and CMD; no reliance on global packages.
+Environment | py -3.12 -m venv .venv (candidate only); call .venv\Scripts\activate.bat; use python -m pip.
+Configuration | Typed settings from .env; .env.example with placeholders; ignore actual .env and secrets.
+Profiles | offline_mock, live_hosted, optional local_llm; model_origin supplied/local explicit; fail closed on missing live credentials.
+Ports | Proposed UI/API 127.0.0.1:8000, lab 127.0.0.1:8081; internal DB/cache ports not published unless needed; check conflicts.
+Startup | Migrations, health checks, model manifest compatibility, tool registration and policy version check.
+Design element | Specification
+Lab API | GET catalogue, POST demo order, GET health; synthetic IDs, deterministic seed and workload cadence.
+Lab DB | Separate database/role from control plane; small pool, seeded tables; bounded slow-query fixtures.
+Cache / worker | Redis cache and queued dummy fulfilment; health and queue depth probes.
+Fault harness | INC001 pool exhaustion; INC002 quota-limited CPU; INC003 disposable memory-limited process; INC004 allowlisted service stop; INC005 bounded slow query; INC006 quota-limited scratch storage.
+Experiment isolation | One run at a time initially; separate harness identity, hidden manifests, reset and health baseline before next episode.
+Resource safety | No host disk filling, host memory exhaustion, external targets or unrestricted shell. Use capped scratch volume and deadline watchdog.
+Design element | Specification
+api / dashboard | Authenticate, validate requests, register cases, expose read views; no direct action execution.
+incident / telemetry | Deduplicate events, persist raw evidence references, maintain lifecycle and severity.
+ml / retrieval | Feature contract, model loader, ranked runbook search, version checks.
+orchestration / agents | Supervisor graph with typed state; agents submit plans and evidence references.
+policy / approvals | Deterministic rule evaluator and version-bound grant ledger.
+executor / verifier | Restricted lab operations and independent health checks; action ledger and idempotency.
+evaluation / reports | Read snapshots; restricted truth joins only in evaluator; JSON/PDF/CSV/HTML exports.
+Design element | Specification
+users / roles / user_roles | user_id PK, login unique, password_hash, active; role_id PK; composite membership key.
+incidents / alerts | incident_id PK, status, severity, source, service_id, version, created_at; alert_id PK, source_key unique, incident_id FK, evidence_ref.
+services / evidence | service_id PK, topology_version, metadata; evidence_id PK, incident_id FK, source, captured_at, hash, uri, quality.
+plans / plan_actions | plan_id + version PK, incident_id FK, diagnosis_ref, canonical_hash, policy_version; action_id PK, plan FK, tool, target, params, sequence.
+approvals / actions | grant_id PK, action_hash, actor_id FK, expiry, status, consumed_at; execution_id PK, idempotency_key unique, grant_id unique, receipt, outcome.
+workflow / audit | checkpoint via supported LangGraph store; incident thread key; event_id PK, case FK, actor, event_type, UTC, payload_redacted, correlation_id.
+knowledge / model_runs | doc_id + revision PK, access_scope, checksum; chunk FK; model_run_id PK, origin, hashes, metrics_uri, status.
+eval / ground truth | Dedicated restricted database/schema and role; episode_id PK; evaluator only; never queryable by agents.
+Design element | Specification
+Metrics | episode_id, service_id, ts_utc, metric, value, unit, quality, source; CSV/Parquet chosen after pilot.
+Logs | JSONL with log_id, service, UTC, level, normalized message, trace_id; redacted before storage.
+Features | Versioned 20–40 numeric fields; one pre-action record per episode initially; manifest and schema hash.
+Partition | 350 core episodes: 210/70/70; 42 challenges separate. Group by episode and campaign; no target/injection features.
+Retention | Configurable raw/processed retention; protect locked evaluation and audit records; document deletion events.
+Storage target | Portable dataset <100 MB; dependencies/container images excluded. Atomic writes and checksums.
+Design element | Specification
+Documents | doc_id, revision, source, access scope, effective dates, checksum, status.
+Chunks | chunk_id, document revision FK, ordinal, text, embedding, embedding_model, dimension; pilot 200–500 tokens, 30–60 overlap.
+Retrieval | Authorised metadata filter before candidate selection; keyword full-text search plus vector similarity; reciprocal-rank fusion candidate.
+Embedding | Small CPU-compatible pretrained embedding model; no training; exact model/license/dimensions verified at preflight.
+Versioning | Reindex on embedding model or chunk schema change; never mix dimensions; retain source reference.
+Evaluation | Precision@K, Recall@K, MRR, citations, faithfulness, latency, cost; relevance judgments evaluator-only.
+Design element | Specification
+Feature adapter | Versioned numeric schema; enforce units, missingness and pre-action cutoff; schema mismatch abstains.
+Classifier | NORMAL + INC001–006; logistic regression/tree/forest/optional boosting; validation selects model and confidence threshold.
+Anomaly detector | Normal-only fit, threshold baseline vs Isolation Forest; validate threshold with validation data.
+Model loader | Explicit supplied/local mode; verify trusted manifest, SHA-256, package versions and feature schema before joblib load.
+Prediction record | model_run_id, feature_version, case, class, score, anomaly, quality, abstention_reason, timing.
+Training | Separate scripts; one worker; held-out final test only after selection; genuine local and supplied run manifests.
+Failure | Continue read-only investigation without ML on invalid/stale predictions; severity determined by evidence/policy.
+Design element | Specification
+AG01 / AG02 | Monitoring deterministic; classification ML + rules.
+AG03 / AG04 | Log analysis hybrid; root cause LLM forms/tests hypotheses using read-only evidence.
+AG05 / AG06 | Retrieval hybrid; remediation planning LLM proposes alternatives and structured plan.
+AG07 / AG08 | Security validation and approval coordination deterministic; cannot be overridden.
+AG09 / AG10 | Restricted execution and independent verification deterministic; no self-approval.
+State contract | case_id, thread_id, severity, evidence refs, hypotheses, plan/version, policy outcome, grant refs, action receipts, budget and errors.
+Routing | Parallel read-only diagnostics; merge validated outputs, bounded reflection; replan or escalate; checkpoint at consequential boundaries.
+Design element | Specification
+POST /alerts | Authenticated source; source_key, service_id, observed_at, evidence_refs; 202 case/alert IDs; duplicate returns existing mapping.
+POST /incidents | Operator description/service hint; 201 incident ID; 422 invalid schema.
+GET /incidents/{id} | Authorised case view incl. status, severity, version, evidence refs; 404 if unavailable.
+GET /incidents/{id}/timeline | Cursor pagination; redacted events, UTC timestamps; role-scoped.
+GET /approvals; POST /approvals/{id}/decision | Decision enum approve/reject/more_info, comments, plan version; actor from session, not body; 409 stale, 403 denied.
+POST /incidents/{id}/cancel | Version/idempotency token; request cancellation, not undo; 202.
+GET /reports/{id}; GET /metrics | Authorised exports and bounded time ranges; JSON/CSV/HTML/PDF.
+Common envelope | request_id, schema_version, data or error(code,message); 401/403/409/422/429/503; pagination and rate limits.
+Design element | Specification
+Tools | get_service_health(service_id), get_metrics(service_id,window), search_logs(service_id,window,filter), get_topology(), search_runbooks(query).
+Transport | Local stdio candidate with dedicated least-privilege process; no exposed unauthenticated network transport.
+Client | Discover capabilities; compare with approved tool schema and allowlist; reject unknown or changed tools.
+Validation | Bounded time ranges/result sizes, service scope, structured output, redaction, deadline and audit span.
+Resources | Versioned read-only runbook references if supported; treat descriptions/results as untrusted.
+Write operations | Not exposed through MCP V1; controlled internal executor only. A2A deferred.
+Protocol | Pin supported SDK and negotiated protocol after actual initialize/list/call tests; document version and failure behaviour.
+Design element | Specification
+Users | HR01 operator, HR02 IT administrator, HR03 security administrator, HR04 auditor; proposal: HR02 approves bounded L2, HR03 policies, HR04 read-only audit.
+Login | Local password hashes using Argon2id candidate; secure random session, HttpOnly/SameSite cookie, CSRF token for writes; HTTPS for non-loopback deployments.
+Service identities | Dedicated credentials/roles for collectors, agents, executor, evaluator; rotate keys; no shared privileged account.
+RBAC | Case scope checks on every API, retrieval and tool call; deny unknown roles; permissions not derived from prompt.
+Separation | Agents cannot approve, modify permissions, access ground truth or submit unrestricted writes; security admin cannot use L3 bypass.
+Audit | Login failures, grant changes, role changes, denied access; redact secrets.
+Design element | Specification
+Policy input | actor, role, tool, target, params, case, plan hash/version, policy version, resource scope, timestamp.
+Grant | Bind actor, exact canonical action hash, case, target, expiry, plan and policy version; store single-use nonce.
+Execution gate | Revalidate permission and target; atomically claim grant and reserve action idempotency key; record intent before external effect.
+Executor | Allowlisted typed operations only; no Docker socket or arbitrary shell in agent/API containers; separate constrained adapter with exact target checks.
+Ambiguous outcome | If crash after side effect, reconcile actual lab state/receipt; never blindly retry non-idempotent operation.
+Prompt injection | Treat retrieved content/tool output as data; restrict tools, redact secrets, validate schema; adversarial tests.
+Failure | Deny on policy/approval store outage, invalid or stale grant, budget exceeded or unknown target.
+Design element | Specification
+State | Use approved statuses and LC01–LC10 stages; state version, checkpoint ID and event sequence.
+Checkpoint | Before/after read-only tasks, plan validation, approval pause, action intent/receipt, verification and closure.
+Concurrency | One active worker lease per case; compare-and-set version; queue claim transaction; bounded concurrency.
+Retry | Read-only retries with backoff and deadline; circuit breaker for repeated outages; writes require reconciliation.
+Approval wait | Persist state, release worker; valid approval triggers resume; expiration/rejection replan or escalate.
+Cancellation | Stop new work; record pending or unknown action result; verify in-flight effects; never claim automatic rollback.
+Recovery | Worker restart restores checkpoint, ledger and policy; verify actual resource state before resuming.
+Design element | Specification
+Navigation | Overview / Incidents / Investigation / Knowledge / Plans / Approvals / Execution / Reports / Evaluation / Settings.
+Overview | CPU, memory, disk, latency, errors, pool use, service health; last update and stale/missing indicators.
+Case view | Timeline, evidence, hypotheses, plan revisions, tool calls, approval state, recovery metrics.
+Approval view | Exact action, target, params, risks, expiry, plan version, evidence and approve/reject/more information controls.
+Reports | HTML/PDF/JSON/CSV; role-scoped exports; before/after charts and actual metrics.
+Accessibility | Text alongside colors; keyboard controls, readable tables, no automatic action on page load.
+Refresh | Polling initially; bounded intervals, pagination; SSE optional after measured need.
+Design element | Specification
+Event schema | UTC, event_id, case_id, trace_id, span_id, actor, tool, action, result, duration, error_code, evidence_ref, policy_version.
+Telemetry | 5-second pilot sampling, freshness and quality; container CPU/RAM/disk, DB pool, API latency/error, worker queue.
+Tracing | OpenTelemetry spans for orchestration, retrieval, tool, LLM, approval and execution; local exporter; no private reasoning.
+Costs | Provider/model, tokens and actual billed cost if available; rate-card version; unknown cost marked unknown.
+Audit | Append-only application permissions; restricted writer; redaction, correlation and retention; do not claim tamper-proof storage.
+Alerts | Collector outage, stale data, repeated failure, budget exhaustion and policy deny; correlate duplicate alerts.
+Design element | Specification
+Root | README.md, Run_Project.cmd, pyproject.toml, requirements.lock, .env.example, .gitignore, compose.yaml
+CODES/ | Preflight.cmd, Setup.cmd, Start_Lab.cmd, Stop_Lab.cmd, Generate_Data.cmd, Train_Model.cmd, Test_Model.cmd, Run_App.cmd
+src/p05/ | api/, telemetry/, incidents/, ml/, agents/, orchestration/, retrieval/, tools/, policy/, approvals/, executor/, verification/, reports/
+lab/ and deployment/ | Workload, service definitions, bounded fault harness, reset scripts, Dockerfiles, migrations.
+datasets/ | raw/, processed/, manifests/, development/, validation/, testing/, challenge/; truth access isolated.
+models/ | supplied/ and local/; per-run artifacts and manifests; never overwrite supplied.
+knowledge_base/ | Versioned runbooks, topology, policies; evaluation judgments separate.
+scripts/ tests/ notebooks/ | Training/testing/data generator scripts; unit/integration/e2e/security; five Phase 4 notebooks.
+docs/ reports/ .github/ | ADRs, API schemas, traceability, run manifests, evaluation results and CI workflow.
+Design element | Specification
+Core | fastapi, uvicorn, pydantic, pydantic-settings, sqlalchemy, alembic, psycopg, httpx
+ML | numpy, scipy, pandas, scikit-learn, joblib; optional parquet engine only if needed
+Agent | langgraph, langgraph-checkpoint-postgres, langchain provider adapter, mcp; compatible versions resolved together
+Retrieval | pgvector driver, small CPU embedding package; avoid GPU-only builds; keyword fallback labelled
+UI / reports | jinja2, local JS/CSS, reportlab candidate; matplotlib and jupyter for notebooks
+Security / tests | argon2-cffi, pytest, pytest-asyncio, coverage; OpenTelemetry API/SDK/exporter
+Lock procedure | Resolve in clean venv, pip check, import smoke, wheel-only install where feasible; hash lock and container image digests; separate dev/runtime groups.
+Design element | Specification
+Menu | 1 Preflight/setup; 2 Start lab; 3 Generate pilot/data; 4 Train locally; 5 Test; 6 Run supplied model; 7 Run local model; 8 Stop lab; 9 Exit.
+Execution | cd /d "%~dp0"; call helper scripts; use project .venv\Scripts\python.exe; quote paths.
+Errors | Check errorlevel immediately after calls; nonzero exit on failure; concise GREEN/RED summary text with log path.
+Safety | Confirm destructive lab reset explicitly; only project containers/volumes; no global prune; avoid killing unrelated services.
+Logs | UTC run ID, commands, output/errors; secrets redacted; local training generates fresh artifact and report.
+Modes | Offline mock explicit banner; missing supplied artifact fails with instruction to train; live mode requires approved budget/key.
+Design element | Specification
+Networks | lab internal network; control internal network; explicit evidence adapter; bind UI to loopback.
+Containers | lab API, lab DB, Redis, worker; control API/worker, control PostgreSQL; constrained executor and collector as needed.
+Volumes | Separate named volumes for lab/control DB; bounded scratch; read-only runbooks; model artifacts read-only in runtime.
+Limits | Set CPU/memory/PID limits, health checks, timeouts; no privileged containers; non-root users; restrict capabilities.
+Profiles | lite sequential lab; full local profile after resource pilot; optional Kubernetes/cloud deferred.
+Release | Pin image digests after verification; migration before serving; backup control data; reset only lab data.
+Design element | Specification
+Unit | Schema, feature calculations, policy decisions, severity, deduplication, grant hash and expiry.
+Integration | PostgreSQL migrations, pgvector, Redis, MCP, checkpoint restoration, API authentication.
+Contract | OpenAPI schemas, tool inputs/outputs, model manifests, event schema, compatibility.
+End-to-end | Six faults, normal operation, unknown/concurrent/transient, approval denial, failed recovery; actual lab vs replay labelled.
+Security | L3 attempts, cross-case leakage, injection, stale/replayed grant, arbitrary command, quota exhaustion.
+ML / evaluation | Grouped splits, validation-only tuning, held-out test, challenge set; deterministic/single/multi-agent comparisons.
+Reliability | Crash windows, duplicate writes, timeouts, cancellation, recovery stability and audit completeness.
+Design element | Specification
+PR checks | Lint, type checks, unit tests, dependency audit, secret scan, schema and traceability checks.
+Integration | Linux runner with service containers; Windows runner for CMD and CPU ML smoke where supported.
+Model | Small labelled fixture only for CI regression; not presented as genuine lab training. Full dataset run separately.
+Artifacts | JUnit, coverage, redacted reports, lock manifests; no keys or hidden truth published.
+Release | Version tag, checksums, README, licenses, model/data cards, reproducible demos, documented limitations.
+Publishing | Candidate reviews and understands code; no fake commits, employer claims or publication without authorisation.
+Design element | Specification
+Data | 350 core + 42 challenges; 392 × 120 s = 13.1 hours observation alone, excluding reset and recovery. Pilot before scaling.
+ML | One worker, bounded grids, simple models preferred when comparable; measure peak RSS and inference p95.
+Agents | Deterministic monitoring; selective LLM calls; bounded context, retrieval top-k, cache versioned read-only results.
+Proposed caps | Initial 12 LLM calls/case, 20 diagnostic calls, 2 replans; tune in development. No live run until explicit token and monetary cap set.
+Costs | Input/output tokens × respective current provider rates per unit; include embeddings/retries; record actual charges or unknown.
+Fallback | Offline mock for tests, optional local CPU LLM only after benchmark; no mandatory cloud.
+Performance | Report p50/p95, MTTD/MTTR, success counts, cost per completed case, false alarms and abstentions.
+Design element | Specification
+Project trace | P05-FR-001–388 all mandatory; previous approvals unchanged. Verification ID P05-T-nnn maps one-to-one to each requirement.
+Original framework | FR-01–74, TR-01–95, AC-01–35, MCP-FR-01–15, MCP-TR-01–20; all retained. Generic business wording interpreted only within IT operations.
+Disposition | M = mandatory within IT scope; D = deferred; N = not applicable. Explicitly identify source-only extensions, not silent deletions.
+Evidence | Planned test families and architecture sections are routing references; detailed individual test cases and actual outcomes remain Gate B / implementation work.
+Status | All tests not run. No coverage or acceptance claim based solely on a mapping.
+Design element | Specification
+A — Scope | Phase 1 locked; confirm delegated Phase 2–5 baselines and proposed Phase 6 design.
+B — Engineering | Approve detailed test cases, source exceptions, role matrix, final resource budget, provider/caps; preflight and dependency lock required.
+C — Lab/data | Build lab and fault harness; 35 pilot episodes; verify safety and quality before full collection.
+D — CPU ML | Train, validate, lock selection, evaluate held-out; deliver genuine supplied artifacts if feasible plus local scripts and provenance.
+E — Agentic core | MCP read-only tools, retrieval, supervisor, policy/approval, checkpoint/recovery; mock and live clearly separated.
+F — Integrated product | API/UI, safe execution, independent verification, audit and full integration tests.
+G — Evaluation | Held-out and challenge outcomes, comparisons, resource/cost evidence; no unsafe action; document small-sample uncertainty.
+H — Release | Reproducible installation, notebooks, GitHub packaging, candidate review and Owner/coordinator release approval.
+Requirement ID | Preserved requirement | Planned test
+P05-FR-001 | Monitor CPU utilisation. | P05-T-001
+P05-FR-002 | Monitor memory utilisation. | P05-T-002
+P05-FR-003 | Monitor disk utilisation and available storage. | P05-T-003
+P05-FR-004 | Monitor network connectivity and latency. | P05-T-004
+P05-FR-005 | Monitor application availability. | P05-T-005
+P05-FR-006 | Monitor API response times. | P05-T-006
+P05-FR-007 | Monitor application error rates. | P05-T-007
+P05-FR-008 | Monitor database connection utilisation. | P05-T-008
+P05-FR-009 | Monitor database query performance. | P05-T-009
+P05-FR-010 | Monitor Redis cache health. | P05-T-010
+P05-FR-011 | Monitor background task queues. | P05-T-011
+P05-FR-012 | Monitor Docker container health. | P05-T-012
+P05-FR-013 | Maintain historical operational measurements. | P05-T-013
+P05-FR-014 | Support configurable monitoring intervals. | P05-T-014
+P05-FR-015 | Support configurable warning and critical thresholds. | P05-T-015
+P05-FR-016 | Detect and report monitoring service failures. | P05-T-016
+P05-FR-017 | Establish normal operational baselines. | P05-T-017
+Requirement ID | Preserved requirement | Planned test
+P05-FR-018 | Automatically detect incidents based on predefined operational thresholds. | P05-T-018
+P05-FR-019 | Detect abnormal system behaviour using ML-based anomaly detection. | P05-T-019
+P05-FR-020 | Allow operators to report incidents using natural language. | P05-T-020
+P05-FR-021 | Receive external incident alerts through APIs. | P05-T-021
+P05-FR-022 | Validate incoming incident information. | P05-T-022
+P05-FR-023 | Generate a unique incident identification number. | P05-T-023
+P05-FR-024 | Record incident detection date and time. | P05-T-024
+P05-FR-025 | Record the incident detection source. | P05-T-025
+P05-FR-026 | Identify affected applications and services. | P05-T-026
+P05-FR-027 | Assign preliminary incident severity. | P05-T-027
+P05-FR-028 | Identify and correlate duplicate alerts. | P05-T-028
+P05-FR-029 | Correlate potentially related incidents. | P05-T-029
+P05-FR-030 | Maintain an incident investigation queue. | P05-T-030
+P05-FR-031 | Prioritise incidents according to severity. | P05-T-031
+P05-FR-032 | Notify the Supervisor Agent of newly registered incidents. | P05-T-032
+P05-FR-033 | Maintain a permanent incident registration history. | P05-T-033
+P05-FR-034 | Support simultaneous incident detection and registration. | P05-T-034
+Requirement ID | Preserved requirement | Planned test
+P05-FR-035 | Collect operational metrics at configurable intervals. | P05-T-035
+P05-FR-036 | Collect application and infrastructure logs. | P05-T-036
+P05-FR-037 | Collect database performance measurements. | P05-T-037
+P05-FR-038 | Collect Docker container operational data. | P05-T-038
+P05-FR-039 | Collect Redis and background worker measurements. | P05-T-039
+P05-FR-040 | Associate collected data with its originating service. | P05-T-040
+P05-FR-041 | Assign consistent timestamps to collected data. | P05-T-041
+P05-FR-042 | Validate collected data for completeness and correctness. | P05-T-042
+P05-FR-043 | Identify missing and invalid measurements. | P05-T-043
+P05-FR-044 | Standardise data formats across different sources. | P05-T-044
+P05-FR-045 | Store historical operational data. | P05-T-045
+P05-FR-046 | Support configurable data retention policies. | P05-T-046
+P05-FR-047 | Collect data during normal system operation. | P05-T-047
+P05-FR-048 | Collect data during deliberately introduced failures. | P05-T-048
+P05-FR-049 | Collect data before, during and after remediation. | P05-T-049
+P05-FR-050 | Maintain separate ground truth records for injected incidents. | P05-T-050
+P05-FR-051 | Support dataset exports for ML training and evaluation. | P05-T-051
+P05-FR-052 | Maintain dataset provenance and version information. | P05-T-052
+P05-FR-053 | Prevent sensitive information from entering datasets. | P05-T-053
+P05-FR-054 | Prevent ground truth information from leaking into model inputs or agent investigations. | P05-T-054
+Requirement ID | Preserved requirement | Planned test
+P05-FR-055 | Process operational metrics as ML model inputs. | P05-T-055
+P05-FR-056 | Extract relevant features from application and infrastructure logs. | P05-T-056
+P05-FR-057 | Classify incidents into the six approved incident categories. | P05-T-057
+P05-FR-058 | Support normal operational behaviour as a classification outcome. | P05-T-058
+P05-FR-059 | Generate classification confidence scores. | P05-T-059
+P05-FR-060 | Identify unknown or low-confidence incidents for further investigation. | P05-T-060
+P05-FR-061 | Detect abnormal operational patterns. | P05-T-061
+P05-FR-062 | Communicate ML predictions to the Supervisor Agent. | P05-T-062
+P05-FR-063 | Support reproducible CPU-based model training. | P05-T-063
+P05-FR-064 | Support independent training, validation and testing datasets. | P05-T-064
+P05-FR-065 | Support comparison of alternative ML algorithms. | P05-T-065
+P05-FR-066 | Support hyperparameter tuning. | P05-T-066
+P05-FR-067 | Generate trained model artifacts. | P05-T-067
+P05-FR-068 | Support loading supplied pretrained model artifacts. | P05-T-068
+P05-FR-069 | Support generation of locally trained model artifacts. | P05-T-069
+P05-FR-070 | Maintain separate supplied and locally trained models. | P05-T-070
+P05-FR-071 | Generate genuine model training and execution records. | P05-T-071
+P05-FR-072 | Maintain model versions and training provenance. | P05-T-072
+P05-FR-073 | Generate model evaluation reports. | P05-T-073
+P05-FR-074 | Monitor model prediction performance. | P05-T-074
+P05-FR-075 | Support model retraining using additional datasets. | P05-T-075
+P05-FR-076 | Prevent data leakage during model training and evaluation. | P05-T-076
+P05-FR-077 | Support continued incident investigation when ML predictions are unavailable or inconclusive. | P05-T-077
+Requirement ID | Preserved requirement | Planned test
+P05-FR-078 | Provide centralised agent orchestration through a Supervisor Agent. | P05-T-078
+P05-FR-079 | Support configurable specialist agent roles and responsibilities. | P05-T-079
+P05-FR-080 | Decompose complex incident resolution objectives into executable tasks. | P05-T-080
+P05-FR-081 | Generate dynamic investigation and execution plans. | P05-T-081
+P05-FR-082 | Delegate tasks to appropriate specialist agents. | P05-T-082
+P05-FR-083 | Support structured communication between agents. | P05-T-083
+P05-FR-084 | Support validated tool and function calling. | P05-T-084
+P05-FR-085 | Enable dynamic tool selection. | P05-T-085
+P05-FR-086 | Support sequential task execution. | P05-T-086
+P05-FR-087 | Support parallel execution of independent tasks. | P05-T-087
+P05-FR-088 | Support conditional workflow routing. | P05-T-088
+P05-FR-089 | Maintain shared incident-specific context. | P05-T-089
+P05-FR-090 | Support short-term agent memory. | P05-T-090
+P05-FR-091 | Support controlled long-term memory and knowledge retrieval. | P05-T-091
+P05-FR-092 | Maintain persistent workflow state. | P05-T-092
+P05-FR-093 | Enable agents to revise plans based on intermediate results. | P05-T-093
+P05-FR-094 | Support reflection and evaluation of agent outputs. | P05-T-094
+P05-FR-095 | Detect and resolve conflicting agent recommendations. | P05-T-095
+P05-FR-096 | Validate agent-generated structured outputs. | P05-T-096
+P05-FR-097 | Support bounded agent execution and retries. | P05-T-097
+P05-FR-098 | Support agent execution timeouts. | P05-T-098
+P05-FR-099 | Support workflow cancellation and human intervention. | P05-T-099
+P05-FR-100 | Maintain observable agent activity and tool execution records. | P05-T-100
+P05-FR-101 | Monitor agent token consumption, latency and operational costs. | P05-T-101
+P05-FR-102 | Support configurable LLM providers. | P05-T-102
+P05-FR-103 | Prevent agents from exceeding their assigned permissions. | P05-T-103
+P05-FR-104 | Support simultaneous, isolated incident investigation workflows. | P05-T-104
+Requirement ID | Preserved requirement | Planned test
+P05-FR-105 | Initiate an investigation following incident registration. | P05-T-105
+P05-FR-106 | Generate an incident-specific investigation plan. | P05-T-106
+P05-FR-107 | Identify affected applications, services and dependencies. | P05-T-107
+P05-FR-108 | Retrieve relevant application and infrastructure logs. | P05-T-108
+P05-FR-109 | Retrieve current and historical operational metrics. | P05-T-109
+P05-FR-110 | Identify abnormal operational patterns. | P05-T-110
+P05-FR-111 | Correlate logs, metrics and operational events. | P05-T-111
+P05-FR-112 | Analyse service dependencies and cascading failures. | P05-T-112
+P05-FR-113 | Retrieve relevant historical incident records. | P05-T-113
+P05-FR-114 | Generate multiple probable root cause hypotheses. | P05-T-114
+P05-FR-115 | Rank root cause hypotheses based on supporting evidence. | P05-T-115
+P05-FR-116 | Select appropriate diagnostic tools dynamically. | P05-T-116
+P05-FR-117 | Collect additional evidence to validate diagnostic hypotheses. | P05-T-117
+P05-FR-118 | Identify contradictory or insufficient evidence. | P05-T-118
+P05-FR-119 | Reject unsupported diagnostic hypotheses. | P05-T-119
+P05-FR-120 | Revise investigation plans based on intermediate findings. | P05-T-120
+P05-FR-121 | Generate root cause confidence assessments. | P05-T-121
+P05-FR-122 | Distinguish symptoms from underlying root causes. | P05-T-122
+P05-FR-123 | Support investigation of multiple simultaneous failures. | P05-T-123
+P05-FR-124 | Support investigation of previously unknown incident types. | P05-T-124
+P05-FR-125 | Escalate incidents when reliable diagnosis cannot be established. | P05-T-125
+P05-FR-126 | Maintain a complete investigation timeline. | P05-T-126
+P05-FR-127 | Generate structured root cause analysis reports. | P05-T-127
+P05-FR-128 | Communicate validated findings to the Remediation Planning Agent. | P05-T-128
+P05-FR-129 | Prevent unauthorised system modifications during investigation. | P05-T-129
+Requirement ID | Preserved requirement | Planned test
+P05-FR-130 | Maintain a centralised technical knowledge base. | P05-T-130
+P05-FR-131 | Support ingestion of technical documents. | P05-T-131
+P05-FR-132 | Extract and preprocess document content. | P05-T-132
+P05-FR-133 | Support document chunking and indexing. | P05-T-133
+P05-FR-134 | Generate document embeddings. | P05-T-134
+P05-FR-135 | Support vector-based semantic search. | P05-T-135
+P05-FR-136 | Support keyword-based search. | P05-T-136
+P05-FR-137 | Support hybrid retrieval combining semantic and keyword searches. | P05-T-137
+P05-FR-138 | Maintain document metadata and source references. | P05-T-138
+P05-FR-139 | Support document version management. | P05-T-139
+P05-FR-140 | Dynamically generate retrieval queries based on incident context. | P05-T-140
+P05-FR-141 | Support iterative knowledge retrieval. | P05-T-141
+P05-FR-142 | Refine retrieval queries when initial results are insufficient. | P05-T-142
+P05-FR-143 | Rank retrieved information according to relevance. | P05-T-143
+P05-FR-144 | Evaluate the relevance and reliability of retrieved information. | P05-T-144
+P05-FR-145 | Retrieve relevant historical incident resolutions. | P05-T-145
+P05-FR-146 | Identify contradictory technical recommendations. | P05-T-146
+P05-FR-147 | Identify outdated or superseded documentation. | P05-T-147
+P05-FR-148 | Provide source references for agent-generated recommendations. | P05-T-148
+P05-FR-149 | Prevent unauthorised knowledge base access. | P05-T-149
+P05-FR-150 | Mitigate prompt injection through retrieved documents. | P05-T-150
+P05-FR-151 | Support authorised knowledge base updates. | P05-T-151
+P05-FR-152 | Maintain knowledge retrieval and access history. | P05-T-152
+P05-FR-153 | Evaluate retrieval accuracy and relevance. | P05-T-153
+P05-FR-154 | Support escalation when reliable technical knowledge is unavailable. | P05-T-154
+Requirement ID | Preserved requirement | Planned test
+P05-FR-155 | Initiate remediation planning following a sufficiently supported diagnosis. | P05-T-155
+P05-FR-156 | Generate incident-specific corrective action plans. | P05-T-156
+P05-FR-157 | Retrieve relevant operational runbooks. | P05-T-157
+P05-FR-158 | Generate alternative remediation strategies where feasible. | P05-T-158
+P05-FR-159 | Evaluate alternative remediation strategies. | P05-T-159
+P05-FR-160 | Estimate the potential operational impact of proposed actions. | P05-T-160
+P05-FR-161 | Assess risks associated with each proposed action. | P05-T-161
+P05-FR-162 | Identify affected services and dependencies. | P05-T-162
+P05-FR-163 | Identify required operational permissions. | P05-T-163
+P05-FR-164 | Identify mandatory human approval requirements. | P05-T-164
+P05-FR-165 | Identify remediation prerequisites. | P05-T-165
+P05-FR-166 | Support multi-step remediation plans. | P05-T-166
+P05-FR-167 | Determine the appropriate execution sequence. | P05-T-167
+P05-FR-168 | Estimate expected recovery duration. | P05-T-168
+P05-FR-169 | Define measurable recovery success criteria. | P05-T-169
+P05-FR-170 | Generate rollback and contingency plans. | P05-T-170
+P05-FR-171 | Rank remediation alternatives according to risk, effectiveness and operational impact. | P05-T-171
+P05-FR-172 | Recommend the most appropriate remediation strategy. | P05-T-172
+P05-FR-173 | Provide evidence and source references supporting recommendations. | P05-T-173
+P05-FR-174 | Generate structured, machine-readable remediation plans. | P05-T-174
+P05-FR-175 | Submit remediation plans for independent security validation. | P05-T-175
+P05-FR-176 | Support remediation plan revisions following validation failures. | P05-T-176
+P05-FR-177 | Support dynamic replanning following unsuccessful remediation. | P05-T-177
+P05-FR-178 | Escalate incidents when no acceptable remediation strategy is available. | P05-T-178
+P05-FR-179 | Maintain remediation plan versions and revision history. | P05-T-179
+P05-FR-180 | Prevent direct execution of unvalidated or unauthorised remediation plans. | P05-T-180
+Requirement ID | Preserved requirement | Planned test
+P05-FR-181 | Maintain a centralised operational security policy repository. | P05-T-181
+P05-FR-182 | Classify operations according to approved authority levels. | P05-T-182
+P05-FR-183 | Maintain agent-specific operational permissions. | P05-T-183
+P05-FR-184 | Enforce role-based access control. | P05-T-184
+P05-FR-185 | Enforce the principle of least privilege. | P05-T-185
+P05-FR-186 | Maintain an allowlist of permitted tools and operations. | P05-T-186
+P05-FR-187 | Maintain an allowlist of authorised target resources. | P05-T-187
+P05-FR-188 | Validate tool invocation parameters. | P05-T-188
+P05-FR-189 | Validate proposed remediation actions against security policies. | P05-T-189
+P05-FR-190 | Identify operations requiring mandatory human approval. | P05-T-190
+P05-FR-191 | Reject prohibited operations automatically. | P05-T-191
+P05-FR-192 | Prevent unrestricted system command execution. | P05-T-192
+P05-FR-193 | Prevent unauthorised access to databases and services. | P05-T-193
+P05-FR-194 | Prevent unauthorised modification or deletion of business data. | P05-T-194
+P05-FR-195 | Prevent agents from modifying their own permissions. | P05-T-195
+P05-FR-196 | Mitigate prompt injection attacks. | P05-T-196
+P05-FR-197 | Prevent disclosure of credentials and sensitive information. | P05-T-197
+P05-FR-198 | Enforce operational resource consumption limits. | P05-T-198
+P05-FR-199 | Restrict corrective actions to the isolated experimental environment. | P05-T-199
+P05-FR-200 | Revalidate operational permissions immediately before execution. | P05-T-200
+P05-FR-201 | Prevent execution when security validation is unavailable or unsuccessful. | P05-T-201
+P05-FR-202 | Prevent unauthorised changes to approved remediation plans. | P05-T-202
+P05-FR-203 | Detect and reject expired, altered or replayed authorisations. | P05-T-203
+P05-FR-204 | Maintain security validation records. | P05-T-204
+P05-FR-205 | Record and report attempted security violations. | P05-T-205
+P05-FR-206 | Support authorised security policy version management. | P05-T-206
+P05-FR-207 | Support automated security and permission enforcement testing. | P05-T-207
+Requirement ID | Preserved requirement | Planned test
+P05-FR-208 | Automatically generate approval requests for L2 operations. | P05-T-208
+P05-FR-209 | Assign a unique identification number to each approval request. | P05-T-209
+P05-FR-210 | Associate approval requests with specific incidents and remediation plans. | P05-T-210
+P05-FR-211 | Present supporting diagnostic evidence to human operators. | P05-T-211
+P05-FR-212 | Present proposed corrective actions and associated risks. | P05-T-212
+P05-FR-213 | Present expected outcomes and rollback procedures. | P05-T-213
+P05-FR-214 | Notify authorised operators of pending approval requests. | P05-T-214
+P05-FR-215 | Allow authorised operators to approve proposed actions. | P05-T-215
+P05-FR-216 | Allow authorised operators to reject proposed actions. | P05-T-216
+P05-FR-217 | Allow operators to request additional information. | P05-T-217
+P05-FR-218 | Allow operators to provide approval or rejection comments. | P05-T-218
+P05-FR-219 | Validate operator identity and authorisation. | P05-T-219
+P05-FR-220 | Suspend affected workflows while awaiting approval. | P05-T-220
+P05-FR-221 | Maintain persistent workflow checkpoints during approval delays. | P05-T-221
+P05-FR-222 | Support configurable approval expiration periods. | P05-T-222
+P05-FR-223 | Reject expired or invalid approval requests. | P05-T-223
+P05-FR-224 | Bind approvals to specific actions, parameters, resources and plan versions. | P05-T-224
+P05-FR-225 | Prevent reuse of consumed authorisations. | P05-T-225
+P05-FR-226 | Require fresh approval following remediation plan modifications. | P05-T-226
+P05-FR-227 | Resume suspended workflows following valid approval. | P05-T-227
+P05-FR-228 | Support replanning or escalation following rejection. | P05-T-228
+P05-FR-229 | Support cancellation of pending approval requests. | P05-T-229
+P05-FR-230 | Maintain complete approval and rejection histories. | P05-T-230
+P05-FR-231 | Record operator identity, decision, comments and timestamps. | P05-T-231
+P05-FR-232 | Prevent AI agents from approving their own corrective actions. | P05-T-232
+P05-FR-233 | Support automated testing of the human approval workflow. | P05-T-233
+Requirement ID | Preserved requirement | Planned test
+P05-FR-234 | Execute only security-validated corrective actions on allowlisted lab resources. | P05-T-234
+P05-FR-235 | Verify the exact plan version, target, parameters and operator authorisation immediately before each consequential action. | P05-T-235
+P05-FR-236 | Reject prohibited, expired, altered or already consumed authorisations. | P05-T-236
+P05-FR-237 | Check action prerequisites and current resource state before execution. | P05-T-237
+P05-FR-238 | Provide a dry-run or preview mode where supported without performing mutations. | P05-T-238
+P05-FR-239 | Support approved service or container restarts. | P05-T-239
+P05-FR-240 | Support approved termination of designated resource-intensive lab processes. | P05-T-240
+P05-FR-241 | Support approved changes to allowlisted application configuration parameters. | P05-T-241
+P05-FR-242 | Support approved cache clearing within the isolated lab. | P05-T-242
+P05-FR-243 | Support approved bounded database maintenance operations. | P05-T-243
+P05-FR-244 | Support approved removal of designated temporary lab files. | P05-T-244
+P05-FR-245 | Support approved rollback operations without deleting business data. | P05-T-245
+P05-FR-246 | Execute multi-step plans in their validated order. | P05-T-246
+P05-FR-247 | Use typed, bounded execution tools rather than arbitrary shell commands. | P05-T-247
+P05-FR-248 | Maintain unique execution and idempotency identifiers for each action. | P05-T-248
+P05-FR-249 | Prevent duplicate consequential operations across concurrent workflows or retries. | P05-T-249
+P05-FR-250 | Enforce resource quotas, action timeouts and cancellation boundaries. | P05-T-250
+P05-FR-251 | Record pre-execution state and relevant recovery information. | P05-T-251
+P05-FR-252 | Capture action output, exit status, timestamps and affected resources. | P05-T-252
+P05-FR-253 | Distinguish success, failure, partial success and uncertain execution outcome. | P05-T-253
+P05-FR-254 | Stop dependent actions if a prerequisite action fails. | P05-T-254
+P05-FR-255 | Reconcile uncertain action outcomes before any retry. | P05-T-255
+P05-FR-256 | Require fresh validation and approval for changed plans and rollback actions where applicable. | P05-T-256
+P05-FR-257 | Escalate when safe execution or rollback is unavailable. | P05-T-257
+P05-FR-258 | Notify the Supervisor and Recovery Verification component of execution outcomes. | P05-T-258
+P05-FR-259 | Maintain an auditable execution history with sensitive values redacted. | P05-T-259
+Requirement ID | Preserved requirement | Planned test
+P05-FR-260 | Capture a pre-remediation operational baseline for the affected services. | P05-T-260
+P05-FR-261 | Retrieve fresh post-remediation health measurements independently of the Execution Agent. | P05-T-261
+P05-FR-262 | Validate application availability and relevant API health checks. | P05-T-262
+P05-FR-263 | Verify CPU, memory, storage, network and service metrics relevant to the incident. | P05-T-263
+P05-FR-264 | Verify database connection and query performance where applicable. | P05-T-264
+P05-FR-265 | Verify container, cache and worker health where applicable. | P05-T-265
+P05-FR-266 | Validate representative synthetic business transactions without real customer or payment data. | P05-T-266
+P05-FR-267 | Compare measurements with incident-specific recovery criteria and normal baselines. | P05-T-267
+P05-FR-268 | Verify downstream dependencies and detect unintended regressions. | P05-T-268
+P05-FR-269 | Observe stability for a configurable incident-specific period. | P05-T-269
+P05-FR-270 | Detect recurring symptoms during the observation period. | P05-T-270
+P05-FR-271 | Identify missing, stale or contradictory verification evidence. | P05-T-271
+P05-FR-272 | Distinguish action execution success from verified service recovery. | P05-T-272
+P05-FR-273 | Record before-and-after measurements with timestamps and units. | P05-T-273
+P05-FR-274 | Produce a structured verification result with pass, fail or inconclusive status. | P05-T-274
+P05-FR-275 | Prevent automatic closure when mandatory verification criteria are not met. | P05-T-275
+P05-FR-276 | Route failed or inconclusive recovery to bounded reinvestigation, approved rollback or escalation. | P05-T-276
+P05-FR-277 | Record MTTD and MTTR using defined lifecycle timestamps where measurable. | P05-T-277
+P05-FR-278 | Support reopening of resolved incidents when the underlying problem recurs. | P05-T-278
+P05-FR-279 | Maintain independent verification and stability records. | P05-T-279
+Requirement ID | Preserved requirement | Planned test
+P05-FR-280 | Persist incident workflow state and lifecycle transitions durably. | P05-T-280
+P05-FR-281 | Create versioned checkpoints at defined workflow boundaries. | P05-T-281
+P05-FR-282 | Persist investigation context, evidence references, plan versions and pending approvals. | P05-T-282
+P05-FR-283 | Restore interrupted workflows from their last valid checkpoint. | P05-T-283
+P05-FR-284 | Validate restored state and current security policies before resumption. | P05-T-284
+P05-FR-285 | Preserve pending human approval across process restarts. | P05-T-285
+P05-FR-286 | Detect and handle tool, agent, provider and infrastructure failures. | P05-T-286
+P05-FR-287 | Support configurable timeouts and bounded retries for transient failures. | P05-T-287
+P05-FR-288 | Use idempotency and reconciliation to prevent duplicate side effects. | P05-T-288
+P05-FR-289 | Handle malformed or invalid structured agent outputs. | P05-T-289
+P05-FR-290 | Support controlled fallback or escalation when an LLM provider is unavailable. | P05-T-290
+P05-FR-291 | Support cancellation and safe interruption of active workflows. | P05-T-291
+P05-FR-292 | Isolate concurrent incident workflows and prevent state contamination. | P05-T-292
+P05-FR-293 | Coordinate conflicting actions on shared resources. | P05-T-293
+P05-FR-294 | Detect stale or conflicting workflow updates. | P05-T-294
+P05-FR-295 | Preserve failed task evidence and failure reasons. | P05-T-295
+P05-FR-296 | Support bounded dynamic replanning after unsuccessful remediation. | P05-T-296
+P05-FR-297 | Require renewed authorisation when changed actions or expired approvals demand it. | P05-T-297
+P05-FR-298 | Escalate when retry, time, cost or safety budgets are exhausted. | P05-T-298
+P05-FR-299 | Test recovery after process interruption and partial execution failures. | P05-T-299
+P05-FR-300 | Maintain a complete checkpoint and recovery audit history. | P05-T-300
+Requirement ID | Preserved requirement | Planned test
+P05-FR-301 | Generate incident reports for resolved, unresolved, rejected and escalated cases. | P05-T-301
+P05-FR-302 | Include all approved RP01–RP14 report components from Phase 1. | P05-T-302
+P05-FR-303 | Maintain a chronological incident lifecycle timeline. | P05-T-303
+P05-FR-304 | Record detection source, severity changes and supporting evidence. | P05-T-304
+P05-FR-305 | Record agent decisions, concise observable rationale and tool results. | P05-T-305
+P05-FR-306 | Record diagnostic hypotheses, uncertainty and evidence references. | P05-T-306
+P05-FR-307 | Record remediation plan versions and security validation outcomes. | P05-T-307
+P05-FR-308 | Record human approvals, rejections, comments and operator identities. | P05-T-308
+P05-FR-309 | Record execution actions, results and recovery verification measurements. | P05-T-309
+P05-FR-310 | Record detection and recovery durations, agent latency and actual cost where available. | P05-T-310
+P05-FR-311 | Distinguish measured facts, estimates, recommendations and unresolved hypotheses. | P05-T-311
+P05-FR-312 | Support HTML dashboard reports and PDF incident reports. | P05-T-312
+P05-FR-313 | Support machine-readable JSON reports and CSV analytical exports. | P05-T-313
+P05-FR-314 | Support filtering and retrieval of historical incident and audit records. | P05-T-314
+P05-FR-315 | Enforce role-based access to reports and exports. | P05-T-315
+P05-FR-316 | Redact credentials, sensitive data and unnecessary personal identifiers. | P05-T-316
+P05-FR-317 | Maintain append-oriented audit events with timestamps, actors and correlation identifiers. | P05-T-317
+P05-FR-318 | Detect and report audit write failures; block consequential actions when required audit evidence cannot be recorded. | P05-T-318
+P05-FR-319 | Apply authorised retention and archival policies without silent record alteration. | P05-T-319
+P05-FR-320 | Support audit completeness and report consistency testing. | P05-T-320
+Requirement ID | Preserved requirement | Planned test
+P05-FR-321 | Provide an authenticated operator interface with role-appropriate access. | P05-T-321
+P05-FR-322 | Display current infrastructure health and metric freshness. | P05-T-322
+P05-FR-323 | Display CPU, memory, disk, network, database, application, cache and worker indicators. | P05-T-323
+P05-FR-324 | Display historical operational charts with units, timestamps and service filters. | P05-T-324
+P05-FR-325 | Display incident counts by severity and status. | P05-T-325
+P05-FR-326 | Provide searchable and filterable incident queues. | P05-T-326
+P05-FR-327 | Support manual incident reporting in natural language. | P05-T-327
+P05-FR-328 | Display incident timelines and current workflow stages. | P05-T-328
+P05-FR-329 | Display evidence, diagnostic hypotheses and confidence assessments with limitations. | P05-T-329
+P05-FR-330 | Display retrieved knowledge sources and document references. | P05-T-330
+P05-FR-331 | Display remediation alternatives, risks and expected outcomes. | P05-T-331
+P05-FR-332 | Provide authorised approval, rejection and information-request controls. | P05-T-332
+P05-FR-333 | Display approval expiry, exact action details and decision history. | P05-T-333
+P05-FR-334 | Display execution progress and actual action outcomes. | P05-T-334
+P05-FR-335 | Display recovery criteria, before-and-after measurements and stability results. | P05-T-335
+P05-FR-336 | Display security validation and audit events to authorised roles. | P05-T-336
+P05-FR-337 | Provide incident reports and approved export options. | P05-T-337
+P05-FR-338 | Display model provenance, evaluation results and agent operational metrics. | P05-T-338
+P05-FR-339 | Clearly identify supplied versus locally trained models and live versus mock runs. | P05-T-339
+P05-FR-340 | Display missing, stale, unavailable and failed data explicitly. | P05-T-340
+P05-FR-341 | Support authorised workflow cancellation and escalation controls. | P05-T-341
+P05-FR-342 | Prevent dashboard controls from bypassing backend security enforcement. | P05-T-342
+P05-FR-343 | Provide accessible status labels, readable charts and consistent navigation. | P05-T-343
+Requirement ID | Preserved requirement | Planned test
+P05-FR-344 | Expose documented, versioned interfaces for authorised external systems. | P05-T-344
+P05-FR-345 | Accept structured incident alerts through an authenticated API. | P05-T-345
+P05-FR-346 | Validate incoming payload schemas, timestamps and source identity. | P05-T-346
+P05-FR-347 | Support idempotent alert ingestion and duplicate detection. | P05-T-347
+P05-FR-348 | Provide structured error responses and request correlation identifiers. | P05-T-348
+P05-FR-349 | Support authorised read-only incident and status retrieval APIs. | P05-T-349
+P05-FR-350 | Support authorised metrics and report retrieval APIs. | P05-T-350
+P05-FR-351 | Integrate monitoring, logging and lab service interfaces using bounded adapters. | P05-T-351
+P05-FR-352 | Support configurable LLM provider integration through a defined interface. | P05-T-352
+P05-FR-353 | Support controlled MCP server exposure of approved diagnostic tools and resources. | P05-T-353
+P05-FR-354 | Support MCP client discovery and invocation of authorised tools. | P05-T-354
+P05-FR-355 | Validate MCP tool inputs and outputs and independently enforce permissions. | P05-T-355
+P05-FR-356 | Evaluate A2A interoperability as a conditional extension only where independent agents justify it. | P05-T-356
+P05-FR-357 | Protect credentials through external configuration and redacted logs. | P05-T-357
+P05-FR-358 | Enforce authentication, authorisation, request limits and timeouts. | P05-T-358
+P05-FR-359 | Handle integration failures without unsafe fallback or duplicate side effects. | P05-T-359
+P05-FR-360 | Provide deterministic test adapters clearly labelled as mock implementations. | P05-T-360
+P05-FR-361 | Maintain integration activity and error audit records. | P05-T-361
+P05-FR-362 | Test API contracts, interoperability and failure handling. | P05-T-362
+P05-FR-363 | Document integration setup, limitations and external network or cost requirements. | P05-T-363
+Requirement ID | Preserved requirement | Planned test
+P05-FR-364 | Maintain independent ground truth for approved incident scenarios. | P05-T-364
+P05-FR-365 | Define evaluation datasets, scenario splits and acceptance criteria before final tests. | P05-T-365
+P05-FR-366 | Evaluate normal operation, known faults, unknown faults, concurrent faults and transient alerts. | P05-T-366
+P05-FR-367 | Evaluate incident detection rate, false alarm rate and MTTD. | P05-T-367
+P05-FR-368 | Evaluate classifier accuracy, precision, recall, macro F1 and per-class support. | P05-T-368
+P05-FR-369 | Generate confusion matrices and applicable anomaly detection metrics. | P05-T-369
+P05-FR-370 | Evaluate root cause accuracy and evidence-supported diagnostic conclusions. | P05-T-370
+P05-FR-371 | Evaluate retrieval relevance, ranking, citations and faithfulness. | P05-T-371
+P05-FR-372 | Evaluate tool selection validity and workflow task completion. | P05-T-372
+P05-FR-373 | Evaluate verified remediation success and MTTR. | P05-T-373
+P05-FR-374 | Evaluate escalation, abstention and failed recovery handling. | P05-T-374
+P05-FR-375 | Evaluate security enforcement and mandatory approval compliance. | P05-T-375
+P05-FR-376 | Evaluate resilience to tool outages, invalid outputs, interruption and duplicate alerts. | P05-T-376
+P05-FR-377 | Compare deterministic, single-agent and multi-agent baselines on equivalent cases. | P05-T-377
+P05-FR-378 | Compare baseline and tuned ML models on appropriate independent data. | P05-T-378
+P05-FR-379 | Compare agent prompt, retrieval and orchestration configurations without tuning on held-out tests. | P05-T-379
+P05-FR-380 | Measure inference and end-to-end latency including p50 and p95 where meaningful. | P05-T-380
+P05-FR-381 | Measure resource consumption, token usage and actual provider cost where available. | P05-T-381
+P05-FR-382 | Record test denominators, raw counts, versions, seeds, configurations and execution environment. | P05-T-382
+P05-FR-383 | Distinguish measured live-lab results from replay, mock and illustrative results. | P05-T-383
+P05-FR-384 | Generate reproducible evaluation reports and Jupyter notebook outputs from actual records. | P05-T-384
+P05-FR-385 | Track acceptance outcomes as passed, failed, partial or not tested. | P05-T-385
+P05-FR-386 | Document error analysis, limitations, uncertainty and improvement recommendations. | P05-T-386
+P05-FR-387 | Support unit, integration, API contract, end-to-end, security, regression and reproducibility tests. | P05-T-387
+P05-FR-388 | Prevent fabricated metrics, training artifacts or execution provenance. | P05-T-388
+Source ID | Original wording | Scope | Design reference / rationale
+FR-01 | Accept natural language business requests | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-02 | Accept structured business requests | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-03 | Identify business objectives | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-04 | Identify relevant business processes | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-05 | Identify missing information | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-06 | Request necessary clarification | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-07 | Decompose complex requests into tasks | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-08 | Identify task dependencies | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-09 | Generate an executable task plan | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-10 | Estimate required resources | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-11 | Assign execution priorities | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-12 | Modify plans when execution conditions change | M | 6.12, 6.11; Apply within bounded IT incident scope
+FR-13 | Maintain multiple specialised agents | M | 6.11; Apply within bounded IT incident scope
+FR-14 | Maintain agent capability definitions | M | 6.11; Apply within bounded IT incident scope
+FR-15 | Select agents according to task requirements | M | 6.11; Apply within bounded IT incident scope
+FR-16 | Delegate individual tasks | M | 6.11; Apply within bounded IT incident scope
+FR-17 | Execute independent tasks concurrently | M | 6.11; Apply within bounded IT incident scope
+FR-18 | Execute dependent tasks sequentially | M | 6.11; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+FR-19 | Exchange information between agents | M | 6.11; Apply within bounded IT incident scope
+FR-20 | Validate agent-generated outputs | M | 6.11; Apply within bounded IT incident scope
+FR-21 | Detect conflicting agent recommendations | M | 6.11; Apply within bounded IT incident scope
+FR-22 | Request independent verification | M | 6.11; Apply within bounded IT incident scope
+FR-23 | Reassign failed tasks where appropriate | M | 6.11; Apply within bounded IT incident scope
+FR-24 | Consolidate agent-generated results | M | 6.11; Apply within bounded IT incident scope
+FR-25 | Retrieve enterprise documents | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-26 | Retrieve authorised database records | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-27 | Analyse structured business data | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-28 | Execute authorised API requests | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-29 | Generate business documents | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-30 | Generate business reports | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-31 | Prepare business communications | D | 6.9, 6.12–13; External business communications outside initial scope
+FR-32 | Create authorised business records | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-33 | Update authorised business records | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-34 | Integrate external tools through MCP | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+FR-35 | Communicate with independent agents through A2A | D | 6.9, 6.12–13; A2A extension deferred
+FR-36 | Validate external tool responses | M | 6.9, 6.12–13; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+FR-37 | Maintain conversation context | M | 6.16; Apply within bounded IT incident scope
+FR-38 | Maintain task-specific execution context | M | 6.16; Apply within bounded IT incident scope
+FR-39 | Maintain authorised persistent memory | M | 6.16; Apply within bounded IT incident scope
+FR-40 | Retrieve relevant historical information | M | 6.16; Apply within bounded IT incident scope
+FR-41 | Save workflow execution checkpoints | M | 6.16; Apply within bounded IT incident scope
+FR-42 | Pause ongoing workflows | M | 6.16; Apply within bounded IT incident scope
+FR-43 | Resume interrupted workflows | M | 6.16; Apply within bounded IT incident scope
+FR-44 | Cancel ongoing workflows | M | 6.16; Apply within bounded IT incident scope
+FR-45 | Recover from temporary external service failures | M | 6.16; Apply within bounded IT incident scope
+FR-46 | Prevent duplicate business operations | M | 6.16; Apply within bounded IT incident scope
+FR-47 | Identify operations requiring human approval | M | 6.14–15; Apply within bounded IT incident scope
+FR-48 | Pause execution pending approval | M | 6.14–15; Apply within bounded IT incident scope
+FR-49 | Present proposed actions for review | M | 6.14–15; Apply within bounded IT incident scope
+FR-50 | Accept approval or rejection | M | 6.14–15; Apply within bounded IT incident scope
+FR-51 | Accept authorised modifications to proposed actions | M | 6.14–15; Revised plan must be revalidated and reapproved
+FR-52 | Enforce user-level permissions | M | 6.14–15; Apply within bounded IT incident scope
+FR-53 | Enforce agent-level permissions | M | 6.14–15; Apply within bounded IT incident scope
+FR-54 | Enforce tool-level permissions | M | 6.14–15; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+FR-55 | Prevent unauthorised access to confidential data | M | 6.14–15; Apply within bounded IT incident scope
+FR-56 | Identify suspicious instructions | M | 6.14–15; Apply within bounded IT incident scope
+FR-57 | Restrict financially consequential operations | N | 6.14–15; No financial transactions; L3 denial still enforced
+FR-58 | Restrict irreversible operations | M | 6.14–15; Apply within bounded IT incident scope
+FR-59 | Enforce execution time limits | M | 6.14–15; Apply within bounded IT incident scope
+FR-60 | Enforce token and financial budgets | M | 6.14–15; Apply within bounded IT incident scope
+FR-61 | Terminate unsafe or uncontrolled execution | M | 6.14–15; Apply within bounded IT incident scope
+FR-62 | Display workflow execution status | M | 6.17–18; Apply within bounded IT incident scope
+FR-63 | Display individual task status | M | 6.17–18; Apply within bounded IT incident scope
+FR-64 | Maintain agent execution records | M | 6.17–18; Apply within bounded IT incident scope
+FR-65 | Maintain tool invocation records | M | 6.17–18; Apply within bounded IT incident scope
+FR-66 | Maintain human approval records | M | 6.17–18; Apply within bounded IT incident scope
+FR-67 | Generate workflow completion reports | M | 6.17–18; Apply within bounded IT incident scope
+FR-68 | Generate failure analysis reports | M | 6.17–18; Apply within bounded IT incident scope
+FR-69 | Display token consumption | M | 6.17–18; Apply within bounded IT incident scope
+FR-70 | Display estimated execution costs | M | 6.17–18; Apply within bounded IT incident scope
+FR-71 | Generate agent performance reports | M | 6.17–18; Apply within bounded IT incident scope
+FR-72 | Accept user feedback | M | 6.17–18; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+FR-73 | Maintain verified correction records | M | 6.17–18; Apply within bounded IT incident scope
+FR-74 | Generate operational audit reports | M | 6.17–18; Apply within bounded IT incident scope
+TR-01 | Implement a modular agent architecture | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-02 | Implement structured agent role definitions | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-03 | Implement configurable agent capabilities | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-04 | Implement a supervisor-worker architecture | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-05 | Implement single-agent execution as a baseline | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-06 | Implement multi-agent execution | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-07 | Implement graph-based workflow orchestration | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-08 | Implement conditional workflow transitions | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-09 | Implement sequential task execution | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-10 | Implement parallel task execution | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-11 | Implement asynchronous processing | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-12 | Implement structured inter-agent communication | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-13 | Implement agent handoffs | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-14 | Implement dynamic task delegation | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-15 | Implement evaluator-optimiser workflows | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-16 | Implement bounded reflection and review loops | M | 6.11, 6.16; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+TR-17 | Implement execution termination conditions | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-18 | Implement task decomposition | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-19 | Implement task dependency graphs | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-20 | Implement execution plan validation | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-21 | Implement dynamic re-planning | M | 6.11, 6.16; Apply within bounded IT incident scope
+TR-22 | Implement Agentic RAG | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-23 | Implement query decomposition | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-24 | Implement contextual knowledge retrieval | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-25 | Implement source attribution | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-26 | Implement structured response validation | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-27 | Implement evidence-based result verification | M | 6.9, 6.11; Apply within bounded IT incident scope
+TR-28 | Implement reusable tool interfaces | M | 6.12–15; Apply within bounded IT incident scope
+TR-29 | Implement JSON schema-based tool definitions | M | 6.12–15; Apply within bounded IT incident scope
+TR-30 | Validate tool input parameters | M | 6.12–15; Apply within bounded IT incident scope
+TR-31 | Validate tool output | M | 6.12–15; Apply within bounded IT incident scope
+TR-32 | Implement tool discovery | M | 6.12–15; Apply within bounded IT incident scope
+TR-33 | Implement tool capability registration | M | 6.12–15; Apply within bounded IT incident scope
+TR-34 | Implement MCP servers | M | 6.12–15; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+TR-35 | Implement MCP clients | M | 6.12–15; Apply within bounded IT incident scope
+TR-36 | Implement supported MCP authentication mechanisms | M | 6.12–15; Apply within bounded IT incident scope
+TR-37 | Implement MCP tool authorisation | M | 6.12–15; Apply within bounded IT incident scope
+TR-38 | Implement A2A-compatible communication | D | 6.12–15; A2A extension deferred
+TR-39 | Implement external REST API integration | M | 6.12–15; Apply within bounded IT incident scope
+TR-40 | Implement controlled database query tools | M | 6.12–15; Apply within bounded IT incident scope
+TR-41 | Implement document processing tools | M | 6.12–15; Apply within bounded IT incident scope
+TR-42 | Implement sandboxed execution where required | M | 6.12–15; Apply within bounded IT incident scope
+TR-43 | Implement persistent workflow state | M | 6.16; Apply within bounded IT incident scope
+TR-44 | Implement short-term agent memory | M | 6.16; Apply within bounded IT incident scope
+TR-45 | Implement permission-isolated long-term memory | M | 6.16; Apply within bounded IT incident scope
+TR-46 | Implement memory retrieval and relevance filtering | M | 6.16; Apply within bounded IT incident scope
+TR-47 | Implement memory retention and deletion policies | M | 6.16; Apply within bounded IT incident scope
+TR-48 | Implement workflow checkpointing | M | 6.16; Apply within bounded IT incident scope
+TR-49 | Implement durable workflow execution | M | 6.16; Apply within bounded IT incident scope
+TR-50 | Implement execution timeout management | M | 6.16; Apply within bounded IT incident scope
+TR-51 | Implement bounded retries with backoff | M | 6.16; Apply within bounded IT incident scope
+TR-52 | Implement circuit breakers | M | 6.16; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+TR-53 | Implement idempotency keys | M | 6.16; Apply within bounded IT incident scope
+TR-54 | Implement duplicate execution prevention | M | 6.16; Apply within bounded IT incident scope
+TR-55 | Implement compensating actions where feasible | M | 6.16; Apply within bounded IT incident scope
+TR-56 | Implement workflow cancellation | M | 6.16; Apply within bounded IT incident scope
+TR-57 | Implement failure escalation | M | 6.16; Apply within bounded IT incident scope
+TR-58 | Implement crash recovery testing | M | 6.16; Apply within bounded IT incident scope
+TR-59 | Implement role-based access control | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-60 | Implement least-privilege tool permissions | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-61 | Implement agent identity management | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-62 | Implement secure credential management | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-63 | Implement human approval checkpoints | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-64 | Bind approvals to specific proposed operations | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-65 | Implement read-only execution modes | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-66 | Implement restricted write operations | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-67 | Implement sensitive information redaction | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-68 | Implement prompt injection mitigation | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-69 | Test indirect prompt injection through tool responses | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-70 | Prevent unauthorised agent-to-agent data transfers | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+TR-71 | Prevent cross-user memory leakage | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-72 | Implement network and tool restrictions | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-73 | Implement resource consumption limits | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-74 | Implement audit logging | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-75 | Implement emergency execution termination | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-76 | Conduct adversarial security testing | M | 6.14–15, 6.23; Apply within bounded IT incident scope
+TR-77 | Implement agent execution tracing | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-78 | Implement structured operational logging | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-79 | Implement individual agent evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-80 | Implement complete workflow evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-81 | Implement tool selection evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-82 | Implement tool execution evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-83 | Implement task completion evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-84 | Implement automated regression testing | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-85 | Implement failure simulation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-86 | Implement concurrent workflow testing | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-87 | Compare single-agent and multi-agent performance | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-88 | Compare deterministic and agentic workflows | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+TR-89 | Measure token consumption | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-90 | Measure cost per completed workflow | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-91 | Measure workflow execution latency | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-92 | Measure recovery success rates | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-93 | Measure human intervention requirements | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-94 | Document architectural trade-offs | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+TR-95 | Document known system limitations | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+MCP-FR-01 | Register multiple enterprise tools | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-02 | Discover available authorised tools | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-03 | Retrieve tool descriptions and capabilities | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-04 | Invoke authorised tools | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-05 | Retrieve authorised enterprise documents | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-06 | Retrieve authorised database information | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-07 | Execute authorised enterprise API operations | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-08 | Support multiple MCP servers | D | 6.13; One server first; multi-server extension
+MCP-FR-09 | Support multiple agent frameworks | D | 6.13; One primary framework
+MCP-FR-10 | Maintain tool invocation history | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-11 | Manage tool permissions | M | 6.13; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+MCP-FR-12 | Support human approval of restricted operations | M | 6.13; Internal approval enforcement; no MCP writes
+MCP-FR-13 | Support agent discovery and collaboration | D | 6.13; Independent agent discovery deferred; local delegation mandatory
+MCP-FR-14 | Exchange structured task results between agents | M | 6.13; Apply within bounded IT incident scope
+MCP-FR-15 | Monitor integration failures | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-01 | Develop at least three independent MCP servers | D | 6.13; Three-server minimum deferred; one mandatory
+MCP-TR-02 | Implement an MCP client | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-03 | Implement standardised tool definitions | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-04 | Implement MCP resource access | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-05 | Implement MCP prompt capabilities where applicable | D | 6.13; Prompt resources optional; tools first
+MCP-TR-06 | Implement supported MCP transport mechanisms | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-07 | Implement authentication and authorisation | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-08 | Implement tool input and output validation | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-09 | Integrate with relational databases | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-10 | Integrate with document repositories | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-11 | Integrate with enterprise REST APIs | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-12 | Implement read-only and restricted-write tools | D | 6.13; Restricted MCP writes deferred; read-only mandatory; internal executor mandatory
+MCP-TR-13 | Implement permission isolation | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-14 | Implement timeout and error handling | M | 6.13; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+MCP-TR-15 | Implement rate limiting | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-16 | Implement tool invocation tracing | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-17 | Implement A2A-compatible agent interfaces | D | 6.13; A2A deferred
+MCP-TR-18 | Demonstrate interoperability between two agent frameworks | D | 6.13; Cross-framework demo deferred
+MCP-TR-19 | Implement protocol compatibility testing | M | 6.13; Apply within bounded IT incident scope
+MCP-TR-20 | Implement automated integration testing | M | 6.13; Apply within bounded IT incident scope
+AC-01 | Demonstrate successful single-agent execution | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-02 | Demonstrate successful multi-agent execution | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-03 | Demonstrate dynamic task decomposition | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-04 | Demonstrate executable task planning | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-05 | Demonstrate conditional workflow routing | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-06 | Demonstrate sequential and parallel execution | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-07 | Demonstrate inter-agent communication | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-08 | Demonstrate appropriate agent delegation | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-09 | Demonstrate controlled tool calling | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-10 | Demonstrate MCP server and client integration | M | 6.11–13, 6.23; Apply within bounded IT incident scope
+AC-11 | Demonstrate A2A interoperability | D | 6.9, 6.16; A2A extension deferred
+AC-12 | Demonstrate Agentic RAG | M | 6.9, 6.16; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+AC-13 | Demonstrate short-term and long-term memory | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-14 | Demonstrate persistent execution state | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-15 | Demonstrate checkpoint-based recovery | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-16 | Demonstrate workflow pause and resume | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-17 | Demonstrate workflow cancellation | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-18 | Demonstrate handling of external service failures | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-19 | Demonstrate duplicate operation prevention | M | 6.9, 6.16; Apply within bounded IT incident scope
+AC-20 | Demonstrate human approval workflows | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-21 | Demonstrate approval rejection handling | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-22 | Demonstrate restricted tool access | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-23 | Demonstrate cross-user information isolation | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-24 | Pass defined prompt injection tests | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-25 | Pass defined authorisation tests | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-26 | Demonstrate bounded agent execution | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-27 | Demonstrate token and financial budget enforcement | M | 6.14–16, 6.25; Apply within bounded IT incident scope
+AC-28 | Demonstrate comprehensive execution tracing | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-29 | Demonstrate automated agent evaluation | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-30 | Compare deterministic and agentic approaches | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+Source ID | Original wording | Scope | Design reference / rationale
+AC-31 | Compare single-agent and multi-agent approaches | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-32 | Demonstrate concurrent workflow handling | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-33 | Meet agreed performance requirements | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-34 | Maintain complete consequential-operation audit records | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+AC-35 | Document limitations and failure scenarios | M | 6.18, 6.23–25; Apply within bounded IT incident scope
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1 | Business Requirements Document | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+2 | Functional Requirements Document | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+3 | Technical Requirements Document | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4 | System Architecture Diagram | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+5 | Agent Architecture Specification | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+6 | Agent Roles and Responsibilities Document | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+7 | Agent Capability Matrix | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+8 | Agent Permission Matrix | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+9 | Workflow Design Document | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+10 | Task Decomposition Engine | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+11 | Planning Engine | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+12 | Agent Orchestration Engine | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+13 | Multi-Agent Communication Module | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+14 | Agent Delegation Module | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+15 | Agentic RAG Pipeline | M | 6.9; Design/learning target; evidence at appropriate gate.
+16 | Short-Term Memory Module | M | 6.16; Design/learning target; evidence at appropriate gate.
+17 | Long-Term Memory Module | M | 6.16; Design/learning target; evidence at appropriate gate.
+18 | Persistent Workflow State Module | M | 6.16; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+19 | Checkpoint and Recovery Module | M | 6.16; Design/learning target; evidence at appropriate gate.
+20 | Tool Registration and Execution Engine | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+21 | MCP Servers | M | 6.13; Design/learning target; evidence at appropriate gate.
+22 | MCP Client Integration | M | 6.13; Design/learning target; evidence at appropriate gate.
+23 | A2A Integration Module | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+24 | External API Integration Module | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+25 | Human Approval Workflow | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+26 | Policy Enforcement Engine | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+27 | Agent Guardrails Module | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+28 | Prompt Injection Test Report | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+29 | Permission and Security Assessment | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+30 | Failure Recovery Test Report | M | 6.16; Design/learning target; evidence at appropriate gate.
+31 | Agent Evaluation Dataset | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+32 | Individual Agent Evaluation Report | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+33 | Multi-Agent Workflow Evaluation Report | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+34 | Single-Agent versus Multi-Agent Comparison | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+35 | Deterministic versus Agentic Workflow Comparison | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+36 | Tool Execution Evaluation Report | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+37 | Performance Benchmark Report | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+38 | Token Consumption and Cost Analysis | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+39 | Agent Observability Dashboard | M | 6.18; Design/learning target; evidence at appropriate gate.
+40 | Automated Testing Suite | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+41 | Scalability Assessment Report | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+42 | Audit and Compliance Report | M | 6.18; Design/learning target; evidence at appropriate gate.
+43 | System Limitations and Risk Assessment | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+44 | GitHub Repository or equivalent shareable portfolio | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+45 | Project Demonstration | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1 | 1. Agentic AI fundamentals | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+2 | 2. Agent architecture development | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+3 | 3. Task decomposition and planning | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4 | 4. Agent orchestration | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+5 | 5. LangGraph | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+6 | 6. Alternative agent development SDK | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+7 | 7. Single-agent development | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+8 | 8. Multi-agent development | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+9 | 9. Tool and function calling | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+10 | 10. Structured inter-agent communication | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+11 | 11. MCP server development | M | 6.13; Design/learning target; evidence at appropriate gate.
+12 | 12. MCP client integration | M | 6.13; Design/learning target; evidence at appropriate gate.
+13 | 13. A2A interoperability | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+14 | 14. Agentic RAG | M | 6.9; Design/learning target; evidence at appropriate gate.
+15 | 15. Agent memory management | M | 6.16; Design/learning target; evidence at appropriate gate.
+16 | 16. Persistent workflow state | M | 6.16; Design/learning target; evidence at appropriate gate.
+17 | 17. Checkpointing and failure recovery | M | 6.16; Design/learning target; evidence at appropriate gate.
+18 | 18. Asynchronous and parallel execution | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+19 | 19. Human approval workflows | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+20 | 20. Agent security and authorisation | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+21 | 21. Prompt injection mitigation | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+22 | 22. Idempotency and execution reliability | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+23 | 23. Agent observability and tracing | M | 6.18; Design/learning target; evidence at appropriate gate.
+24 | 24. Agent evaluation and testing | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+25 | 25. Cost and performance optimisation | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+26 | 26. Independent enterprise Agentic AI development | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+4.1 | Agent Development — Develop specialised AI agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.2 | Agent Configuration — Define roles, objectives and operational boundaries | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.3 | Tool Development — Develop reusable external tools | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.4 | Tool Selection — Select appropriate tools for specific tasks | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.5 | Function Calling — Execute validated structured function calls | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.6 | Task Decomposition — Divide complex objectives into executable tasks | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.7 | Dynamic Planning — Modify plans according to intermediate results | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.8 | Workflow Development — Implement multi-step agentic workflows | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.9 | Conditional Routing — Select execution paths dynamically | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.10 | Parallel Execution — Execute independent tasks concurrently | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.11 | Agent Delegation — Assign tasks to specialised agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.12 | Multi-Agent Coordination — Coordinate agents towards common objectives | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.13 | Agent Communication — Exchange validated information between agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.14 | Short-Term Memory — Maintain immediate execution context | M | 6.16; Design/learning target; evidence at appropriate gate.
+4.15 | Long-Term Memory — Store and retrieve relevant persistent information | M | 6.16; Design/learning target; evidence at appropriate gate.
+4.16 | State Management — Maintain workflow execution state | M | 6.16; Design/learning target; evidence at appropriate gate.
+4.17 | Checkpointing — Persist and restore interrupted workflows | M | 6.16; Design/learning target; evidence at appropriate gate.
+4.18 | Agentic RAG — Retrieve knowledge dynamically | M | 6.9; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+4.19 | MCP Server Development — Expose controlled tools and resources | M | 6.13; Design/learning target; evidence at appropriate gate.
+4.20 | MCP Client Development — Discover and invoke authorised tools | M | 6.13; Design/learning target; evidence at appropriate gate.
+4.21 | A2A Integration — Enable communication between independent agents | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+4.22 | Database Integration — Retrieve and modify authorised business information | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.23 | API Integration — Interact with external business services | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.24 | Human Approval — Pause workflows for authorised intervention | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+4.25 | Reflection and Review — Evaluate and correct agent-generated results | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.26 | Conflict Resolution — Resolve inconsistent outputs from multiple agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.27 | Error Handling — Handle invalid responses and tool failures | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.28 | Retry Management — Implement bounded retry policies | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.29 | Idempotency — Prevent duplicate business operations | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.30 | Failure Recovery — Resume interrupted workflows safely | M | 6.16; Design/learning target; evidence at appropriate gate.
+4.31 | Execution Cancellation — Stop ongoing agent activities | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+4.32 | Permission Management — Restrict agent access and operations | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+4.33 | Prompt Injection Mitigation — Protect agents against malicious instructions | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+4.34 | Resource Management — Control time, token and financial expenditure | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4.35 | Agent Observability — Trace execution, decisions and tool calls | M | 6.18; Design/learning target; evidence at appropriate gate.
+4.36 | Agent Evaluation — Evaluate task completion and correctness | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+4.37 | Automated Testing — Test individual agents and complete workflows | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+4.38 | Performance Optimisation — Reduce latency, cost and unnecessary execution | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+4.39 | Auditability — Maintain verifiable execution records | M | 6.18; Design/learning target; evidence at appropriate gate.
+4.40 | Independent Development — Design and implement complete agentic systems | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1.1 | Agentic AI Fundamentals — Goal-oriented intelligent systems | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.2 | AI Agent Architecture — Perception, reasoning, planning and execution | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.3 | Autonomous Agents — Independent task execution within defined boundaries | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.4 | Agentic Workflows — Coordinated execution of multiple processing steps | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.5 | Task Decomposition — Dividing complex objectives into smaller tasks | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.6 | Planning — Generating and modifying execution plans | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.7 | Reasoning — Contextual decision-making and problem-solving | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.8 | Tool Calling — Interaction with external functions and services | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.9 | Function Calling — Structured function invocation | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.10 | Agent Memory — Short-term, long-term and task-specific memory | M | 6.16; Design/learning target; evidence at appropriate gate.
+1.11 | Context Management — Maintaining relevant execution context | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.12 | State Management — Maintaining execution state across workflow steps | M | 6.16; Design/learning target; evidence at appropriate gate.
+1.13 | Single-Agent Systems — Individual agent-based task execution | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.14 | Multi-Agent Systems — Coordinated execution by specialised agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.15 | Agent Orchestration — Managing agents, dependencies and workflows | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.16 | Agent Communication — Information exchange between agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.17 | Agent Collaboration — Cooperative problem-solving | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.18 | Agent Delegation — Assigning tasks to specialised agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1.19 | Reflection and Critique — Evaluating and correcting agent outputs | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.20 | Agentic RAG — Dynamic retrieval based on task requirements | M | 6.9; Design/learning target; evidence at appropriate gate.
+1.21 | Model Context Protocol (MCP) — Standardised integration of tools, resources and prompts | M | 6.13; Design/learning target; evidence at appropriate gate.
+1.22 | Agent-to-Agent Protocols — Interoperability between independent agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.23 | Human-in-the-Loop — Human approval and intervention | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+1.24 | Event-Driven Agents — Execution triggered by external events | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+1.25 | Workflow Persistence — Saving and restoring execution progress | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+1.26 | Failure Recovery — Handling tool and agent failures | M | 6.16; Design/learning target; evidence at appropriate gate.
+1.27 | Agent Security — Permissions, isolation and safe tool execution | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+1.28 | Agent Guardrails — Restricting unauthorised behaviour | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+1.29 | Agent Observability — Monitoring decisions, tool calls and execution | M | 6.18; Design/learning target; evidence at appropriate gate.
+1.30 | Agent Evaluation — Measuring task completion and reliability | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+1.31 | Agent Economics — Balancing reasoning, execution and operational costs | M | 6.23–25; Design/learning target; evidence at appropriate gate.
+1.32 | Responsible Agentic AI — Accountability and controlled autonomy | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1 | ReAct — Reason and Act — Iterative reasoning and tool execution | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+2 | Plan-and-Execute — Complex task planning and execution | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+3 | Reflection — Reviewing and improving generated outputs | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4 | Evaluator-Optimiser — Iterative quality improvement | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+5 | Routing — Selecting appropriate agents or tools | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+6 | Prompt Chaining — Sequential task execution | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+7 | Parallel Execution — Simultaneous independent tasks | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+8 | Orchestrator-Worker — Delegating tasks to specialised agents | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+9 | Supervisor Architecture — Centralised agent coordination | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+10 | Hierarchical Multi-Agent System — Multiple levels of task delegation | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+11 | Collaborative Multi-Agent System — Cooperative problem-solving | M | 6.11, 6.23; Design/learning target; evidence at appropriate gate.
+12 | State Machine Architecture — Controlled workflow transitions | M | 6.16; Design/learning target; evidence at appropriate gate.
+13 | Graph-Based Workflows — Conditional and cyclic execution | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+14 | Event-Driven Architecture — Responding to external events | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+15 | Agentic RAG — Dynamic knowledge retrieval | M | 6.9; Design/learning target; evidence at appropriate gate.
+16 | Human-in-the-Loop — Controlled execution and human approval | M | 6.14–15, 6.23; Design/learning target; evidence at appropriate gate.
+17 | MCP Integration — Standardised external tool and resource access | M | 6.13; Design/learning target; evidence at appropriate gate.
+18 | Agent2Agent (A2A) — Communication between independent agent systems | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+1 | Python — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+2 | LangChain — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+3 | LangGraph — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+4 | Alternative agent development SDK — Advanced | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+5 | CrewAI — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+6 | Microsoft Agent Framework — Working proficiency | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+7 | Google Agent Development Kit (ADK) — Working proficiency | D | 6.11, 6.23; Optional extension or alternative framework; not required in V1.
+8 | Pydantic AI — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+9 | MCP Python SDK — Advanced | M | 6.13; Design/learning target; evidence at appropriate gate.
+10 | A2A Protocol — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+11 | LlamaIndex — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+12 | Pydantic — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+13 | JSON Schema — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+14 | Python Asyncio — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+15 | PostgreSQL — Working proficiency | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+16 | Redis — Working proficiency | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+17 | Celery — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+18 | Temporal — Desirable | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+Source item | Original topic / deliverable | Scope | Design link / rationale
+19 | LangSmith — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+20 | Langfuse — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+21 | OpenTelemetry — Working proficiency | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+22 | Ragas — Working proficiency | D | 6.9; Optional extension or alternative framework; not required in V1.
+23 | DeepEval — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+24 | Pytest — Advanced | M | 6.2, 6.20, 6.23; Design/learning target; evidence at appropriate gate.
+25 | Playwright — Working proficiency | D | 6.2, 6.20, 6.23; Optional extension or alternative framework; not required in V1.
+Review item | Status
+27 architecture sections | Prepared
+388 exact project requirements | Verified unique and consecutive
+239 original numbered source requirements | Verified unique and complete
+Detailed test assertions | Pending; planned test IDs and families only
+Compatibility / dependency lock | Not tested
+Actual dataset / ML training | Not started
+Owner approval | Pending; no implementation authorisation

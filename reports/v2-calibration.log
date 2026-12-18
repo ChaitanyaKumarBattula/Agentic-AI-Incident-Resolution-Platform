@@ -1,0 +1,84 @@
+{
+  "profile": "V1 fixture development only; experimental criteria, not accepted policy",
+  "train_count": 210,
+  "validation_count": 70,
+  "dataset_sha256": "9df7227ff6a08b77540d1bb7df11e3415f2e53285e8d2f502a2fef670099b4f3",
+  "labels_sha256": "44d13b441785be0111e389adf7a5f8ce3ab4cfe42fce7b5c15436d31b6dc8e0e",
+  "abstention_candidates": [
+    {
+      "threshold": 0.4,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 1.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.8571428571428571,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.7142857142857143,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.7142857142857143,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.12857142857142856,
+      "selective_accuracy": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.02857142857142857,
+      "selective_accuracy": 1.0
+    }
+  ],
+  "selected": {
+    "threshold": 0.7,
+    "coverage": 1.0,
+    "selective_accuracy": 1.0
+  },
+  "normal_only_baseline": {
+    "threshold": 4.400923142563441,
+    "validation_false_alarms": 1,
+    "normal_count": 10,
+    "detected": 60,
+    "fault_count": 60
+  },
+  "holdout_used_for_tuning": false,
+  "runtime_integration": false,
+  "artifact_sha256": "75446e001edad6eb8a5bf5b3e85b615757fce8e6523380abbeeaa9fc1ba4933d"
+}

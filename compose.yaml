@@ -1,0 +1,27 @@
+# Proposed isolated data services; not tested. No host ports or fault injection.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: p05
+      POSTGRES_USER: p05_admin
+      POSTGRES_PASSWORD: ${P05_LAB_DB_PASSWORD:?set locally}
+    networks: [isolated]
+    mem_limit: 512m
+    cpus: 0.75
+    pids_limit: 100
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U p05_admin -d p05']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --maxmemory, 64mb, --maxmemory-policy, noeviction, --save, '']
+    networks: [isolated]
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 50
+networks:
+  isolated:
+    internal: true

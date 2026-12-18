@@ -1,0 +1,89 @@
+{
+  "profile": "bounded loopback HTTP startup profiles; not independent operational faults; logical counters intentionally distinguish profiles",
+  "python": "3.13.5",
+  "samples": 140,
+  "counts": {
+    "train": 84,
+    "validation": 28,
+    "holdout": 28
+  },
+  "candidates": [
+    {
+      "C": 0.1,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "C": 1,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "C": 10,
+      "validation_macro_f1": 1.0
+    }
+  ],
+  "selected": {
+    "C": 0.1,
+    "validation_macro_f1": 1.0
+  },
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "classification": {
+    "INC001": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "INC002": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "INC003": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "INC004": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "INC005": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "INC006": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "NORMAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 28.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 28.0
+    }
+  },
+  "runtime_default_changed": false,
+  "artifact_sha256": "5d34304c18ac045d7b442a4aa59fe894e16c44e17d8e27b589e6834690a64418"
+}

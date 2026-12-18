@@ -1,0 +1,15 @@
+{
+  "profile": "new instrumented in-process fixture campaigns; not Docker telemetry or final holdout",
+  "samples_per_episode": 3,
+  "cadence": "immediate, not approved observation cadence",
+  "challenge_profile": "mixed windows from two separately measured fixture episodes; not concurrent faults",
+  "campaigns": 12,
+  "core_episodes": 504,
+  "challenge_episodes": 42,
+  "hashes": {
+    "data/features.csv": "fd3db1721788a466b05fa32ed8500b4b5a6db39a92fb03d88adb01868b24b92d",
+    "data/restricted/labels.csv": "158ed3dd8e95b72b98a843bfae0aac73f575582417e82c0fae6a0659cec9c895",
+    "data/challenge_features.csv": "e38d7ec53e30758b9945579883d7b583025582392db5c771e0dab46b82660f93",
+    "data/restricted/challenge_truth.csv": "ca2b4219bc885e8dfe463026c3d2139c8ba3d2c492a8cec69270cc47c0c48a1b"
+  }
+}

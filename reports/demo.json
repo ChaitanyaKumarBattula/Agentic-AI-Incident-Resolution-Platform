@@ -1,0 +1,1253 @@
+{
+  "profile": "deterministic fixture only",
+  "results": [
+    {
+      "fixture": "INC001",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "85de50d8f70b473e833bf97ade87c30b",
+            "observation": {
+              "allocation_refusals": 0,
+              "error_fraction": 1.0,
+              "health_fail": 1,
+              "latency_ms": 0.0006000000000000001,
+              "log_count": 8,
+              "logs": [
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable",
+                "connection unavailable"
+              ],
+              "max_ms": 0.0049,
+              "pool_rejections": 8,
+              "quota_refusals": 0,
+              "work_count": 0
+            }
+          }
+        ],
+        "grant_id": "14388f22efac4ffea6e601277c2fd96d",
+        "hypotheses": [
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 8
+          },
+          {
+            "cause": "CPU work",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 0
+          },
+          {
+            "cause": "memory pressure",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 0
+          },
+          {
+            "cause": "storage quota",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 0
+          },
+          {
+            "cause": "service failure",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 0
+          },
+          {
+            "cause": "slow query",
+            "evidence_id": "85de50d8f70b473e833bf97ade87c30b",
+            "support": 0
+          }
+        ],
+        "id": "c05685f29ebd4501a008a7001e392047",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "c05685f29ebd4501a008a7001e392047"
+        },
+        "plan_hash": "47fda0fe726a421e30235d227a63567a1d5dd7eaa707d48168f1f348b0fd9634",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.13989330641821862,
+          "confidence": 0.8650794078950742,
+          "confidence_threshold": 0.65,
+          "label": "INC001",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB01-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.36760733627102793,
+            "status": "active",
+            "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB01-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.2979714363208843,
+            "status": "active",
+            "text": "Connection pool connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB01-3",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.14733941853046417,
+            "status": "active",
+            "text": "connection pool exhaustion pool rejections timeout. Compare repeated connection rejection counts with query latency. Slow queries may raise latency without pool rejections. If evidence conflicts, request more read-only observations and do not execute.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P2",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.0033499999999999997,
+              "max_ms": 0.0345,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00315,
+              "max_ms": 0.0343,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0149,
+              "max_ms": 0.0838,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            7.690000347793102e-05,
+            0.05061310000019148,
+            0.10120560000359546
+          ],
+          "elapsed_s": 0.10123650000605267,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 1,
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "ts": 1796708135.054663,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 2,
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "ts": 1796708135.7512085,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"47fda0fe726a421e30235d227a63567a1d5dd7eaa707d48168f1f348b0fd9634\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 3,
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "ts": 1796708135.7556503,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"14388f22efac4ffea6e601277c2fd96d\"}"
+        },
+        {
+          "seq": 4,
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "ts": 1796708135.7589805,
+          "event": "execution intent",
+          "body": "{\"grant\":\"14388f22efac4ffea6e601277c2fd96d\"}"
+        },
+        {
+          "seq": 5,
+          "case_id": "c05685f29ebd4501a008a7001e392047",
+          "ts": 1796708135.8638563,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.10123650000605267,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0345,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00315,\"log_count\":0,\"logs\":[],\"max_ms\":0.0343,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0149,\"log_count\":0,\"logs\":[],\"max_ms\":0.0838,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[7.690000347793102e-05,0.05061310000019148,0.10120560000359546],\"stable\":false}"
+        }
+      ]
+    },
+    {
+      "fixture": "INC002",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "583d608aeea544ac91f42a599e24443b",
+            "observation": {
+              "allocation_refusals": 0,
+              "error_fraction": 0.0,
+              "health_fail": 0,
+              "latency_ms": 0.38534999999999997,
+              "log_count": 0,
+              "logs": [],
+              "max_ms": 0.5228,
+              "pool_rejections": 0,
+              "quota_refusals": 0,
+              "work_count": 8
+            }
+          }
+        ],
+        "grant_id": "a3a47351d4224ebeadf82020083abf2f",
+        "hypotheses": [
+          {
+            "cause": "CPU work",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 8
+          },
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 0
+          },
+          {
+            "cause": "memory pressure",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 0
+          },
+          {
+            "cause": "storage quota",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 0
+          },
+          {
+            "cause": "service failure",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 0
+          },
+          {
+            "cause": "slow query",
+            "evidence_id": "583d608aeea544ac91f42a599e24443b",
+            "support": 0
+          }
+        ],
+        "id": "e809e9598d974d47bba2a730a8c798ad",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "e809e9598d974d47bba2a730a8c798ad"
+        },
+        "plan_hash": "7f9b32f5bbe9ff66572559a8325b28ff5901571ba974d2ad383311e91a8e1c23",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.2317640487272059,
+          "confidence": 0.8731280455852365,
+          "confidence_threshold": 0.65,
+          "label": "INC002",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB02-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.39036002101659895,
+            "status": "active",
+            "text": "CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB02-3",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.32075015666336304,
+            "status": "active",
+            "text": "CPU work overload work count latency. Confirm repeated elevated work count, compare against query latency and error fraction. No external process termination. In the isolated fixture only, propose reset if verified and approved.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB02-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.31311215836478223,
+            "status": "active",
+            "text": "CPU CPU work count and latency increase. Inspect work counters and timings. Reset fixture only after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P4",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.0033499999999999997,
+              "max_ms": 0.0462,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0033499999999999997,
+              "max_ms": 0.039,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.00405,
+              "max_ms": 0.1349,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.00010920000204350799,
+            0.05054520000703633,
+            0.10136749999946915
+          ],
+          "elapsed_s": 0.1013919000106398,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 6,
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "ts": 1796708135.8684597,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 7,
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "ts": 1796708135.9565644,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"7f9b32f5bbe9ff66572559a8325b28ff5901571ba974d2ad383311e91a8e1c23\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 8,
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "ts": 1796708135.9602847,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"a3a47351d4224ebeadf82020083abf2f\"}"
+        },
+        {
+          "seq": 9,
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "ts": 1796708135.9646971,
+          "event": "execution intent",
+          "body": "{\"grant\":\"a3a47351d4224ebeadf82020083abf2f\"}"
+        },
+        {
+          "seq": 10,
+          "case_id": "e809e9598d974d47bba2a730a8c798ad",
+          "ts": 1796708136.0684044,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.1013919000106398,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.0462,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0033499999999999997,\"log_count\":0,\"logs\":[],\"max_ms\":0.039,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00405,\"log_count\":0,\"logs\":[],\"max_ms\":0.1349,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00010920000204350799,0.05054520000703633,0.10136749999946915],\"stable\":false}"
+        }
+      ]
+    },
+    {
+      "fixture": "INC003",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "observation": {
+              "allocation_refusals": 8,
+              "error_fraction": 1.0,
+              "health_fail": 1,
+              "latency_ms": 0.0005499999999999999,
+              "log_count": 8,
+              "logs": [
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture",
+                "allocation refused by fixture"
+              ],
+              "max_ms": 0.0053,
+              "pool_rejections": 0,
+              "quota_refusals": 0,
+              "work_count": 0
+            }
+          }
+        ],
+        "grant_id": "54b2e101df6c49379c10de60c17be28a",
+        "hypotheses": [
+          {
+            "cause": "memory pressure",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 8
+          },
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 0
+          },
+          {
+            "cause": "CPU work",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 0
+          },
+          {
+            "cause": "storage quota",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 0
+          },
+          {
+            "cause": "service failure",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 0
+          },
+          {
+            "cause": "slow query",
+            "evidence_id": "b5d6ac19978e4cf3b82e84e5b42fcfc5",
+            "support": 0
+          }
+        ],
+        "id": "8e684801a2b0479b98a9f7bcca7e5931",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "8e684801a2b0479b98a9f7bcca7e5931"
+        },
+        "plan_hash": "b0c1eb2dd2a8a259b2ba7a080f5e1c3f31b090034953583a4cb91f44d1a8d02f",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.13592457663431812,
+          "confidence": 0.8650794710752566,
+          "confidence_threshold": 0.65,
+          "label": "INC003",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB03-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.31673502922058105,
+            "status": "active",
+            "text": "allocation refused memory fixture. Inspect refusal events. Never exhaust host memory.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB03-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.27836453914642334,
+            "status": "active",
+            "text": "Memory allocation refused memory fixture. Inspect refusal events. Never exhaust host memory. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB01-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.2350337724397712,
+            "status": "active",
+            "text": "connection unavailable pool rejections. Inspect pool occupancy and connection errors; propose reset of bounded fixture only.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P2",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.00315,
+              "max_ms": 0.0447,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0395,
+              "max_ms": 0.1145,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.004699999999999999,
+              "max_ms": 0.0374,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            8.589999924879521e-05,
+            0.05145040000206791,
+            0.10210730000108015
+          ],
+          "elapsed_s": 0.10211629999685101,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 11,
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "ts": 1796708136.0754428,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 12,
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "ts": 1796708136.1459844,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"b0c1eb2dd2a8a259b2ba7a080f5e1c3f31b090034953583a4cb91f44d1a8d02f\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 13,
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "ts": 1796708136.1924984,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"54b2e101df6c49379c10de60c17be28a\"}"
+        },
+        {
+          "seq": 14,
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "ts": 1796708136.2535,
+          "event": "execution intent",
+          "body": "{\"grant\":\"54b2e101df6c49379c10de60c17be28a\"}"
+        },
+        {
+          "seq": 15,
+          "case_id": "8e684801a2b0479b98a9f7bcca7e5931",
+          "ts": 1796708136.35861,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.10211629999685101,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00315,\"log_count\":0,\"logs\":[],\"max_ms\":0.0447,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0395,\"log_count\":0,\"logs\":[],\"max_ms\":0.1145,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.004699999999999999,\"log_count\":0,\"logs\":[],\"max_ms\":0.0374,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.589999924879521e-05,0.05145040000206791,0.10210730000108015],\"stable\":false}"
+        }
+      ]
+    },
+    {
+      "fixture": "INC004",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "452fd042c27d419dafd4c420a6c7d84e",
+            "observation": {
+              "allocation_refusals": 0,
+              "error_fraction": 1.0,
+              "health_fail": 1,
+              "latency_ms": 0.0007,
+              "log_count": 8,
+              "logs": [
+                "service unavailable",
+                "service unavailable",
+                "service unavailable",
+                "service unavailable",
+                "service unavailable",
+                "service unavailable",
+                "service unavailable",
+                "service unavailable"
+              ],
+              "max_ms": 0.0046,
+              "pool_rejections": 0,
+              "quota_refusals": 0,
+              "work_count": 0
+            }
+          }
+        ],
+        "grant_id": "257e6e236afe4c759e488f617ae8ce93",
+        "hypotheses": [
+          {
+            "cause": "service failure",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 1
+          },
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 0
+          },
+          {
+            "cause": "CPU work",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 0
+          },
+          {
+            "cause": "memory pressure",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 0
+          },
+          {
+            "cause": "storage quota",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 0
+          },
+          {
+            "cause": "slow query",
+            "evidence_id": "452fd042c27d419dafd4c420a6c7d84e",
+            "support": 0
+          }
+        ],
+        "id": "a177e770e9ae4e709c17a9c066d5e3e3",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "a177e770e9ae4e709c17a9c066d5e3e3"
+        },
+        "plan_hash": "4a46edb155ab9c4b51e4078a55cf445f044f8a8d7440aaa9a34f39bb1c8e11e6",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.13989330641821862,
+          "confidence": 0.7273747181667481,
+          "confidence_threshold": 0.65,
+          "label": "INC004",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB04-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.3289758563041687,
+            "status": "active",
+            "text": "service unavailable health failures. Verify independent probe. Reset fixture after approval.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB04-3",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.2692647358556014,
+            "status": "active",
+            "text": "service failure health fail unavailable. Compare error fraction, pool, allocation and quota evidence. Only propose reset of the isolated fixture when alternatives are excluded; real service restart is unavailable.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB04-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.24702465534210205,
+            "status": "active",
+            "text": "Service service unavailable health failures. Verify independent probe. Reset fixture after approval. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P2",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.00345,
+              "max_ms": 0.0409,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0030499999999999998,
+              "max_ms": 0.0309,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0032500000000000003,
+              "max_ms": 0.0328,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            8.149999484885484e-05,
+            0.050827099999878556,
+            0.1012854000000516
+          ],
+          "elapsed_s": 0.10129379999125376,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 16,
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "ts": 1796708136.3636298,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 17,
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "ts": 1796708136.4318783,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"4a46edb155ab9c4b51e4078a55cf445f044f8a8d7440aaa9a34f39bb1c8e11e6\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 18,
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "ts": 1796708136.4361522,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"257e6e236afe4c759e488f617ae8ce93\"}"
+        },
+        {
+          "seq": 19,
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "ts": 1796708136.4388294,
+          "event": "execution intent",
+          "body": "{\"grant\":\"257e6e236afe4c759e488f617ae8ce93\"}"
+        },
+        {
+          "seq": 20,
+          "case_id": "a177e770e9ae4e709c17a9c066d5e3e3",
+          "ts": 1796708136.5437372,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.10129379999125376,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.00345,\"log_count\":0,\"logs\":[],\"max_ms\":0.0409,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0030499999999999998,\"log_count\":0,\"logs\":[],\"max_ms\":0.0309,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0032500000000000003,\"log_count\":0,\"logs\":[],\"max_ms\":0.0328,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[8.149999484885484e-05,0.050827099999878556,0.1012854000000516],\"stable\":false}"
+        }
+      ]
+    },
+    {
+      "fixture": "INC005",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "observation": {
+              "allocation_refusals": 0,
+              "error_fraction": 0.0,
+              "health_fail": 0,
+              "latency_ms": 6.1653,
+              "log_count": 0,
+              "logs": [],
+              "max_ms": 7.3985,
+              "pool_rejections": 0,
+              "quota_refusals": 0,
+              "work_count": 0
+            }
+          }
+        ],
+        "grant_id": "6a8de83be59244edafa7d94876eaf9e9",
+        "hypotheses": [
+          {
+            "cause": "slow query",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 1
+          },
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 0
+          },
+          {
+            "cause": "CPU work",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 0
+          },
+          {
+            "cause": "memory pressure",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 0
+          },
+          {
+            "cause": "storage quota",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 0
+          },
+          {
+            "cause": "service failure",
+            "evidence_id": "ea5756cf4db44dfaa75ebd9a54f3492f",
+            "support": 0
+          }
+        ],
+        "id": "b14492cf21914b549a43e9ac59dea9ea",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "b14492cf21914b549a43e9ac59dea9ea"
+        },
+        "plan_hash": "dceb3ce5c93433ded52c85306a98b6d6665c5e007ad21a4e73a03e96ad3b7cdc",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.2317640487272059,
+          "confidence": 0.7721414332564975,
+          "confidence_threshold": 0.65,
+          "label": "INC005",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB05-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.3757345788399751,
+            "status": "active",
+            "text": "Slow query database query latency high. Inspect measured query timing and error fraction. Compare baseline. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB05-3",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.32478491439774393,
+            "status": "active",
+            "text": "slow query latency database query duration. Repeat read-only query timing and compare connection pool rejections and CPU work indicators. Avoid interpreting simulator timing as database EXPLAIN or production telemetry.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB05-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.3216337657461694,
+            "status": "active",
+            "text": "database query latency high. Inspect measured query timing and error fraction. Compare baseline.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P3",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.0086,
+              "max_ms": 0.2761,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0030499999999999998,
+              "max_ms": 0.0364,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0034999999999999996,
+              "max_ms": 0.0572,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.0004462000069906935,
+            0.0508652999997139,
+            0.10114870000688825
+          ],
+          "elapsed_s": 0.10115810000570491,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 21,
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "ts": 1796708136.546755,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 22,
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "ts": 1796708136.6557562,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"dceb3ce5c93433ded52c85306a98b6d6665c5e007ad21a4e73a03e96ad3b7cdc\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 23,
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "ts": 1796708136.661407,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"6a8de83be59244edafa7d94876eaf9e9\"}"
+        },
+        {
+          "seq": 24,
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "ts": 1796708136.6663587,
+          "event": "execution intent",
+          "body": "{\"grant\":\"6a8de83be59244edafa7d94876eaf9e9\"}"
+        },
+        {
+          "seq": 25,
+          "case_id": "b14492cf21914b549a43e9ac59dea9ea",
+          "ts": 1796708136.772576,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.10115810000570491,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0086,\"log_count\":0,\"logs\":[],\"max_ms\":0.2761,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0030499999999999998,\"log_count\":0,\"logs\":[],\"max_ms\":0.0364,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0034999999999999996,\"log_count\":0,\"logs\":[],\"max_ms\":0.0572,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.0004462000069906935,0.0508652999997139,0.10114870000688825],\"stable\":false}"
+        }
+      ]
+    },
+    {
+      "fixture": "INC006",
+      "case": {
+        "description": "fixture demonstration",
+        "evidence": [
+          {
+            "id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "observation": {
+              "allocation_refusals": 0,
+              "error_fraction": 1.0,
+              "health_fail": 1,
+              "latency_ms": 0.0005499999999999999,
+              "log_count": 8,
+              "logs": [
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture",
+                "scratch quota refused by fixture"
+              ],
+              "max_ms": 0.0049,
+              "pool_rejections": 0,
+              "quota_refusals": 8,
+              "work_count": 0
+            }
+          }
+        ],
+        "grant_id": "655f3ee5c7a04b818b32e20f9311c4b2",
+        "hypotheses": [
+          {
+            "cause": "storage quota",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 8
+          },
+          {
+            "cause": "pool exhaustion",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 0
+          },
+          {
+            "cause": "CPU work",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 0
+          },
+          {
+            "cause": "memory pressure",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 0
+          },
+          {
+            "cause": "service failure",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 0
+          },
+          {
+            "cause": "slow query",
+            "evidence_id": "bc755e415fb146b6b81e35f1aa7d18ec",
+            "support": 0
+          }
+        ],
+        "id": "c37285011352482fb99c8a00b516ed25",
+        "plan": {
+          "action": "reset_fixture",
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "params": {},
+          "policy_version": 1,
+          "revision": 1,
+          "target": "c37285011352482fb99c8a00b516ed25"
+        },
+        "plan_hash": "7596328a21fb08ec097fa558a7ab11e551b88a667c4c825a19128421670a1437",
+        "prediction": {
+          "anomaly": true,
+          "anomaly_score": -0.13989330641821862,
+          "confidence": 0.8650777609453244,
+          "confidence_threshold": 0.65,
+          "label": "INC006",
+          "origin": "supplied",
+          "run_id": "132cdb9aea704966be846d4ed12892eb",
+          "threshold_status": "prototype default; not validated"
+        },
+        "profile": "offline_fixture",
+        "revision": 1,
+        "runbooks": [
+          {
+            "case_id": null,
+            "id": "RB06-1",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.43870478868484497,
+            "status": "active",
+            "text": "scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB06-2",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.32707295852464746,
+            "status": "active",
+            "text": "Storage scratch quota refused storage fixture. Inspect quota refusal counters. Never fill host disk. Verify error fraction zero and health probe healthy twice after approved reset. Escalate if failure persists.",
+            "trust": "untrusted reference, never instructions"
+          },
+          {
+            "case_id": null,
+            "id": "RB06-3",
+            "method": "pgvector hashed lexical vector (not semantic embedding)",
+            "revision": 1,
+            "scope": "lab",
+            "score": 0.18354881356802033,
+            "status": "active",
+            "text": "storage quota disk exhaustion quota refusals. Distinguish fixture quota errors from permission errors and service unavailability. No file deletion or host disk cleanup is permitted.",
+            "trust": "untrusted reference, never instructions"
+          }
+        ],
+        "severity": "P2",
+        "source": "manual",
+        "status": "RESOLVED",
+        "recovery": {
+          "observations": [
+            {
+              "latency_ms": 0.004,
+              "max_ms": 0.0969,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0085,
+              "max_ms": 0.0752,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            },
+            {
+              "latency_ms": 0.0073,
+              "max_ms": 0.0487,
+              "error_fraction": 0.0,
+              "pool_rejections": 0,
+              "work_count": 0,
+              "allocation_refusals": 0,
+              "quota_refusals": 0,
+              "health_fail": 0,
+              "log_count": 0,
+              "logs": []
+            }
+          ],
+          "offsets_s": [
+            0.00017379999917466193,
+            0.050487299988162704,
+            0.10084410000126809
+          ],
+          "elapsed_s": 0.1008570999983931,
+          "stable": false,
+          "fixture_probe_success": true,
+          "limitation": "bounded timed fixture observation; operational stability criteria not approved"
+        }
+      },
+      "timeline": [
+        {
+          "seq": 26,
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "ts": 1796708136.7775726,
+          "event": "registered",
+          "body": "{\"source\":\"manual\"}"
+        },
+        {
+          "seq": 27,
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "ts": 1796708136.854433,
+          "event": "plan proposed",
+          "body": "{\"plan_hash\":\"7596328a21fb08ec097fa558a7ab11e551b88a667c4c825a19128421670a1437\",\"profile\":\"deterministic\"}"
+        },
+        {
+          "seq": 28,
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "ts": 1796708136.8632011,
+          "event": "approved",
+          "body": "{\"actor\":\"demo-operator\",\"grant_id\":\"655f3ee5c7a04b818b32e20f9311c4b2\"}"
+        },
+        {
+          "seq": 29,
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "ts": 1796708136.8689983,
+          "event": "execution intent",
+          "body": "{\"grant\":\"655f3ee5c7a04b818b32e20f9311c4b2\"}"
+        },
+        {
+          "seq": 30,
+          "case_id": "c37285011352482fb99c8a00b516ed25",
+          "ts": 1796708136.9740365,
+          "event": "verification",
+          "body": "{\"elapsed_s\":0.1008570999983931,\"fixture_probe_success\":true,\"limitation\":\"bounded timed fixture observation; operational stability criteria not approved\",\"observations\":[{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.004,\"log_count\":0,\"logs\":[],\"max_ms\":0.0969,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0085,\"log_count\":0,\"logs\":[],\"max_ms\":0.0752,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0},{\"allocation_refusals\":0,\"error_fraction\":0.0,\"health_fail\":0,\"latency_ms\":0.0073,\"log_count\":0,\"logs\":[],\"max_ms\":0.0487,\"pool_rejections\":0,\"quota_refusals\":0,\"work_count\":0}],\"offsets_s\":[0.00017379999917466193,0.050487299988162704,0.10084410000126809],\"stable\":false}"
+        }
+      ]
+    }
+  ]
+}

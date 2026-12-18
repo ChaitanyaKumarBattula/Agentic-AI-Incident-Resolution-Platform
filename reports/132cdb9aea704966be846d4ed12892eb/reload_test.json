@@ -1,0 +1,11 @@
+{
+  "origin": "supplied",
+  "run_id": "132cdb9aea704966be846d4ed12892eb",
+  "timestamp": "2026-12-08T04:00:37.513576+00:00",
+  "profile": "prototype fixture holdout reproduction",
+  "count": 70,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "anomaly_detection_count": 60,
+  "normal_false_alarms": 1
+}

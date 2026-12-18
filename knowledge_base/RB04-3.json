@@ -1,0 +1,9 @@
+{
+  "id": "RB04-3",
+  "revision": 1,
+  "scope": "lab",
+  "status": "active",
+  "title": "Service failure and dependencies",
+  "text": "service failure health fail unavailable. Compare error fraction, pool, allocation and quota evidence. Only propose reset of the isolated fixture when alternatives are excluded; real service restart is unavailable.",
+  "source": "V3 project-authored fixture runbook"
+}

@@ -1,0 +1,12 @@
+..........................ss.....................ss..................... [ 70%]
+.............................s                                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v2.py:38: LangGraph unavailable
+SKIPPED [1] tests/test_v2.py:42: MCP unavailable
+SKIPPED [1] tests/test_v3.py:117: MCP unavailable
+SKIPPED [1] tests/test_v3.py:128: dedicated migrated PostgreSQL test database/driver not configured
+SKIPPED [1] tests/test_v9.py:92: dedicated migrated PostgreSQL test database/driver not configured
+97 passed, 5 skipped in 14.97s
+
+Additional targeted editable-demo credential test after final adjustment: 1 passed.
+Environment: Python 3.13.5; Windows Python 3.12 deployment not executed here.

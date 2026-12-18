@@ -1,0 +1,27 @@
+﻿name: P05 regression and cloud build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-optional.txt
+      - run: python -m pytest tests -q
+      - run: python -m unittest discover -s CLOUD_ENGINEERING_TERRAFORM/tests -v
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=CLOUD_ENGINEERING_TERRAFORM init -backend=false
+      - run: terraform -chdir=CLOUD_ENGINEERING_TERRAFORM validate
+      - run: docker build -f CLOUD_ENGINEERING_TERRAFORM/Dockerfile.cloud -t p05-application:ci .
+      - run: docker build -f CLOUD_ENGINEERING_TERRAFORM/Dockerfile.inference -t p05-inference:ci .
+

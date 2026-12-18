@@ -1,0 +1,23 @@
+step,status,evidence_or_gap
+S02,PARTIAL_TESTED,Owner Windows V2: 29 passed after MCP pin; V3/V4 Windows pending
+S03,PARTIAL_TESTED,lab/compose.yaml read-only commerce and collector authored; local HTTP test passed; Docker unexecuted; full lab pending
+S04,PARTIAL_TESTED,tests/test_v5.py::test_commerce_http measured bounded local TCP workload; no container metrics
+S05,PARTIAL_TESTED,Six emulated fault switches; not real injected infrastructure faults
+S06,PARTIAL_TESTED,350 original + 504 V3 + 378 V4 separate simulator episodes; not infrastructure telemetry
+S07,PARTIAL_TESTED,"V4 normal-only max deviation experiment: 108/108 faults, 0/18 false alarms; simulator only"
+S08,PARTIAL_TESTED,reports/v2-training.log and v2-reload.log actual local fixture training; no independent final data
+S09,PARTIAL_TESTED,"V1 local Windows training confirmed by Owner, V2 Linux trained"
+S10,PARTIAL_TESTED,20 fixture runbooks; explicit PostgreSQL ingestion script; live ingestion pending
+S11,PARTIAL_TESTED,Memory hybrid and opt-in pgvector lexical search; mocked adapter scope tests; live pending
+S12,PARTIAL_TESTED,V2 Owner actual MCP test passed; V3 snapshot integration unexecuted here
+S13,PARTIAL_TESTED,Ten typed role traces integrated in deterministic fixture workflow; live LLM absent
+S14,PARTIAL_TESTED,Mock workflow and restart tests; optional graph integration unexecuted here
+S15,PARTIAL_TESTED,src/security.py and access.py; case ACL and strict Bearer tests; internal trusted V1 paths remain
+S16,PARTIAL_TESTED,"Case assignment and distinct approval, replay and cancellation tests"
+S17,PARTIAL_TESTED,src/stability.py three spaced probes and recurrence/missing-data tests; operational stability not approved
+S18,PARTIAL_TESTED,"Integrated scoped fixture lifecycle API, six workflows tested"
+S19,PARTIAL,Integrated dashboard authored; localhost browser blocked
+S20,PARTIAL_TESTED,reports/v5-workflow.log six fixture resolutions; normal unresolved
+S21,PARTIAL_TESTED,reports/v5-pytest.log 55 passed 4 skipped; not acceptance
+S22,PARTIAL_TESTED,Seven notebooks; original and V3 executed previously
+S23,PARTIAL,Cumulative V5 checkpoint; not release

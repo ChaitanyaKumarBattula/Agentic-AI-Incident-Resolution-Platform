@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt requirements-optional.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-optional.txt redis==6.4.0 boto3 prometheus-client
+COPY src src
+COPY scripts scripts
+COPY migrations migrations
+COPY alembic.ini demo_login.json ./
+COPY dashboard dashboard
+COPY models/supplied models/supplied
+COPY knowledge_base knowledge_base
+COPY TERRAFORM/p05_cloud p05_cloud
+RUN useradd -u 10001 -m p05 && mkdir -p reports && chown -R p05:p05 /app
+USER 10001
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+EXPOSE 8000 9000
+CMD ["uvicorn","p05_cloud.runtime:app","--host","0.0.0.0","--port","8000","--workers","1"]

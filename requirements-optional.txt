@@ -1,0 +1,7 @@
+# MCP 1.30.0 confirmed on Owner Windows V2. V3 SDK/live DB tests not yet verified here.
+langgraph
+mcp>=1.30,<2
+psycopg[binary]
+pgvector
+SQLAlchemy==2.0.50
+alembic==1.18.4
