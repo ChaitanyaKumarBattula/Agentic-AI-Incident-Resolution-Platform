@@ -1,4 +1,5 @@
-﻿# Agentic AI Incident Resolution Platform
+# Agentic AI Incident Resolution Platform — Multi Agent IT Infrastructure 
+
 ### Intelligent IT Infrastructure Monitoring & Recovery
 
 **Chaitanya Kumar Battula**
